@@ -107,3 +107,7 @@ SQLite is a good local database for learning and a small single-instance app. Fo
 ## Hosting preparation
 
 The production server serves the built client and API from one process. Choose a host that provides a persistent disk or volume, then configure its mount path and set `DATABASE_URL` to a SQLite file on that mount (for example, `file:/data/dayflow.db`). Set `JWT_SECRET` to a unique random secret, `NODE_ENV=production`, and use the host-provided `PORT`. The `npm start` command applies outstanding Prisma migrations before the server starts. Keep this as a single application instance while using SQLite; a local SQLite file cannot safely be shared by scaled app instances.
+
+### Render free demo
+
+The `render.yaml` file describes a Render Free web service. This demo stores SQLite on Render's ephemeral filesystem, so accounts, habits, and completion history can be lost after a restart, redeploy, or free-service spin-down. Do not use this setup for health information you need to keep. For persistent use, deploy with a persistent disk on a paid plan or move the database to a managed persistent service.
