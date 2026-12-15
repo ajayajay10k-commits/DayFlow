@@ -1,5 +1,6 @@
 # Dependencies
 node_modules/
+**/node_modules/
 
 # Environment variables and secrets
 .env
@@ -12,6 +13,10 @@ build/
 
 # Testing
 coverage/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
 
 # Logs
 logs/
