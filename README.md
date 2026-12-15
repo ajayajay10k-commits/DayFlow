@@ -75,6 +75,7 @@ Use a PowerShell terminal opened in this folder.
 | Command | Purpose |
 |---|---|
 | `npm run dev` | Start the API and web client |
+| `npm start` | Apply pending migrations and start the production server |
 | `npm run build` | Create the production client bundle |
 | `npm test` | Run API integration tests and UI tests |
 | `npm run lint` | Check client and server source |
@@ -102,3 +103,7 @@ All application endpoints are under `/api`.
 Passwords are stored as bcrypt hashes. The session token is an HTTP-only, same-site cookie and is signed with `JWT_SECRET`; the raw token is not exposed to client JavaScript. Every habit and completion query is scoped to the authenticated account. The local `.env` file and SQLite files are ignored by Git. Production must use HTTPS and a unique secret from the hosting provider's secret manager.
 
 SQLite is a good local database for learning and a small single-instance app. For multi-instance production hosting, plan a database migration to a managed server database and review the host's persistence/backup behavior before deployment.
+
+## Hosting preparation
+
+The production server serves the built client and API from one process. Choose a host that provides a persistent disk or volume, then configure its mount path and set `DATABASE_URL` to a SQLite file on that mount (for example, `file:/data/dayflow.db`). Set `JWT_SECRET` to a unique random secret, `NODE_ENV=production`, and use the host-provided `PORT`. The `npm start` command applies outstanding Prisma migrations before the server starts. Keep this as a single application instance while using SQLite; a local SQLite file cannot safely be shared by scaled app instances.
