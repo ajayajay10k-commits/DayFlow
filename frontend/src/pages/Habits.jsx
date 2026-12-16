@@ -1,0 +1,161 @@
+import { useMemo, useState } from "react";
+import { Plus, Search } from "lucide-react";
+import Header from "../components/Header";
+import HabitModal from "../components/HabitModal";
+import ConfirmDialog from "../components/ConfirmDialog";
+import { useApp } from "../context/AppContext";
+
+export default function Habits() {
+  const { habits, createHabit, updateHabit, deleteHabit, todayKey } = useApp();
+  const today = todayKey();
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("All");
+  const [sort, setSort] = useState("name");
+  const [modalOpen, setModalOpen] = useState(false);
+  const [editingHabit, setEditingHabit] = useState(null);
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  const categories = ["All", ...new Set(habits.map((habit) => habit.category))];
+  const visibleHabits = useMemo(() => {
+    const filtered = habits.filter((habit) => {
+      const matchesSearch =
+        habit.name.toLowerCase().includes(search.toLowerCase()) ||
+        habit.description?.toLowerCase().includes(search.toLowerCase());
+      return matchesSearch && (category === "All" || habit.category === category);
+    });
+    return [...filtered].sort((a, b) =>
+      sort === "name"
+        ? a.name.localeCompare(b.name)
+        : (a.category || "").localeCompare(b.category || ""),
+    );
+  }, [habits, search, category, sort]);
+
+  const saveHabit = async (habit) => {
+    setSaving(true);
+    setError("");
+    try {
+      if (editingHabit) await updateHabit(editingHabit.id, habit);
+      else await createHabit(habit);
+      setModalOpen(false);
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const removeHabit = async () => {
+    setError("");
+    try {
+      await deleteHabit(deleteTarget.id);
+      setDeleteTarget(null);
+    } catch (requestError) {
+      setError(requestError.message);
+    }
+  };
+
+  return (
+    <main className="main-content">
+      <Header title="My Habits" />
+      <div className="dashboard-content">
+        {error && <div className="form-error" role="alert">{error}</div>}
+        <section className="page-heading">
+          <div>
+            <p className="date-label">ROUTINES</p>
+            <h1>Manage your habits</h1>
+            <p>Search, organize, and shape the routines that matter to you.</p>
+          </div>
+          <button
+            type="button"
+            className="primary-button"
+            onClick={() => {
+              setEditingHabit(null);
+              setModalOpen(true);
+            }}
+          >
+            <Plus size={17} /> New habit
+          </button>
+        </section>
+
+        <div className="habit-toolbar">
+          <label className="search-field">
+            <Search size={16} />
+            <input
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search habits"
+            />
+          </label>
+          <select value={category} onChange={(event) => setCategory(event.target.value)}>
+            {categories.map((item) => <option key={item}>{item}</option>)}
+          </select>
+          <select value={sort} onChange={(event) => setSort(event.target.value)}>
+            <option value="name">Sort by name</option>
+            <option value="category">Sort by category</option>
+          </select>
+        </div>
+
+        <section className="habit-grid">
+          {visibleHabits.map((habit) => (
+            <article className="habit-grid-card" key={habit.id}>
+              <div className="habit-grid-top">
+                <div className="habit-icon">{habit.icon}</div>
+                <span className={`status-badge ${habit.enabled !== false ? "enabled" : ""}`}>
+                  {habit.enabled !== false ? "Active" : "Paused"}
+                </span>
+              </div>
+              <span className="habit-category">{habit.category}</span>
+              <h2>{habit.name}</h2>
+              <p>{habit.description || "No description provided."}</p>
+              <div className="habit-meta">
+                <span>{habit.schedule}</span>
+                <span>{habit.subtasks.length} sub-habits</span>
+              </div>
+              <div className="habit-grid-actions">
+                <button
+                  type="button"
+                  className="secondary-button"
+                  onClick={() => {
+                    setEditingHabit(habit);
+                    setModalOpen(true);
+                  }}
+                >
+                  Edit
+                </button>
+                <button type="button" className="text-danger" onClick={() => setDeleteTarget(habit)}>
+                  Delete
+                </button>
+              </div>
+            </article>
+          ))}
+          {visibleHabits.length === 0 && (
+            <div className="empty-state">
+              <span>🔎</span>
+              <h3>No habits found</h3>
+              <p>Try changing the search or category filter.</p>
+            </div>
+          )}
+        </section>
+      </div>
+
+      <HabitModal
+        open={modalOpen}
+        habit={editingHabit}
+        onClose={() => setModalOpen(false)}
+        onSave={saveHabit}
+        error={error}
+        saving={saving}
+        today={today}
+      />
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        title="Delete this habit?"
+        message={`"${deleteTarget?.name}" and all of its sub-habits will be removed.`}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={() => void removeHabit()}
+      />
+    </main>
+  );
+}

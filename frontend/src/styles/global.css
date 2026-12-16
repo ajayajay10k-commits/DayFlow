@@ -1,0 +1,490 @@
+:root {
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #25243a;
+  background: #f7f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --primary: #7357d9;
+  --primary-hover: #6548c7;
+  --primary-light: #f0edfb;
+  --text: #25243a;
+  --muted: #77758a;
+  --border: #e8e6ef;
+  --surface: #ffffff;
+  --background: #f7f7fb;
+  --danger: #dc5a67;
+  --success: #3d9d78;
+  --shadow: 0 12px 35px rgba(55, 48, 89, 0.08);
+}
+
+:root[data-theme="dark"] {
+  --text: #f2f1f7;
+  --muted: #aaa8ba;
+  --border: #353447;
+  --surface: #242335;
+  --background: #191826;
+  --primary-light: #342e56;
+  color: var(--text);
+  background: var(--background);
+  --shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(115, 87, 217, 0.22);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 238px minmax(0, 1fr);
+}
+
+.main-content {
+  min-width: 0;
+  min-height: 100vh;
+  background: var(--background);
+}
+
+.topbar {
+  height: 72px;
+  padding: 0 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.breadcrumb {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar-avatar,
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.topbar-avatar {
+  width: 38px;
+  height: 38px;
+}
+
+.icon-button,
+.mobile-menu-button,
+.sidebar-close {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}
+
+.dashboard-content {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 30px 34px 50px;
+}
+
+.welcome-section,
+.page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.welcome-section h1,
+.page-heading h1 {
+  margin: 4px 0 7px;
+  font-size: 30px;
+  letter-spacing: -0.04em;
+}
+
+.welcome-description,
+.page-heading p {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+.date-label,
+.eyebrow {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.primary-button,
+.secondary-button,
+.danger-button,
+.danger-outline-button {
+  min-height: 42px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 750;
+  transition: 160ms ease;
+}
+
+.primary-button {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 8px 18px rgba(115, 87, 217, 0.18);
+}
+
+.primary-button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.secondary-button {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.danger-button {
+  background: var(--danger);
+  color: white;
+}
+
+.danger-outline-button {
+  background: transparent;
+  color: var(--danger);
+  border-color: rgba(220, 90, 103, 0.35);
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: 1.55fr repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.overview-card,
+.stat-card,
+.chart-card,
+.settings-card,
+.habit-grid-card,
+.calendar-card,
+.calendar-detail-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(55, 48, 89, 0.025);
+}
+
+.overview-card {
+  min-height: 145px;
+  padding: 20px;
+}
+
+.overview-card h2,
+.stat-card h2 {
+  margin: 18px 0 5px;
+  font-size: 27px;
+}
+
+.overview-card p,
+.stat-card p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.progress-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.progress-details h2 {
+  margin: 0;
+  color: var(--primary);
+}
+
+.progress-ring {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: conic-gradient(var(--primary) var(--progress), var(--border) 0);
+  display: grid;
+  place-items: center;
+}
+
+.progress-ring div {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 14px;
+}
+
+.section-heading h2 {
+  margin-bottom: 5px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.habit-count,
+.status-badge {
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.habit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.habit-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.habit-main {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 38px auto;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+}
+
+.habit-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--primary-light);
+  font-size: 21px;
+}
+
+.habit-category {
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.habit-info h3 {
+  margin: 3px 0 2px;
+  font-size: 15px;
+}
+
+.habit-info p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 3px 0;
+}
+
+.habit-subtask-count {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.expand-button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+}
+
+.complete-button {
+  min-height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.complete-button.completed {
+  border-color: rgba(61, 157, 120, 0.28);
+  background: rgba(61, 157, 120, 0.1);
+  color: var(--success);
+}
+
+.habit-progress-bar,
+.performance-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.habit-progress-bar div,
+.performance-bar div {
+  height: 100%;
+  background: var(--primary);
+  border-radius: inherit;
+}
+
+.subtask-list {
+  border-top: 1px solid var(--border);
+  padding: 12px 18px 16px 80px;
+}
+
+.subtask-row {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+}
+
+.subtask {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.subtask input {
+  accent-color: var(--primary);
+}
+
+.task-done {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.habit-management {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.habit-management button,
+.text-danger {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.habit-management button:last-child,
+.text-danger {
+  color: var(--danger);
+}
+
+.empty-state {
+  min-height: 260px;
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  color: var(--muted);
+}
+
+.empty-state > span {
+  font-size: 38px;
+}
+
+.empty-state h3 {
+  color: var(--text);
+  margin: 12px 0 5px;
+}
+
+.empty-state p {
+  margin-bottom: 14px;
+}

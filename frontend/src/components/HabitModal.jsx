@@ -1,0 +1,336 @@
+import { useEffect, useState } from "react";
+import { X } from "lucide-react";
+
+const categories = [
+  "Health",
+  "Fitness",
+  "Education",
+  "Personal Growth",
+  "Productivity",
+  "Mindfulness",
+  "Other",
+];
+const icons = ["⭐", "🏃", "📚", "💻", "💧", "🧘", "🎯", "🎨", "🌱", "🏋️"];
+const weekdayOptions = [
+  { day: 0, label: "Sun" },
+  { day: 1, label: "Mon" },
+  { day: 2, label: "Tue" },
+  { day: 3, label: "Wed" },
+  { day: 4, label: "Thu" },
+  { day: 5, label: "Fri" },
+  { day: 6, label: "Sat" },
+];
+
+function todayKey() {
+  const today = new Date();
+  return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+}
+
+function parseScheduleDays(value) {
+  if (Array.isArray(value)) return value;
+  try {
+    const parsed = JSON.parse(value || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export default function HabitModal({ open, habit, onClose, onSave, error = "", saving = false, today = todayKey() }) {
+  const [form, setForm] = useState({
+    name: "",
+    description: "",
+    category: "Health",
+    icon: "⭐",
+    schedule: "Daily",
+    scheduleDays: [],
+    startDate: today,
+    endDate: "",
+    reminderEnabled: false,
+    reminderTime: "",
+    enabled: true,
+    subtasks: [],
+  });
+  const [subtaskName, setSubtaskName] = useState("");
+  const [validationError, setValidationError] = useState("");
+
+  useEffect(() => {
+    if (habit) {
+      setForm({
+        name: habit.name || "",
+        description: habit.description || "",
+        category: habit.category || "Health",
+        icon: habit.icon || "⭐",
+        schedule: habit.schedule || "Daily",
+        scheduleDays: parseScheduleDays(habit.scheduleDays),
+        startDate: habit.startDate?.slice(0, 10) || today,
+        endDate: habit.endDate?.slice(0, 10) || "",
+        reminderEnabled: habit.reminderEnabled === true,
+        reminderTime: habit.reminderTime || "",
+        enabled: habit.enabled !== false,
+        subtasks: habit.subtasks || [],
+      });
+    } else {
+      setForm({
+        name: "",
+        description: "",
+        category: "Health",
+        icon: "⭐",
+        schedule: "Daily",
+        scheduleDays: [],
+        startDate: today,
+        endDate: "",
+        reminderEnabled: false,
+        reminderTime: "",
+        enabled: true,
+        subtasks: [],
+      });
+    }
+    setValidationError("");
+  }, [habit, open, today]);
+
+  if (!open) return null;
+
+  const submit = (event) => {
+    event.preventDefault();
+    if (!form.name.trim()) return;
+    if (form.schedule === "Custom" && !form.scheduleDays.length) {
+      setValidationError("Select at least one scheduled day.");
+      return;
+    }
+    if (form.reminderEnabled && !form.reminderTime) {
+      setValidationError("Choose a reminder time.");
+      return;
+    }
+    setValidationError("");
+    onSave({
+      ...form,
+      name: form.name.trim(),
+      description: form.description.trim(),
+      endDate: form.endDate || null,
+      reminderTime: form.reminderTime || null,
+      subtasks: form.subtasks.map((subtask) =>
+        typeof subtask === "string" ? { name: subtask, done: false } : subtask,
+      ),
+    });
+  };
+
+  const addSubtask = () => {
+    const name = subtaskName.trim();
+    if (!name) return;
+    setForm((current) => ({
+      ...current,
+      subtasks: [...current.subtasks, { name, done: false }],
+    }));
+    setSubtaskName("");
+  };
+
+  return (
+    <div className="modal-backdrop" role="presentation">
+      <div className="modal" role="dialog" aria-modal="true" aria-labelledby="habit-modal-title">
+        <div className="modal-header">
+          <div>
+            <p className="eyebrow">{habit ? "Edit routine" : "New routine"}</p>
+            <h2 id="habit-modal-title">{habit ? "Edit habit" : "Create a habit"}</h2>
+          </div>
+          <button type="button" className="modal-close" onClick={onClose} aria-label="Close">
+            <X size={19} />
+          </button>
+        </div>
+
+        <form className="habit-form" onSubmit={submit}>
+          {(error || validationError) && (
+            <div className="form-error" role="alert">{validationError || error}</div>
+          )}
+          <label>
+            Habit name
+            <input
+              value={form.name}
+              onChange={(event) => setForm({ ...form, name: event.target.value })}
+              maxLength={100}
+              required
+              placeholder="e.g. Morning workout"
+            />
+          </label>
+
+          <label>
+            Description
+            <textarea
+              value={form.description}
+              onChange={(event) => setForm({ ...form, description: event.target.value })}
+              maxLength={240}
+              placeholder="What does success look like?"
+            />
+          </label>
+
+          <div className="form-grid">
+            <label>
+              Category
+              <select
+                value={form.category}
+                onChange={(event) => setForm({ ...form, category: event.target.value })}
+              >
+                {categories.map((category) => (
+                  <option key={category}>{category}</option>
+                ))}
+              </select>
+            </label>
+
+            <label>
+              Schedule
+              <select
+                value={form.schedule}
+                onChange={(event) => setForm({ ...form, schedule: event.target.value })}
+              >
+                <option>Daily</option>
+                <option>Weekdays</option>
+                <option>Weekends</option>
+                <option>Custom</option>
+              </select>
+            </label>
+          </div>
+
+          {form.schedule === "Custom" && (
+            <fieldset>
+              <legend>Scheduled days</legend>
+              <div className="icon-picker">
+                {weekdayOptions.map(({ day, label }) => (
+                  <label key={day} className="weekday-option">
+                    <input
+                      type="checkbox"
+                      checked={form.scheduleDays.includes(day)}
+                      onChange={(event) => setForm((current) => ({
+                        ...current,
+                        scheduleDays: event.target.checked
+                          ? [...current.scheduleDays, day].sort()
+                          : current.scheduleDays.filter((item) => item !== day),
+                      }))}
+                    />
+                    {label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
+
+          <div className="form-grid">
+            <label>
+              Start date
+              <input
+                type="date"
+                value={form.startDate}
+                onChange={(event) => setForm({ ...form, startDate: event.target.value })}
+                required
+              />
+            </label>
+            <label>
+              End date (optional)
+              <input
+                type="date"
+                value={form.endDate}
+                min={form.startDate}
+                onChange={(event) => setForm({ ...form, endDate: event.target.value })}
+              />
+            </label>
+          </div>
+
+          <fieldset>
+            <legend>Icon</legend>
+            <div className="icon-picker">
+              {icons.map((icon) => (
+                <button
+                  type="button"
+                  key={icon}
+                  className={form.icon === icon ? "selected-icon" : ""}
+                  onClick={() => setForm({ ...form, icon })}
+                >
+                  {icon}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+
+          <div className="subtasks-editor">
+            <label>Sub-habits</label>
+            {form.subtasks.map((subtask, index) => (
+              <div className="subtask-editor-row" key={subtask.id || `${subtask.name}-${index}`}>
+                <span>{subtask.name}</span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setForm((current) => ({
+                      ...current,
+                      subtasks: current.subtasks.filter((_, itemIndex) => itemIndex !== index),
+                    }))
+                  }
+                >
+                  Remove
+                </button>
+              </div>
+            ))}
+            <div className="subtask-add-row">
+              <input
+                value={subtaskName}
+                onChange={(event) => setSubtaskName(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    event.preventDefault();
+                    addSubtask();
+                  }
+                }}
+                placeholder="Add a sub-habit"
+              />
+              <button type="button" className="secondary-button" onClick={addSubtask}>
+                Add
+              </button>
+            </div>
+          </div>
+
+          <label className="toggle-row">
+            <span>
+              <strong>Habit enabled</strong>
+              <small>Include this habit in your daily plan</small>
+            </span>
+            <input
+              type="checkbox"
+              checked={form.enabled}
+              onChange={(event) => setForm({ ...form, enabled: event.target.checked })}
+            />
+          </label>
+
+          <label className="toggle-row">
+            <span>
+              <strong>Reminder preference</strong>
+              <small>Save a reminder time; delivery is not configured</small>
+            </span>
+            <input
+              type="checkbox"
+              checked={form.reminderEnabled}
+              onChange={(event) => setForm({ ...form, reminderEnabled: event.target.checked })}
+            />
+          </label>
+          {form.reminderEnabled && (
+            <label>
+              Reminder time
+              <input
+                type="time"
+                value={form.reminderTime}
+                onChange={(event) => setForm({ ...form, reminderTime: event.target.value })}
+                required
+              />
+            </label>
+          )}
+
+          <div className="modal-actions">
+            <button type="button" className="secondary-button" onClick={onClose}>
+              Cancel
+            </button>
+            <button type="submit" className="primary-button" disabled={saving}>
+              {saving ? "Saving..." : habit ? "Save changes" : "Create habit"}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}

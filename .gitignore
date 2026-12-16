@@ -1,33 +1,10 @@
-# Dependencies
+**/.env
+**/.env.*
+!**/.env.example
 node_modules/
-**/node_modules/
-
-# Environment variables and secrets
 .env
 .env.*
 !.env.example
-
-# Production builds
 dist/
 build/
-
-# Testing
-coverage/
-*.db
-*.db-*
-*.sqlite
-*.sqlite3
-
-# Logs
-logs/
-*.log
-npm-debug.log*
-
-# Operating system files
 .DS_Store
-Thumbs.db
-desktop.ini
-
-# Editor settings
-.vscode/*
-!.vscode/extensions.json

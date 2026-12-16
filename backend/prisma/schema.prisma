@@ -1,0 +1,174 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// USER MODEL
+// ==========================================
+
+model User {
+  id              String    @id @default(cuid())
+  name            String
+  email           String    @unique
+  passwordHash    String?
+  googleId        String?   @unique
+  emailVerified   Boolean   @default(false)
+  emailVerifiedAt DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  habits          Habit[]
+  completions     HabitCompletion[]
+  subCompletions  SubHabitCompletion[]
+  settings        UserSettings?
+}
+
+// ==========================================
+// HABIT MODEL
+// ==========================================
+
+model Habit {
+  id              String    @id @default(cuid())
+  userId          String
+
+  name            String
+  description     String    @default("")
+  category        String    @default("Other")
+  icon            String    @default("⭐")
+  color           String    @default("#8B5CF6")
+
+  // Scheduling
+  frequency       String    @default("Daily")
+  schedule        String    @default("Daily")
+  scheduleDays    String    @default("[]")
+
+ startDate       DateTime  @db.Date
+ endDate         DateTime? @db.Date
+
+  // Reminder
+  reminderEnabled Boolean   @default(false)
+  reminderTime    String?
+
+  // Habit status
+  enabled         Boolean   @default(true)
+
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  subHabits       SubHabit[]
+  completions     HabitCompletion[]
+
+  @@index([userId, enabled])
+  @@index([userId, category])
+  @@index([userId, startDate])
+}
+
+// ==========================================
+// SUB-HABIT MODEL
+// ==========================================
+
+model SubHabit {
+  id          String    @id @default(cuid())
+  habitId     String
+
+  name        String
+  description String    @default("")
+  sortOrder   Int       @default(0)
+  enabled     Boolean   @default(true)
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  habit       Habit     @relation(fields: [habitId], references: [id], onDelete: Cascade)
+
+  completions SubHabitCompletion[]
+
+  @@index([habitId, sortOrder])
+}
+
+// ==========================================
+// HABIT COMPLETION MODEL
+// ==========================================
+
+model HabitCompletion {
+  id          String   @id @default(cuid())
+
+  userId      String
+  habitId     String
+
+  date        DateTime @db.Date
+  completed   Boolean  @default(false)
+
+  completedAt DateTime?
+  notes       String?  @db.Text
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  habit       Habit    @relation(fields: [habitId], references: [id], onDelete: Cascade)
+
+  @@unique([habitId, date])
+  @@index([userId, date])
+  @@index([habitId, date])
+}
+
+// ==========================================
+// SUB-HABIT COMPLETION MODEL
+// ==========================================
+
+model SubHabitCompletion {
+  id          String   @id @default(cuid())
+
+  userId      String
+  subHabitId  String
+
+  date        DateTime @db.Date
+  completed   Boolean  @default(false)
+
+  completedAt DateTime?
+  notes       String?  @db.Text
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subHabit    SubHabit @relation(fields: [subHabitId], references: [id], onDelete: Cascade)
+
+  @@unique([subHabitId, date])
+  @@index([userId, date])
+  @@index([subHabitId, date])
+}
+
+// ==========================================
+// USER SETTINGS MODEL
+// ==========================================
+
+model UserSettings {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+
+  // Appearance
+  theme           String   @default("light")
+
+  // Notifications
+  dailyReminder   Boolean  @default(false)
+  weeklySummary   Boolean  @default(true)
+  browserReminder Boolean  @default(false)
+
+  // Time and calendar preferences
+  timezone        String   @default("Asia/Kolkata")
+  weekStartsOn    Int      @default(1)
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
