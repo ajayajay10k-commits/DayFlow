@@ -363,32 +363,35 @@ export async function updateHabit(req, res, next) {
       return res.status(400).json({ message: "Provide at least one habit field to update." });
     }
 
-    const habit = await prisma.$transaction(async (transaction) => {
-      if (subtasks) {
-        const suppliedIds = new Set(subtasks.filter(({ id }) => id !== undefined).map(({ id }) => id));
-        const removableIds = existingSubHabits.map(({ id }) => id).filter((id) => !suppliedIds.has(id));
-        if (removableIds.length) {
-          await transaction.subHabit.deleteMany({ where: { id: { in: removableIds } } });
-        }
-        for (const subtask of subtasks) {
-          if (subtask.id) {
-            await transaction.subHabit.update({
-              where: { id: subtask.id },
-              data: { name: subtask.name, sortOrder: subtask.sortOrder },
-            });
-          } else {
-            await transaction.subHabit.create({
-              data: { habitId: existing.id, name: subtask.name, sortOrder: subtask.sortOrder },
-            });
+    const habit = await prisma.$transaction(
+      async (transaction) => {
+        if (subtasks) {
+          const suppliedIds = new Set(subtasks.filter(({ id }) => id !== undefined).map(({ id }) => id));
+          const removableIds = existingSubHabits.map(({ id }) => id).filter((id) => !suppliedIds.has(id));
+          if (removableIds.length) {
+            await transaction.subHabit.deleteMany({ where: { id: { in: removableIds } } });
+          }
+          for (const subtask of subtasks) {
+            if (subtask.id) {
+              await transaction.subHabit.update({
+                where: { id: subtask.id },
+                data: { name: subtask.name, sortOrder: subtask.sortOrder },
+              });
+            } else {
+              await transaction.subHabit.create({
+                data: { habitId: existing.id, name: subtask.name, sortOrder: subtask.sortOrder },
+              });
+            }
           }
         }
-      }
-      return transaction.habit.update({
-        where: { id: existing.id },
-        data,
-        include: habitInclude,
-      });
-    });
+        return transaction.habit.update({
+          where: { id: existing.id },
+          data,
+          include: habitInclude,
+        });
+      },
+      { maxWait: 10000, timeout: 15000 },
+    );
     res.json({ habit });
   } catch (error) {
     next(error);
