@@ -5,8 +5,8 @@ import Habits from "./pages/Habits";
 import Calendar from "./pages/Calendar";
 import Analytics from "./pages/Analytics";
 import Settings from "./pages/Settings";
+import Assistant from "./pages/Assistant";
 import Login from "./pages/Login";
-import Register from "./pages/Register";
 import { useApp } from "./context/AppContext";
 
 function ProtectedLayout() {
@@ -19,6 +19,7 @@ function ProtectedLayout() {
         <Route path="/habits" element={<Habits />} />
         <Route path="/calendar" element={<Calendar />} />
         <Route path="/analytics" element={<Analytics />} />
+        <Route path="/assistant" element={<Assistant />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>
@@ -36,7 +37,7 @@ function App() {
   return (
     <Routes>
       <Route path="/login" element={user ? <Navigate to="/dashboard" /> : <Login />} />
-      <Route path="/register" element={user ? <Navigate to="/dashboard" /> : <Register />} />
+      <Route path="/register" element={<Navigate to="/login" replace />} />
       <Route
         path="/*"
         element={user ? <ProtectedLayout /> : <Navigate to="/login" replace />}

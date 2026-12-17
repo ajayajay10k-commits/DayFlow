@@ -98,6 +98,11 @@ export default function Dashboard() {
           <div className="overview-card"><div className="card-heading"><span>Total habits</span><span>✓</span></div><h2>{activeHabits.length}</h2><p>Active routines</p></div>
           <div className="overview-card"><div className="card-heading"><span>Completed</span><span>✓</span></div><h2>{completed}</h2><p>Completed today</p></div>
           <div className="overview-card"><div className="card-heading"><span>Current streak</span><span>🔥</span></div><h2>{streak} days</h2><p>Keep it going</p></div>
+          <div className="overview-card premium-card">
+            <div className="card-heading"><span>DayFlow Premium</span><span>✦</span></div>
+            <h2>Coming Soon</h2>
+            <p>Advanced coaching and insights are on the way.</p>
+          </div>
         </section>
 
         <section className="habits-section">

@@ -44,6 +44,7 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
     icon: "⭐",
     schedule: "Daily",
     scheduleDays: [],
+    monthlyDay: 1,
     startDate: today,
     endDate: "",
     reminderEnabled: false,
@@ -63,6 +64,9 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
         icon: habit.icon || "⭐",
         schedule: habit.schedule || "Daily",
         scheduleDays: parseScheduleDays(habit.scheduleDays),
+        monthlyDay: habit.schedule === "Monthly"
+          ? (parseScheduleDays(habit.scheduleDays)[0] || 1)
+          : 1,
         startDate: habit.startDate?.slice(0, 10) || today,
         endDate: habit.endDate?.slice(0, 10) || "",
         reminderEnabled: habit.reminderEnabled === true,
@@ -78,6 +82,7 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
         icon: "⭐",
         schedule: "Daily",
         scheduleDays: [],
+        monthlyDay: 1,
         startDate: today,
         endDate: "",
         reminderEnabled: false,
@@ -105,6 +110,7 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
     setValidationError("");
     onSave({
       ...form,
+      scheduleDays: form.schedule === "Monthly" ? [Number(form.monthlyDay)] : form.scheduleDays,
       name: form.name.trim(),
       description: form.description.trim(),
       endDate: form.endDate || null,
@@ -138,7 +144,7 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
           </button>
         </div>
 
-        <form className="habit-form" onSubmit={submit}>
+        <form id="habit-form" className="habit-form" onSubmit={submit}>
           {(error || validationError) && (
             <div className="form-error" role="alert">{validationError || error}</div>
           )}
@@ -185,6 +191,7 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
                 <option>Daily</option>
                 <option>Weekdays</option>
                 <option>Weekends</option>
+                <option>Monthly</option>
                 <option>Custom</option>
               </select>
             </label>
@@ -211,6 +218,20 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
                 ))}
               </div>
             </fieldset>
+          )}
+
+          {form.schedule === "Monthly" && (
+            <label>
+              Day of month
+              <input
+                type="number"
+                min="1"
+                max="31"
+                value={form.monthlyDay}
+                onChange={(event) => setForm({ ...form, monthlyDay: event.target.value })}
+                required
+              />
+            </label>
           )}
 
           <div className="form-grid">
@@ -321,15 +342,17 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
             </label>
           )}
 
+        </form>
+        <div className="modal-footer">
           <div className="modal-actions">
             <button type="button" className="secondary-button" onClick={onClose}>
               Cancel
             </button>
-            <button type="submit" className="primary-button" disabled={saving}>
+            <button form="habit-form" type="submit" className="primary-button" disabled={saving}>
               {saving ? "Saving..." : habit ? "Save changes" : "Create habit"}
             </button>
           </div>
-        </form>
+        </div>
       </div>
     </div>
   );

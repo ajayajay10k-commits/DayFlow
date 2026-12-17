@@ -13,6 +13,11 @@ export function habitScheduledOn(habit, value) {
   if (!habitActiveOn(habit, value)) return false;
   const weekdays = storedDays(habit.scheduleDays);
   const day = new Date(`${value}T00:00:00.000Z`).getUTCDay();
+  if (habit.schedule === "Monthly") {
+    const monthlyDay = Number(weekdays[0]);
+    const date = new Date(`${value}T00:00:00.000Z`);
+    return monthlyDay >= 1 && monthlyDay <= 31 && date.getUTCDate() === monthlyDay;
+  }
   if (weekdays.length) return weekdays.includes(day);
   if (habit.schedule === "Weekdays") return day >= 1 && day <= 5;
   if (habit.schedule === "Weekends") return day === 0 || day === 6;

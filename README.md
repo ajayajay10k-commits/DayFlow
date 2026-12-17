@@ -85,7 +85,9 @@ $rng.Dispose()
 
 Set `FRONTEND_URL` to the frontend origin, such as `http://localhost:5173`.
 
-Google sign-in sends an ID token to the backend for verification. Set `GOOGLE_CLIENT_ID` to the same Web client ID used by `VITE_GOOGLE_CLIENT_ID`. In Google Cloud Console, configure the OAuth consent screen and allow `http://localhost:5173` (and each deployed frontend origin) as an authorized JavaScript origin. This flow does not use a client secret. Accounts that already have a DayFlow password are not automatically linked by matching email; users should sign in with their existing password.
+Google sign-in sends an ID token to the backend for verification. Set `GOOGLE_CLIENT_ID` to the same Web client ID used by `VITE_GOOGLE_CLIENT_ID`. In Google Cloud Console, configure the OAuth consent screen and allow `http://localhost:5173` (and each deployed frontend origin) as an authorized JavaScript origin. The DayFlow login screen uses Google-only authentication. The password API endpoints remain available for existing integrations and data preservation.
+
+For the AI Habit Coach, set `GEMINI_API_KEY` on the backend. `GEMINI_MODEL` may be set to an eligible free-tier model and defaults to `gemini-2.5-flash`. `GEMINI_RATE_LIMIT` controls the per-user hourly request limit and defaults to 10. `GEMINI_TIMEOUT_MS` controls the upstream request timeout and defaults to 15000. Keep the API key server-side.
 
 Do not use the example placeholder values as real credentials. Local `.env` files are ignored by Git.
 
@@ -125,6 +127,7 @@ For a new development database, use `npm run prisma:migrate -- --name <descripti
 | GET | `/api/analytics/summary` | Get summary analytics |
 | GET | `/api/analytics/weekly` | Get weekly analytics |
 | GET | `/api/analytics/monthly` | Get monthly analytics |
+| POST | `/api/ai/chat` | Send a prompt to the secure Gemini habit coach |
 | GET | `/api/settings` | Get settings |
 | PUT | `/api/settings` | Update settings |
 

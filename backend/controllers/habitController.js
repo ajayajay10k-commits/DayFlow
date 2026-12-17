@@ -9,7 +9,7 @@ const habitInclude = {
   completions: true,
 };
 
-const schedules = new Set(["Daily", "Weekdays", "Weekends", "Custom"]);
+const schedules = new Set(["Daily", "Weekdays", "Weekends", "Monthly", "Custom"]);
 
 function subtaskInput(body) {
   const submitted = Object.prototype.hasOwnProperty.call(body, "subtasks")
@@ -50,7 +50,7 @@ function scheduleInput(body, existing = {}) {
       ? body.frequency
       : existing.schedule || "Daily";
   if (typeof schedule !== "string" || !schedules.has(schedule)) {
-    return { error: "schedule must be Daily, Weekdays, Weekends, or Custom." };
+    return { error: "schedule must be Daily, Weekdays, Weekends, Monthly, or Custom." };
   }
   const requestedSchedule = body.schedule !== undefined ? body.schedule : body.frequency;
   let scheduleDays = body.scheduleDays !== undefined
@@ -66,12 +66,20 @@ function scheduleInput(body, existing = {}) {
     }
   }
   if (scheduleDays === undefined) scheduleDays = [];
+  const validDay = schedule === "Monthly"
+    ? (day) => Number.isInteger(day) && day >= 1 && day <= 31
+    : (day) => Number.isInteger(day) && day >= 0 && day <= 6;
   if (
     !Array.isArray(scheduleDays) ||
-    scheduleDays.some((day) => !Number.isInteger(day) || day < 0 || day > 6) ||
+    scheduleDays.some((day) => !validDay(day)) ||
     new Set(scheduleDays).size !== scheduleDays.length
   ) {
-    return { error: "scheduleDays must contain unique weekday numbers from 0 to 6." };
+    return { error: schedule === "Monthly"
+      ? "Monthly schedules require a day of month from 1 to 31."
+      : "scheduleDays must contain unique weekday numbers from 0 to 6." };
+  }
+  if (schedule === "Monthly" && scheduleDays.length !== 1) {
+    return { error: "Monthly schedules require exactly one day of month." };
   }
   if (schedule === "Custom" && !scheduleDays.length) {
     return { error: "Custom schedules require at least one scheduled day." };
@@ -128,6 +136,13 @@ export async function createHabit(req, res, next) {
     const { name } = body;
     if (typeof name !== "string" || !name.trim() || name.trim().length > 100) {
       return res.status(400).json({ message: "Habit name must contain 1 to 100 characters." });
+    }
+    const duplicate = await prisma.habit.findFirst({
+      where: { userId: req.user.id, name: name.trim() },
+      select: { id: true },
+    });
+    if (duplicate) {
+      return res.status(409).json({ message: "A habit with this name already exists." });
     }
     if (body.subtasks !== undefined && body.subHabits !== undefined) {
       return res.status(400).json({ message: "Provide subtasks only once." });
@@ -255,6 +270,17 @@ export async function updateHabit(req, res, next) {
         return res.status(400).json({ message: "Habit name must contain 1 to 100 characters." });
       }
       data.name = data.name.trim();
+      const duplicate = await prisma.habit.findFirst({
+        where: {
+          userId: req.user.id,
+          id: { not: req.params.id },
+          name: data.name,
+        },
+        select: { id: true },
+      });
+      if (duplicate) {
+        return res.status(409).json({ message: "A habit with this name already exists." });
+      }
     }
     for (const field of ["description", "category", "icon", "color", "schedule"]) {
       if (data[field] !== undefined) {

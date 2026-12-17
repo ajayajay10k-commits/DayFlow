@@ -12,6 +12,7 @@ import subHabitRoutes from "./routes/subHabitRoutes.js";
 import completionRoutes from "./routes/completionRoutes.js";
 import analyticsRoutes from "./routes/analyticsRoutes.js";
 import settingsRoutes from "./routes/settingsRoutes.js";
+import aiRoutes from "./routes/aiRoutes.js";
 
 import { errorMiddleware, notFound } from "./middleware/errorMiddleware.js";
 
@@ -39,7 +40,9 @@ function parseOrigin(value) {
 
 const allowedOrigins = new Set([
   productionFrontendOrigin,
-  ...(process.env.NODE_ENV === "production" ? [] : ["http://localhost:5173"]),
+  ...(process.env.NODE_ENV === "production"
+    ? []
+    : ["http://localhost:5173", "http://127.0.0.1:5173"]),
   ...configuredOrigins.map(parseOrigin),
 ]);
 
@@ -97,6 +100,7 @@ app.use("/api", subHabitRoutes);
 app.use("/api/completions", completionRoutes);
 app.use("/api/analytics", analyticsRoutes);
 app.use("/api/settings", settingsRoutes);
+app.use("/api/ai", aiRoutes);
 
 // Error handling
 app.use(notFound);

@@ -13,6 +13,7 @@ export function scheduledWeekdays(habit) {
   if (habit.schedule === "Weekdays") return new Set([1, 2, 3, 4, 5]);
   if (habit.schedule === "Weekends") return new Set([0, 6]);
   if (habit.schedule === "Custom") return new Set();
+  if (habit.schedule === "Monthly") return new Set();
   return new Set([0, 1, 2, 3, 4, 5, 6]);
 }
 
@@ -22,6 +23,10 @@ export function isHabitScheduledOn(habit, value) {
   const key = dateKey(date);
   if (key < dateKey(habit.startDate)) return false;
   if (habit.endDate && key > dateKey(habit.endDate)) return false;
+  if (habit.schedule === "Monthly") {
+    const days = JSON.parse(habit.scheduleDays || "[]");
+    return Array.isArray(days) && days.length === 1 && date.getUTCDate() === days[0];
+  }
   return scheduledWeekdays(habit).has(date.getUTCDay());
 }
 
@@ -32,6 +37,24 @@ export function countScheduledDays(habit, startValue, endValue) {
   const effectiveStart = start < habit.startDate ? habit.startDate : start;
   const effectiveEnd = habit.endDate && end > habit.endDate ? habit.endDate : end;
   if (effectiveEnd < effectiveStart) return 0;
+
+  if (habit.schedule === "Monthly") {
+    let days = [];
+    try {
+      days = JSON.parse(habit.scheduleDays || "[]");
+    } catch {
+      days = [];
+    }
+    if (!Array.isArray(days) || days.length !== 1) return 0;
+    const targetDay = days[0];
+    let total = 0;
+    const cursor = new Date(effectiveStart);
+    while (cursor <= effectiveEnd) {
+      if (cursor.getUTCDate() === targetDay) total += 1;
+      cursor.setUTCDate(cursor.getUTCDate() + 1);
+    }
+    return total;
+  }
 
   const weekdays = scheduledWeekdays(habit);
   const dayCount = Math.floor((effectiveEnd - effectiveStart) / 86400000) + 1;

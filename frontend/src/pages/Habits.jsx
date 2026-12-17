@@ -17,6 +17,13 @@ export default function Habits() {
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
+  const templates = [
+    { name: "Morning Exercise", category: "Fitness", icon: "🏃", schedule: "Daily", description: "Move for 20 minutes to start the day." },
+    { name: "Read 10 Pages", category: "Education", icon: "📚", schedule: "Daily", description: "Build a calm daily reading habit." },
+    { name: "Meditation", category: "Mindfulness", icon: "🧘", schedule: "Daily", description: "Take five quiet minutes for yourself." },
+    { name: "Hydration", category: "Health", icon: "💧", schedule: "Daily", description: "Drink water consistently throughout the day." },
+  ];
+
   const categories = ["All", ...new Set(habits.map((habit) => habit.category))];
   const visibleHabits = useMemo(() => {
     const filtered = habits.filter((habit) => {
@@ -56,6 +63,19 @@ export default function Habits() {
     }
   };
 
+  const addTemplate = async (template) => {
+    if (habits.some((habit) => habit.name.toLowerCase() === template.name.toLowerCase())) {
+      setError("That habit already exists.");
+      return;
+    }
+    setError("");
+    try {
+      await createHabit({ ...template, enabled: true, startDate: today, subtasks: [] });
+    } catch (requestError) {
+      setError(requestError.message);
+    }
+  };
+
   return (
     <main className="main-content">
       <Header title="My Habits" />
@@ -77,6 +97,21 @@ export default function Habits() {
           >
             <Plus size={17} /> New habit
           </button>
+        </section>
+
+        <section className="template-section">
+          <div className="section-heading">
+            <div><h2>Quick-start templates</h2><p>Add a proven routine in one tap.</p></div>
+          </div>
+          <div className="template-grid">
+            {templates.map((template) => (
+              <button type="button" className="template-card" key={template.name} onClick={() => void addTemplate(template)}>
+                <span>{template.icon}</span>
+                <strong>{template.name}</strong>
+                <small>{template.category}</small>
+              </button>
+            ))}
+          </div>
         </section>
 
         <div className="habit-toolbar">

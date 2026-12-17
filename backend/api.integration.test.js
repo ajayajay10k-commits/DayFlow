@@ -2,9 +2,11 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { test } from "node:test";
 import prisma from "./config/database.js";
-import app from "./server.js";
 import { addDays, dateKeyInTimezone } from "./utils/dates.js";
 import { getJwtSecret } from "./utils/jwt.js";
+
+process.env.FRONTEND_URL = "https://frontend-nine-peach-29hcyyc19z.vercel.app";
+const { default: app } = await import("./server.js");
 
 const jwtReady = Boolean(getJwtSecret());
 

@@ -43,7 +43,7 @@ export default function Register() {
     <main className="auth-page">
       <section className="auth-card auth-card-register" aria-labelledby="auth-title">
         <Link className="auth-brand" to="/login" aria-label="DayFlow home">
-          <span className="logo-icon" aria-hidden="true">D</span>
+          <img className="logo-icon" src="/favicon.png" alt="DayFlow" />
           <span>dayFlow</span>
         </Link>
         <header className="auth-heading">

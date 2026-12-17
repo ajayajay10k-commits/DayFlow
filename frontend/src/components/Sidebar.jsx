@@ -2,6 +2,7 @@ import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
   BarChart3,
+  Bot,
   CalendarDays,
   CheckSquare,
   LayoutDashboard,
@@ -17,6 +18,7 @@ const links = [
   { to: "/habits", label: "My Habits", icon: CheckSquare },
   { to: "/calendar", label: "Calendar", icon: CalendarDays },
   { to: "/analytics", label: "Analytics", icon: BarChart3 },
+  { to: "/assistant", label: "AI Assistant", icon: Bot },
   { to: "/settings", label: "Settings", icon: Settings },
 ];
 
@@ -52,7 +54,7 @@ export default function Sidebar() {
 
       <aside className={`sidebar ${open ? "open" : ""}`}>
         <div className="sidebar-logo">
-          <div className="logo-icon">D</div>
+          <div className="logo-icon"><img src="/favicon.png" alt="DayFlow" /></div>
           <h2>dayFlow</h2>
           <button
             className="sidebar-close"

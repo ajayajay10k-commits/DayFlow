@@ -260,6 +260,7 @@ export function AppProvider({ children }) {
       })
       .catch(() => {
         if (active) {
+          saveUser(null);
           setAuthError("Your saved session could not be verified. Please sign in again.");
           setAuthReady(true);
         }
