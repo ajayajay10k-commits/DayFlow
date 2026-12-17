@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: dayflow-1-pcpr
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci && npm run prisma:generate
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_URL
+        value: https://frontend-nine-peach-29hcyyc19z.vercel.app
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false

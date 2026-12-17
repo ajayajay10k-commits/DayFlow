@@ -4,8 +4,9 @@ import { test } from "node:test";
 import prisma from "./config/database.js";
 import app from "./server.js";
 import { addDays, dateKeyInTimezone } from "./utils/dates.js";
+import { getJwtSecret } from "./utils/jwt.js";
 
-const jwtReady = typeof process.env.JWT_SECRET === "string" && process.env.JWT_SECRET.length >= 32;
+const jwtReady = Boolean(getJwtSecret());
 
 test(
   "authenticated API lifecycle preserves ownership and validates writes",
@@ -18,10 +19,11 @@ test(
     const emails = [firstEmail, secondEmail];
     const server = app.listen(0);
 
-    async function request(path, { token, method = "GET", body } = {}) {
+    async function request(path, { token, method = "GET", body, origin } = {}) {
       const response = await fetch(`http://127.0.0.1:${server.address().port}${path}`, {
         method,
         headers: {
+          ...(origin ? { Origin: origin } : {}),
           ...(body === undefined ? {} : { "Content-Type": "application/json" }),
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
@@ -32,9 +34,50 @@ test(
     }
 
     try {
-      const health = await request("/api/health");
+      const preflight = await fetch(
+        `http://127.0.0.1:${server.address().port}/api/auth/login`,
+        {
+          method: "OPTIONS",
+          headers: {
+            Origin: "https://frontend-nine-peach-29hcyyc19z.vercel.app",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "authorization,content-type",
+          },
+        },
+      );
+      assert.equal(preflight.status, 204);
+      assert.equal(
+        preflight.headers.get("access-control-allow-origin"),
+        "https://frontend-nine-peach-29hcyyc19z.vercel.app",
+      );
+      assert.equal(preflight.headers.get("access-control-allow-credentials"), "true");
+      assert.match(preflight.headers.get("access-control-allow-methods"), /DELETE/);
+      assert.match(preflight.headers.get("access-control-allow-methods"), /OPTIONS/);
+      assert.match(preflight.headers.get("access-control-allow-headers"), /authorization/i);
+
+      const rejectedPreflight = await fetch(
+        `http://127.0.0.1:${server.address().port}/api/auth/login`,
+        {
+          method: "OPTIONS",
+          headers: {
+            Origin: "https://untrusted.example",
+            "Access-Control-Request-Method": "POST",
+          },
+        },
+      );
+      assert.equal(rejectedPreflight.status, 403);
+      assert.equal(rejectedPreflight.headers.get("access-control-allow-origin"), null);
+
+      const health = await request("/api/health", {
+        origin: "https://frontend-nine-peach-29hcyyc19z.vercel.app",
+      });
       assert.equal(health.response.status, 200);
       assert.equal(health.data.database, "connected");
+      assert.equal(
+        health.response.headers.get("access-control-allow-origin"),
+        "https://frontend-nine-peach-29hcyyc19z.vercel.app",
+      );
+      assert.equal(health.response.headers.get("access-control-allow-credentials"), "true");
 
       const unauthenticated = await request("/api/habits");
       assert.equal(unauthenticated.response.status, 401);

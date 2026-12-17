@@ -2,12 +2,12 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { OAuth2Client } from "google-auth-library";
 import prisma from "../config/database.js";
+import { getJwtSecret, jwtAlgorithm, jwtConfigurationError } from "../utils/jwt.js";
 
 const googleClient = new OAuth2Client();
-const jwtConfigurationError = "Authentication is not configured with a strong JWT secret.";
 
 function hasStrongJwtSecret() {
-  return typeof process.env.JWT_SECRET === "string" && process.env.JWT_SECRET.length >= 32;
+  return Boolean(getJwtSecret());
 }
 
 function requireJwtSecret(res) {
@@ -17,12 +17,17 @@ function requireJwtSecret(res) {
 }
 
 function createToken(userId) {
-  if (!hasStrongJwtSecret()) {
+  const secret = getJwtSecret();
+  if (!secret) {
     const error = new Error(jwtConfigurationError);
     error.status = 503;
     throw error;
   }
-  return jwt.sign({ sub: userId }, process.env.JWT_SECRET, { expiresIn: "7d" });
+  return jwt.sign(
+    { sub: userId },
+    secret,
+    { algorithm: jwtAlgorithm, expiresIn: "7d" },
+  );
 }
 
 function publicUser(user) {

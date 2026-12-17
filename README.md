@@ -154,20 +154,21 @@ npm run prisma:deploy
 
 1. Import the GitHub repository.
 2. Set the Vercel root directory to `frontend`.
-3. Set `VITE_API_URL` to `https://YOUR-BACKEND.onrender.com/api` and `VITE_GOOGLE_CLIENT_ID` to the Google Web client ID.
-4. Deploy with the Vite build command `npm run build`.
+3. Set `VITE_API_URL` to `https://dayflow-1-pcpr.onrender.com/api`.
+4. Set `VITE_GOOGLE_CLIENT_ID` to the Google Web client ID configured in Render's `GOOGLE_CLIENT_ID`.
+5. Deploy with the Vite build command `npm run build`.
 
 ### Backend on Render
 
 1. Create a Render Web Service from the GitHub repository.
 2. Set the root directory to `backend`.
-3. Set build command to `npm ci && npm run prisma:generate`.
-4. Set start command to `npm start`.
-5. Add `DATABASE_URL`, `JWT_SECRET`, `GOOGLE_CLIENT_ID`, `PORT`, and `FRONTEND_URL`.
-6. Set `FRONTEND_URL` to the final Vercel origin.
-7. Configure a pre-deploy step to run `npm run prisma:deploy` after database setup.
+3. Use the checked-in `render.yaml`; it runs `npm ci && npm run prisma:generate` for builds and `npm start` to start the API.
+4. Configure `DATABASE_URL` (`mysql://USER:PASSWORD@HOST:3306/DATABASE`), `JWT_SECRET` (at least 32 random bytes), and `GOOGLE_CLIENT_ID` in Render. Render supplies `PORT`; `FRONTEND_URL` is set in `render.yaml` to `https://frontend-nine-peach-29hcyyc19z.vercel.app`.
+5. Before migrating, verify in the Render dashboard that `DATABASE_URL` points to the intended production MySQL database. In the backend shell, run `npx prisma migrate status`; only after confirming the target and pending migration, apply the existing committed migration with `npm run prisma:deploy`. This does not reset or delete data.
 
 Render free services may sleep when idle. Hosted MySQL availability and limits vary by provider.
+
+The application logs structured Prisma error details (including model/table metadata for P2021) to Render without returning them to clients. If `migrate status` says the database is up to date but a P2021 persists, inspect the logged table name and production `_prisma_migrations` history before taking further action; do not reset the database or create a replacement migration blindly.
 
 ## Verification
 

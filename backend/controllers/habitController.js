@@ -135,8 +135,14 @@ export async function createHabit(req, res, next) {
     const description = normalizeText(body, "description", "", 240);
     const category = normalizeText(body, "category", "Other", 40);
     const icon = normalizeText(body, "icon", "⭐", 20);
-    if (description.error || category.error || icon.error) {
-      return res.status(400).json({ message: description.error || category.error || icon.error });
+    const color = normalizeText(body, "color", "#8B5CF6", 20);
+    if (description.error || category.error || icon.error || color.error) {
+      return res.status(400).json({
+        message: description.error || category.error || icon.error || color.error,
+      });
+    }
+    if (!/^#[0-9A-Fa-f]{6}$/.test(color.value)) {
+      return res.status(400).json({ message: "color must use a 6-digit hexadecimal format." });
     }
     const schedule = scheduleInput(body);
     if (schedule.error) return res.status(400).json({ message: schedule.error });
@@ -178,6 +184,7 @@ export async function createHabit(req, res, next) {
         description: description.value,
         category: category.value,
         icon: icon.value,
+        color: color.value,
         schedule: schedule.schedule,
         scheduleDays: schedule.scheduleDays,
         frequency: schedule.schedule,
@@ -230,6 +237,7 @@ export async function updateHabit(req, res, next) {
       "description",
       "category",
       "icon",
+      "color",
       "schedule",
       "enabled",
       "frequency",
@@ -248,7 +256,7 @@ export async function updateHabit(req, res, next) {
       }
       data.name = data.name.trim();
     }
-    for (const field of ["description", "category", "icon", "schedule"]) {
+    for (const field of ["description", "category", "icon", "color", "schedule"]) {
       if (data[field] !== undefined) {
         if (typeof data[field] !== "string") {
           return res.status(400).json({ message: `${field} must be a string.` });
@@ -258,6 +266,11 @@ export async function updateHabit(req, res, next) {
     if (data.description !== undefined) data.description = data.description.slice(0, 240);
     if (data.category !== undefined) data.category = data.category.slice(0, 40);
     if (data.icon !== undefined) data.icon = data.icon.slice(0, 20);
+    if (data.color !== undefined) {
+      if (!/^#[0-9A-Fa-f]{6}$/.test(data.color)) {
+        return res.status(400).json({ message: "color must use a 6-digit hexadecimal format." });
+      }
+    }
     if (data.enabled !== undefined && typeof data.enabled !== "boolean") {
       return res.status(400).json({ message: "enabled must be a boolean." });
     }

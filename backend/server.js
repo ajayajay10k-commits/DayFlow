@@ -18,10 +18,30 @@ import { errorMiddleware, notFound } from "./middleware/errorMiddleware.js";
 const app = express();
 const port = Number(process.env.PORT || 5000);
 
-const allowedOrigins = (process.env.FRONTEND_URL || "http://localhost:5173")
+const productionFrontendOrigin = "https://dayflowx.vercel.app";
+const configuredOrigins = (process.env.FRONTEND_URL || "")
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
+
+function parseOrigin(value) {
+  const parsed = new URL(value);
+  if (
+    !["http:", "https:"].includes(parsed.protocol) ||
+    parsed.pathname !== "/" ||
+    parsed.search ||
+    parsed.hash
+  ) {
+    throw new Error(`Invalid frontend origin in FRONTEND_URL: ${value}`);
+  }
+  return parsed.origin;
+}
+
+const allowedOrigins = new Set([
+  productionFrontendOrigin,
+  ...(process.env.NODE_ENV === "production" ? [] : ["http://localhost:5173"]),
+  ...configuredOrigins.map(parseOrigin),
+]);
 
 // Security
 app.use(helmet());
@@ -30,12 +50,19 @@ app.use(helmet());
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin) {
+        return callback(null, false);
+      }
+      if (allowedOrigins.has(origin)) {
         return callback(null, true);
       }
 
       return callback(new Error("Origin is not allowed by CORS."));
     },
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    optionsSuccessStatus: 204,
   }),
 );
 
