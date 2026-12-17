@@ -109,14 +109,26 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
     }
     setValidationError("");
     onSave({
-      ...form,
-      scheduleDays: form.schedule === "Monthly" ? [Number(form.monthlyDay)] : form.scheduleDays,
       name: form.name.trim(),
       description: form.description.trim(),
+      category: form.category,
+      icon: form.icon,
+      schedule: form.schedule,
+      scheduleDays: form.schedule === "Monthly"
+        ? [Number(form.monthlyDay)]
+        : form.scheduleDays,
+      startDate: form.startDate,
       endDate: form.endDate || null,
+      reminderEnabled: form.reminderEnabled,
       reminderTime: form.reminderTime || null,
+      enabled: form.enabled,
       subtasks: form.subtasks.map((subtask) =>
-        typeof subtask === "string" ? { name: subtask, done: false } : subtask,
+        typeof subtask === "string"
+          ? { name: subtask }
+          : {
+              ...(subtask.id ? { id: subtask.id } : {}),
+              name: subtask.name,
+            },
       ),
     });
   };
