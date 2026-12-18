@@ -4,6 +4,7 @@ import Header from "../components/Header";
 import HabitModal from "../components/HabitModal";
 import ConfirmDialog from "../components/ConfirmDialog";
 import { useApp } from "../context/AppContext";
+import { currentHabitStreak, habitScheduledOn } from "../services/habitSchedule";
 
 export default function Habits() {
   const { habits, createHabit, updateHabit, deleteHabit, todayKey } = useApp();
@@ -133,12 +134,22 @@ export default function Habits() {
         </div>
 
         <section className="habit-grid">
-          {visibleHabits.map((habit) => (
+          {visibleHabits.map((habit) => {
+            const isDueToday = habitScheduledOn(habit, today);
+            const isComplete = Boolean(habit.completions?.[today]);
+            const streak = currentHabitStreak([habit], today);
+            return (
             <article className="habit-grid-card" key={habit.id}>
               <div className="habit-grid-top">
                 <div className="habit-icon">{habit.icon}</div>
                 <span className={`status-badge ${habit.enabled !== false ? "enabled" : ""}`}>
-                  {habit.enabled !== false ? "Active" : "Paused"}
+                  {habit.enabled === false
+                    ? "Paused"
+                    : isComplete
+                      ? "Complete today"
+                      : isDueToday
+                        ? "Due today"
+                        : "Scheduled"}
                 </span>
               </div>
               <span className="habit-category">{habit.category}</span>
@@ -147,6 +158,7 @@ export default function Habits() {
               <div className="habit-meta">
                 <span>{habit.schedule}</span>
                 <span>{habit.subtasks.length} sub-habits</span>
+                <span>🔥 {streak} day streak</span>
               </div>
               <div className="habit-grid-actions">
                 <button
@@ -164,7 +176,8 @@ export default function Habits() {
                 </button>
               </div>
             </article>
-          ))}
+            );
+          })}
           {visibleHabits.length === 0 && (
             <div className="empty-state">
               <span>🔎</span>

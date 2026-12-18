@@ -7,6 +7,7 @@ import "./styles/global.css";
 import "./styles/components.css";
 import "./styles/responsive.css";
 import "./styles/premium.css";
+import "./styles/redesign.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

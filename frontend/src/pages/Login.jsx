@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useApp } from "../context/AppContext";
 import GoogleSignInButton from "../components/GoogleSignInButton";
 
@@ -42,7 +42,10 @@ export default function Login() {
         {authError && <div className="form-error" role="alert">{authError}</div>}
         {error && <div className="form-error" role="alert">{error}</div>}
         <GoogleSignInButton onSuccess={googleSignIn} onError={setError} />
-        <p className="auth-switch">Secure Google authentication · No password needed</p>
+        <p className="auth-switch">
+          New to DayFlow? <Link to="/register">Create an account</Link>
+        </p>
+        <p className="auth-security-note">Secure Google authentication · No password needed</p>
       </section>
     </main>
   );

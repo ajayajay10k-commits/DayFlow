@@ -10,6 +10,7 @@ const Calendar = lazy(() => import("./pages/Calendar"));
 const Analytics = lazy(() => import("./pages/Analytics"));
 const Settings = lazy(() => import("./pages/Settings"));
 const Assistant = lazy(() => import("./pages/Assistant"));
+const Register = lazy(() => import("./pages/Register"));
 
 function PageLoading() {
   return (
@@ -84,7 +85,7 @@ function App() {
     <Suspense fallback={<PageLoading />}>
       <Routes>
         <Route path="/login" element={user ? <Navigate to="/dashboard" /> : <Login />} />
-        <Route path="/register" element={<Navigate to="/login" replace />} />
+        <Route path="/register" element={user ? <Navigate to="/dashboard" /> : <Register />} />
         <Route
           path="/*"
           element={user ? <ProtectedLayout /> : <Navigate to="/login" replace />}

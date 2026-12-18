@@ -1,10 +1,39 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ChevronDown, ChevronUp, Plus } from "lucide-react";
 import Header from "../components/Header";
 import HabitModal from "../components/HabitModal";
 import ConfirmDialog from "../components/ConfirmDialog";
 import { useApp } from "../context/AppContext";
-import { currentHabitStreak, dateFromKey, habitActiveOn, habitScheduledOn } from "../services/habitSchedule";
+import { currentHabitStreak, habitActiveOn, habitScheduledOn } from "../services/habitSchedule";
+
+function istDateParts() {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Kolkata",
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    hour: "numeric",
+    hourCycle: "h23",
+  }).formatToParts(new Date());
+  const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  return {
+    date: `${values.weekday}, ${values.month} ${values.day}`,
+    hour: Number(values.hour),
+  };
+}
+
+function greetingForHour(hour) {
+  if (hour >= 5 && hour < 12) {
+    return { title: "Good morning", icon: "☀️", message: "A fresh start is already yours. Choose one small win." };
+  }
+  if (hour >= 12 && hour < 17) {
+    return { title: "Good afternoon", icon: "🌤️", message: "Keep your momentum going. One focused step is enough." };
+  }
+  if (hour >= 17 && hour < 21) {
+    return { title: "Good evening", icon: "🌅", message: "Close the day with intention and celebrate your progress." };
+  }
+  return { title: "Good night", icon: "🌙", message: "Slow down, reset, and prepare for a calmer tomorrow." };
+}
 
 export default function Dashboard() {
   const {
@@ -24,9 +53,18 @@ export default function Dashboard() {
   const [saving, setSaving] = useState(false);
 
   const today = todayKey();
-  const activeHabits = habits.filter((habit) => habitActiveOn(habit, today));
-  const dueHabits = activeHabits.filter((habit) => habitScheduledOn(habit, today));
+  const ist = useMemo(istDateParts, []);
+  const greeting = greetingForHour(ist.hour);
+  const activeHabits = useMemo(
+    () => habits.filter((habit) => habitActiveOn(habit, today)),
+    [habits, today],
+  );
+  const dueHabits = useMemo(
+    () => activeHabits.filter((habit) => habitScheduledOn(habit, today)),
+    [activeHabits, today],
+  );
   const completed = dueHabits.filter((habit) => habit.completions?.[today]).length;
+  const remaining = Math.max(0, dueHabits.length - completed);
   const progress = dueHabits.length
     ? Math.round((completed / dueHabits.length) * 100)
     : 0;
@@ -62,12 +100,6 @@ export default function Dashboard() {
     }
   };
 
-  const formattedDate = dateFromKey(today).toLocaleDateString("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-  });
-
   return (
     <main className="main-content">
       <Header title="Dashboard" />
@@ -75,9 +107,9 @@ export default function Dashboard() {
         {error && <div className="form-error" role="alert">{error}</div>}
         <section className="welcome-section">
           <div>
-            <p className="date-label">{formattedDate}</p>
-            <h1>Good morning! ☀️</h1>
-            <p className="welcome-description">Make today count. Every small step matters.</p>
+              <p className="date-label">{ist.date} · IST</p>
+              <h1>{greeting.title}! <span>{greeting.icon}</span></h1>
+              <p className="welcome-description">{greeting.message}</p>
           </div>
           <button type="button" className="primary-button" onClick={openCreate}>
             <Plus size={17} />
@@ -97,11 +129,12 @@ export default function Dashboard() {
           </div>
           <div className="overview-card"><div className="card-heading"><span>Total habits</span><span>✓</span></div><h2>{activeHabits.length}</h2><p>Active routines</p></div>
           <div className="overview-card"><div className="card-heading"><span>Completed</span><span>✓</span></div><h2>{completed}</h2><p>Completed today</p></div>
+          <div className="overview-card"><div className="card-heading"><span>Remaining</span><span>○</span></div><h2>{remaining}</h2><p>Left for today</p></div>
           <div className="overview-card"><div className="card-heading"><span>Current streak</span><span>🔥</span></div><h2>{streak} days</h2><p>Keep it going</p></div>
-          <div className="overview-card premium-card">
-            <div className="card-heading"><span>DayFlow Premium</span><span>✦</span></div>
-            <h2>Coming Soon</h2>
-            <p>Advanced coaching and insights are on the way.</p>
+          <div className="overview-card achievement-card">
+            <div className="card-heading"><span>Daily momentum</span><span>✦</span></div>
+            <h2>{dueHabits.length && remaining === 0 ? "Perfect day!" : "Keep moving"}</h2>
+            <p>{dueHabits.length && remaining === 0 ? "Every scheduled habit is complete." : "Small steps compound into lasting change."}</p>
           </div>
         </section>
 
@@ -145,13 +178,14 @@ export default function Dashboard() {
                     >
                       {isExpanded ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
                     </button>
-                    <button
-                      type="button"
-                      className={`complete-button ${isComplete ? "completed" : ""}`}
-                      onClick={() => void toggleHabit(habit.id, today).catch((requestError) => setError(requestError.message))}
-                    >
-                      {isComplete ? "✓ Completed" : "Mark done"}
-                    </button>
+                    <label className={`complete-checkbox ${isComplete ? "completed" : ""}`}>
+                      <input
+                        type="checkbox"
+                        checked={isComplete}
+                        onChange={() => void toggleHabit(habit.id, today).catch((requestError) => setError(requestError.message))}
+                      />
+                      <span>{isComplete ? "Completed" : "Mark done"}</span>
+                    </label>
                   </div>
                   {habit.subtasks.length > 0 && (
                     <div className="habit-progress-bar">

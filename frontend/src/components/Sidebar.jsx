@@ -105,6 +105,22 @@ export default function Sidebar({ authPending = false }) {
           </div>
         </div>
       </aside>
+
+      <nav className="mobile-bottom-nav" aria-label="Primary navigation">
+        {links.map(({ to, label, icon: Icon }) => (
+          <NavLink
+            key={to}
+            to={to}
+            className={({ isActive }) =>
+              `mobile-bottom-link ${isActive ? "active" : ""}`
+            }
+            aria-label={label}
+          >
+            <Icon size={20} />
+            <span>{label === "AI Assistant" ? "Coach" : label === "My Habits" ? "Habits" : label}</span>
+          </NavLink>
+        ))}
+      </nav>
     </>
   );
 }
