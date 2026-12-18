@@ -37,6 +37,7 @@ export default function Assistant() {
       }
       const data = await apiRequest("/ai/chat", {
         method: "POST",
+        timeout: 60000,
         body: JSON.stringify({
           prompt,
           habits: habits.map(({ name, category, schedule, completions }) => ({

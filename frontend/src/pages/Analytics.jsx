@@ -20,13 +20,9 @@ export default function Analytics() {
     let active = true;
     setLoading(true);
     setError("");
-    Promise.all([
-      apiRequest("/analytics/summary"),
-      apiRequest("/analytics/weekly"),
-      apiRequest("/analytics/monthly"),
-    ])
-      .then(([summary, weekly, monthly]) => {
-        if (active) setApiAnalytics({ summary: summary.summary, weekly: weekly.weekly, monthly: monthly.monthly });
+    apiRequest("/analytics", { timeout: 12000 })
+      .then((data) => {
+        if (active) setApiAnalytics(data);
       })
       .catch((requestError) => {
         if (active) setError(requestError.message);
@@ -37,7 +33,7 @@ export default function Analytics() {
     return () => {
       active = false;
     };
-  }, [remoteMode, habits, today]);
+  }, [remoteMode]);
 
   const active = habits.filter((habit) => habitActiveOn(habit, today));
   const dueToday = active.filter((habit) => habitScheduledOn(habit, today));

@@ -28,6 +28,72 @@
   --shadow: 0 18px 50px rgba(0, 0, 0, .28);
 }
 
+.page-loading {
+  overflow: hidden;
+}
+
+.skeleton {
+  display: block;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--border) 72%, transparent),
+    color-mix(in srgb, var(--surface) 88%, transparent),
+    color-mix(in srgb, var(--border) 72%, transparent)
+  );
+  background-size: 220% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-short {
+  width: 92px;
+  height: 14px;
+}
+
+.skeleton-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+.skeleton-title {
+  width: min(310px, 70%);
+  height: 34px;
+  margin: 18px 0 12px;
+}
+
+.skeleton-copy {
+  width: min(460px, 82%);
+  height: 16px;
+  margin-bottom: 30px;
+}
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.skeleton-card {
+  height: 150px;
+  border-radius: var(--radius);
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
 body {
   background:
     radial-gradient(circle at 80% 0%, rgba(112, 87, 231, .07), transparent 25rem),
@@ -887,6 +953,9 @@ body {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
   }
+  .skeleton-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 680px) {
@@ -910,6 +979,9 @@ body {
   .analytics-grid,
   .settings-layout,
   .calendar-layout {
+    grid-template-columns: 1fr;
+  }
+  .skeleton-grid {
     grid-template-columns: 1fr;
   }
   .overview-card {

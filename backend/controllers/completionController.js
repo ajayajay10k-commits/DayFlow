@@ -49,15 +49,17 @@ export async function setHabitCompletion(req, res, next) {
       (typeof subHabitId !== "string" || !subHabitId)) {
       return res.status(400).json({ message: "subHabitId must be a non-empty string." });
     }
-    const habit = await prisma.habit.findFirst({
-      where: { id: habitId, userId: req.user.id },
-    });
+    const [habit, settings] = await Promise.all([
+      prisma.habit.findFirst({
+        where: { id: habitId, userId: req.user.id },
+      }),
+      prisma.userSettings.findUnique({
+        where: { userId: req.user.id },
+        select: { timezone: true },
+      }),
+    ]);
     if (!habit) return res.status(404).json({ message: "Habit was not found." });
     if (!habit.enabled) return res.status(400).json({ message: "Disabled habits cannot be completed." });
-    const settings = await prisma.userSettings.findUnique({
-      where: { userId: req.user.id },
-      select: { timezone: true },
-    });
     const today = dateKeyInTimezone(settings?.timezone || "Asia/Kolkata");
     const dateKey = dateValue.toISOString().slice(0, 10);
     if (dateKey > today) return res.status(400).json({ message: "Future dates cannot be completed." });

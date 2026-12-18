@@ -6,6 +6,29 @@ import { getJwtSecret, jwtAlgorithm, jwtConfigurationError } from "../utils/jwt.
 
 const googleClient = new OAuth2Client();
 
+const defaultSettings = {
+  theme: "light",
+  dailyReminder: false,
+  weeklySummary: true,
+  browserReminder: false,
+  timezone: "Asia/Kolkata",
+  weekStartsOn: 1,
+};
+
+const bootstrapInclude = {
+  settings: true,
+  habits: {
+    include: {
+      subHabits: {
+        orderBy: { sortOrder: "asc" },
+        include: { completions: true },
+      },
+      completions: true,
+    },
+    orderBy: { createdAt: "desc" },
+  },
+};
+
 function hasStrongJwtSecret() {
   return Boolean(getJwtSecret());
 }
@@ -196,7 +219,7 @@ export async function googleLogin(req, res, next) {
   }
 }
 
-export async function googleStatus(req, res, next) {
+export function googleStatus(req, res) {
   const clientId = googleClientId();
   if (
     !clientId ||
@@ -206,12 +229,7 @@ export async function googleStatus(req, res, next) {
     return res.json({ enabled: false });
   }
 
-  try {
-    await prisma.user.findFirst({ select: { id: true } });
-    return res.json({ enabled: true });
-  } catch (error) {
-    return next(error);
-  }
+  return res.json({ enabled: true });
 }
 
 export async function me(req, res, next) {
@@ -222,6 +240,25 @@ export async function me(req, res, next) {
     });
     if (!user) return res.status(404).json({ message: "User account was not found." });
     return res.json({ user });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+export async function bootstrap(req, res, next) {
+  try {
+    const account = await prisma.user.findUnique({
+      where: { id: req.user.id },
+      include: bootstrapInclude,
+    });
+    if (!account) return res.status(404).json({ message: "User account was not found." });
+
+    const { settings, habits, ...user } = account;
+    return res.json({
+      user: publicUser(user),
+      habits,
+      settings: settings || defaultSettings,
+    });
   } catch (error) {
     return next(error);
   }

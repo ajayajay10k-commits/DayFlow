@@ -135,6 +135,12 @@ test(
       });
       assert.equal(invalidSettings.response.status, 400);
 
+      const bootstrapped = await request("/api/auth/bootstrap", { token });
+      assert.equal(bootstrapped.response.status, 200);
+      assert.equal(bootstrapped.data.user.email, firstEmail);
+      assert.equal(bootstrapped.data.settings.timezone, "UTC");
+      assert.equal(bootstrapped.data.habits.length, 0);
+
       const today = dateKeyInTimezone("UTC");
       const created = await request("/api/habits", {
         token,
@@ -154,6 +160,10 @@ test(
       assert.equal(created.data.habit.startDate.slice(0, 10), today);
       assert.equal(created.data.habit.reminderEnabled, true);
       assert.equal(created.data.habit.reminderTime, "08:30");
+
+      const bootstrappedWithHabit = await request("/api/auth/bootstrap", { token });
+      assert.equal(bootstrappedWithHabit.data.habits.length, 1);
+      assert.equal(bootstrappedWithHabit.data.habits[0].id, habitId);
 
       const addedSubHabit = await request(`/api/habits/${habitId}/subhabits`, {
         token,
@@ -210,6 +220,12 @@ test(
       assert.equal(habitCompletion.response.status, 200);
       assert.equal(habitCompletion.data.completion.completed, true);
       assert.ok(habitCompletion.data.completion.completedAt);
+
+      const analyticsOverview = await request("/api/analytics", { token });
+      assert.equal(analyticsOverview.response.status, 200);
+      assert.equal(analyticsOverview.data.summary.completedToday, 1);
+      assert.equal(analyticsOverview.data.weekly.length, 7);
+      assert.equal(analyticsOverview.data.monthly.completed, 1);
       const repeatedCompletion = await request("/api/completions", {
         token,
         method: "POST",

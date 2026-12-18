@@ -3,10 +3,11 @@ import { isValidTimezone } from "../utils/dates.js";
 
 export async function getSettings(req, res, next) {
   try {
-    let settings = await prisma.userSettings.findUnique({ where: { userId: req.user.id } });
-    if (!settings) {
-      settings = await prisma.userSettings.create({ data: { userId: req.user.id } });
-    }
+    const settings = await prisma.userSettings.upsert({
+      where: { userId: req.user.id },
+      create: { userId: req.user.id },
+      update: {},
+    });
     res.json({ settings });
   } catch (error) {
     next(error);

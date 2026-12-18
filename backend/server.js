@@ -74,6 +74,16 @@ app.use(
 // JSON parsing
 app.use(express.json({ limit: "1mb" }));
 
+app.use((req, res, next) => {
+  const timeoutMs = req.path.startsWith("/api/ai/") ? 60000 : 30000;
+  res.setTimeout(timeoutMs, () => {
+    if (!res.headersSent) {
+      res.status(504).json({ message: "The request timed out. Please try again." });
+    }
+  });
+  next();
+});
+
 // Health check: Express + MySQL
 app.get("/api/health", async (req, res) => {
   try {

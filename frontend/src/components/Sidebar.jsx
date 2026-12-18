@@ -22,7 +22,7 @@ const links = [
   { to: "/settings", label: "Settings", icon: Settings },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({ authPending = false }) {
   const [open, setOpen] = useState(false);
   const { user, saveUser } = useApp();
   const navigate = useNavigate();
@@ -93,11 +93,11 @@ export default function Sidebar() {
           </div>
           <div className="sidebar-profile">
             <div className="profile-avatar">
-              {(user?.name || "DayFlow User").charAt(0).toUpperCase()}
+              {(authPending ? "DayFlow" : user?.name || "DayFlow User").charAt(0).toUpperCase()}
             </div>
             <div className="profile-copy">
-              <h4>{user?.name || "DayFlow User"}</h4>
-              <p>{user?.email || "Personal workspace"}</p>
+              <h4>{authPending ? "DayFlow workspace" : user?.name || "DayFlow User"}</h4>
+              <p>{authPending ? "Preparing your workspace" : user?.email || "Personal workspace"}</p>
             </div>
             <button type="button" onClick={logout} aria-label="Logout">
               <LogOut size={16} />

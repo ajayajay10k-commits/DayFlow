@@ -1,48 +1,96 @@
+import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import Sidebar from "./components/Sidebar";
-import Dashboard from "./pages/Dashboard";
-import Habits from "./pages/Habits";
-import Calendar from "./pages/Calendar";
-import Analytics from "./pages/Analytics";
-import Settings from "./pages/Settings";
-import Assistant from "./pages/Assistant";
 import Login from "./pages/Login";
 import { useApp } from "./context/AppContext";
 
-function ProtectedLayout() {
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Habits = lazy(() => import("./pages/Habits"));
+const Calendar = lazy(() => import("./pages/Calendar"));
+const Analytics = lazy(() => import("./pages/Analytics"));
+const Settings = lazy(() => import("./pages/Settings"));
+const Assistant = lazy(() => import("./pages/Assistant"));
+
+function PageLoading() {
+  return (
+    <main className="main-content page-loading" aria-busy="true">
+      <div className="topbar">
+        <span className="skeleton skeleton-short" />
+        <span className="skeleton skeleton-avatar" />
+      </div>
+      <div className="dashboard-content">
+        <span className="skeleton skeleton-title" />
+        <span className="skeleton skeleton-copy" />
+        <div className="skeleton-grid">
+          {Array.from({ length: 4 }, (_, index) => (
+            <span className="skeleton skeleton-card" key={index} />
+          ))}
+        </div>
+      </div>
+    </main>
+  );
+}
+
+function AuthPendingPage() {
+  return (
+    <main className="main-content page-loading" aria-busy="true">
+      <div className="topbar">
+        <span className="skeleton skeleton-short" />
+        <span className="skeleton skeleton-avatar" />
+      </div>
+      <div className="dashboard-content">
+        <span className="skeleton skeleton-title" />
+        <span className="skeleton skeleton-copy" />
+        <div className="skeleton-grid">
+          {Array.from({ length: 4 }, (_, index) => (
+            <span className="skeleton skeleton-card" key={index} />
+          ))}
+        </div>
+      </div>
+    </main>
+  );
+}
+
+function ProtectedLayout({ authPending = false }) {
   return (
     <div className="app-container">
-      <Sidebar />
-      <Routes>
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/habits" element={<Habits />} />
-        <Route path="/calendar" element={<Calendar />} />
-        <Route path="/analytics" element={<Analytics />} />
-        <Route path="/assistant" element={<Assistant />} />
-        <Route path="/settings" element={<Settings />} />
-        <Route path="*" element={<Navigate to="/dashboard" replace />} />
-      </Routes>
+      <Sidebar authPending={authPending} />
+      {authPending ? (
+        <AuthPendingPage />
+      ) : (
+        <Suspense fallback={<PageLoading />}>
+          <Routes>
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/habits" element={<Habits />} />
+            <Route path="/calendar" element={<Calendar />} />
+            <Route path="/analytics" element={<Analytics />} />
+            <Route path="/assistant" element={<Assistant />} />
+            <Route path="/settings" element={<Settings />} />
+            <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          </Routes>
+        </Suspense>
+      )}
     </div>
   );
 }
 
 function App() {
-  const { user, authReady } = useApp();
+  const { user, authPending } = useApp();
 
-  if (!authReady) {
-    return <main className="main-content" role="status">Checking your session...</main>;
-  }
+  if (authPending) return <ProtectedLayout authPending />;
 
   return (
-    <Routes>
-      <Route path="/login" element={user ? <Navigate to="/dashboard" /> : <Login />} />
-      <Route path="/register" element={<Navigate to="/login" replace />} />
-      <Route
-        path="/*"
-        element={user ? <ProtectedLayout /> : <Navigate to="/login" replace />}
-      />
-    </Routes>
+    <Suspense fallback={<PageLoading />}>
+      <Routes>
+        <Route path="/login" element={user ? <Navigate to="/dashboard" /> : <Login />} />
+        <Route path="/register" element={<Navigate to="/login" replace />} />
+        <Route
+          path="/*"
+          element={user ? <ProtectedLayout /> : <Navigate to="/login" replace />}
+        />
+      </Routes>
+    </Suspense>
   );
 }
 
