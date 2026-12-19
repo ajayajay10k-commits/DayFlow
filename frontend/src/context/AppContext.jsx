@@ -20,6 +20,8 @@ const defaultSettings = {
   weekStartsOn: 1,
 };
 
+const bootstrapCacheKey = "dayflow_bootstrap";
+
 function dayKey(date) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 }
@@ -61,6 +63,23 @@ function normalizeHabit(habit, today) {
   };
 }
 
+function readBootstrapCache(token) {
+  if (!token || !apiAvailable()) return null;
+  try {
+    const cache = JSON.parse(localStorage.getItem(bootstrapCacheKey));
+    return cache?.token === token ? cache : null;
+  } catch {
+    return null;
+  }
+}
+
+function cacheBootstrap(token, data) {
+  localStorage.setItem(
+    bootstrapCacheKey,
+    JSON.stringify({ token, ...data }),
+  );
+}
+
 const initialHabits = [
   {
     id: "habit-morning",
@@ -95,9 +114,12 @@ const initialHabits = [
 
 export function AppProvider({ children }) {
   const [token, setToken] = useState(() => localStorage.getItem("dayflow_token"));
+  const [cachedBootstrap] = useState(() => readBootstrapCache(token));
   const [authReady] = useState(true);
   const [settings, setSettings] = useState(() => {
-    if (apiAvailable()) return defaultSettings;
+    if (apiAvailable()) {
+      return { ...defaultSettings, ...cachedBootstrap?.settings };
+    }
     try {
       return { ...defaultSettings, ...JSON.parse(localStorage.getItem("dayflow_settings")) };
     } catch {
@@ -105,16 +127,28 @@ export function AppProvider({ children }) {
     }
   });
   const [habits, setHabits] = useState(() => {
-    if (apiAvailable()) return [];
+    if (apiAvailable()) {
+      if (!cachedBootstrap?.habits) return [];
+      const accountToday = dateKeyInTimezone(
+        cachedBootstrap.settings?.timezone || "Asia/Kolkata",
+      );
+      return cachedBootstrap.habits.map((habit) =>
+        normalizeHabit(habit, accountToday),
+      );
+    }
     try {
       return JSON.parse(localStorage.getItem("dayflow_habits")) || initialHabits;
     } catch {
       return initialHabits;
     }
   });
-  const [theme, setThemeState] = useState(() => localStorage.getItem("dayflow_theme") || "light");
+  const [theme, setThemeState] = useState(
+    () => cachedBootstrap?.settings?.theme ||
+      localStorage.getItem("dayflow_theme") ||
+      "light",
+  );
   const [user, setUser] = useState(() => {
-    if (apiAvailable()) return null;
+    if (apiAvailable()) return cachedBootstrap?.user || null;
     try {
       return JSON.parse(localStorage.getItem("dayflow_user")) || null;
     } catch {
@@ -170,6 +204,7 @@ export function AppProvider({ children }) {
     else {
       localStorage.removeItem("dayflow_user");
       localStorage.removeItem("dayflow_token");
+      localStorage.removeItem(bootstrapCacheKey);
       setToken(null);
       setAuthError("");
       if (apiAvailable()) {
@@ -241,6 +276,8 @@ export function AppProvider({ children }) {
     const data = await apiRequest("/auth/login", {
       method: "POST",
       body: JSON.stringify({ email, password }),
+      timeout: 30000,
+      retries: 2,
     });
     localStorage.setItem("dayflow_token", data.token);
     setToken(data.token);
@@ -255,6 +292,8 @@ export function AppProvider({ children }) {
     const data = await apiRequest("/auth/google", {
       method: "POST",
       body: JSON.stringify({ credential }),
+      timeout: 30000,
+      retries: 2,
     });
     localStorage.setItem("dayflow_token", data.token);
     setToken(data.token);
@@ -270,6 +309,7 @@ export function AppProvider({ children }) {
     const data = await apiRequest("/auth/register", {
       method: "POST",
       body: JSON.stringify({ name, email, password }),
+      timeout: 30000,
     });
     localStorage.setItem("dayflow_token", data.token);
     setToken(data.token);
@@ -277,18 +317,22 @@ export function AppProvider({ children }) {
   }, [saveUser]);
 
   useEffect(() => {
-    if (!token || !apiAvailable() || user) return;
+    if (!token || !apiAvailable()) return;
     let active = true;
     if (!validationRef.current || validationRef.current.token !== token) {
       validationRef.current = {
         token,
-        promise: apiRequest("/auth/bootstrap", { timeout: 12000 }),
+        promise: apiRequest("/auth/bootstrap", {
+          timeout: 30000,
+          retries: 2,
+        }),
       };
     }
     validationRef.current.promise
       .then((data) => {
         if (!active) return;
         saveUser(data.user);
+        cacheBootstrap(token, data);
         setSettings({ ...defaultSettings, ...data.settings });
         setThemeState(data.settings.theme);
         setNotificationsState({
@@ -299,16 +343,20 @@ export function AppProvider({ children }) {
         const accountToday = dateKeyInTimezone(data.settings.timezone || "Asia/Kolkata");
         setHabits(data.habits.map((habit) => normalizeHabit(habit, accountToday)));
       })
-      .catch(() => {
+      .catch((error) => {
         if (active) {
-          saveUser(null);
-          setAuthError("Your saved session could not be verified. Please sign in again.");
+          if (error.status === 401 || error.status === 404) {
+            saveUser(null);
+            setAuthError("Your saved session has expired. Please sign in again.");
+          } else {
+            setAuthError("The server is starting up. Please wait and try again.");
+          }
         }
       });
     return () => {
       active = false;
     };
-  }, [token, user, saveUser]);
+  }, [token, saveUser]);
 
   const createHabit = useCallback(async (habit) => {
     if (apiAvailable() && token) {
@@ -486,7 +534,7 @@ export function AppProvider({ children }) {
     }
   }, [token, todayKey]);
 
-  const authPending = Boolean(token && !user);
+  const authPending = Boolean(token && !user && !authError);
   const remoteMode = apiAvailable() && Boolean(token);
   const value = useMemo(
     () => ({
