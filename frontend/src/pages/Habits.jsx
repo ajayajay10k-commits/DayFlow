@@ -55,10 +55,11 @@ export default function Habits() {
   };
 
   const removeHabit = async () => {
+    const target = deleteTarget;
+    setDeleteTarget(null);
     setError("");
     try {
-      await deleteHabit(deleteTarget.id);
-      setDeleteTarget(null);
+      await deleteHabit(target.id);
     } catch (requestError) {
       setError(requestError.message);
     }

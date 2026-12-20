@@ -5,7 +5,7 @@ import Header from "../components/Header";
 import { useApp } from "../context/AppContext";
 
 export default function Settings() {
-  const { user, saveUser, updateProfile, theme, notifications, settings, saveSettings, remoteMode } = useApp();
+  const { user, logout, updateProfile, theme, notifications, settings, saveSettings, remoteMode } = useApp();
   const navigate = useNavigate();
   const [profile, setProfile] = useState({
     name: user?.name || "",
@@ -154,7 +154,7 @@ export default function Settings() {
           <section className="settings-card danger-card">
             <h2>Account</h2>
             <p>Sign out of DayFlow on this device.</p>
-            <button type="button" className="danger-outline-button" onClick={() => { saveUser(null); navigate("/login"); }}>
+            <button type="button" className="danger-outline-button" onClick={() => { logout(); navigate("/login"); }}>
               <LogOut size={16} /> Logout
             </button>
           </section>

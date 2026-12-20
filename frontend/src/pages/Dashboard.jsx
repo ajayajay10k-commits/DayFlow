@@ -91,10 +91,11 @@ export default function Dashboard() {
   };
 
   const removeHabit = async () => {
+    const target = deleteTarget;
+    setDeleteTarget(null);
     setError("");
     try {
-      await deleteHabit(deleteTarget.id);
-      setDeleteTarget(null);
+      await deleteHabit(target.id);
     } catch (requestError) {
       setError(requestError.message);
     }
@@ -182,9 +183,16 @@ export default function Dashboard() {
                       <input
                         type="checkbox"
                         checked={isComplete}
+                        disabled={habit.subtasks.length > 0}
                         onChange={() => void toggleHabit(habit.id, today).catch((requestError) => setError(requestError.message))}
                       />
-                      <span>{isComplete ? "Completed" : "Mark done"}</span>
+                      <span>
+                        {isComplete
+                          ? "Completed"
+                          : habit.subtasks.length > 0
+                            ? "Complete sub-habits"
+                            : "Mark done"}
+                      </span>
                     </label>
                   </div>
                   {habit.subtasks.length > 0 && (

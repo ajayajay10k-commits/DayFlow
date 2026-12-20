@@ -72,16 +72,47 @@ export async function setHabitCompletion(req, res, next) {
         where: { id: subHabitId, habitId: habit.id, enabled: true },
       });
       if (!subHabit) return res.status(404).json({ message: "Sub-habit was not found." });
-      const record = await prisma.subHabitCompletion.upsert({
-        where: { subHabitId_date: { subHabitId, date: dateValue } },
-        create: {
-          userId: req.user.id,
-          subHabitId,
-          date: dateValue,
-          completed,
-          completedAt: completed ? new Date() : null,
-        },
-        update: { completed, completedAt: completed ? new Date() : null },
+      const record = await prisma.$transaction(async (tx) => {
+        const completion = await tx.subHabitCompletion.upsert({
+          where: { subHabitId_date: { subHabitId, date: dateValue } },
+          create: {
+            userId: req.user.id,
+            subHabitId,
+            date: dateValue,
+            completed,
+            completedAt: completed ? new Date() : null,
+          },
+          update: { completed, completedAt: completed ? new Date() : null },
+        });
+        const subHabits = await tx.subHabit.findMany({
+          where: { habitId: habit.id, enabled: true },
+          select: {
+            id: true,
+            completions: {
+              where: { date: dateValue },
+              select: { completed: true },
+            },
+          },
+        });
+        const parentCompleted = subHabits.length > 0 &&
+          subHabits.every(
+            (subHabitItem) => subHabitItem.completions[0]?.completed === true,
+          );
+        await tx.habitCompletion.upsert({
+          where: { habitId_date: { habitId: habit.id, date: dateValue } },
+          create: {
+            userId: req.user.id,
+            habitId: habit.id,
+            date: dateValue,
+            completed: parentCompleted,
+            completedAt: parentCompleted ? new Date() : null,
+          },
+          update: {
+            completed: parentCompleted,
+            completedAt: parentCompleted ? new Date() : null,
+          },
+        });
+        return completion;
       });
       return res.status(200).json({ completion: record });
     }

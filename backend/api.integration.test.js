@@ -262,16 +262,27 @@ test(
         },
       });
       assert.equal(subHabitCompletion.response.status, 200);
+      const secondSubHabitCompletion = await request("/api/completions", {
+        token,
+        method: "POST",
+        body: {
+          habitId,
+          subHabitId: addedSubHabit.data.subHabit.id,
+          date: today,
+          completed: true,
+        },
+      });
+      assert.equal(secondSubHabitCompletion.response.status, 200);
 
       const history = await request(`/api/completions?start=${today}&end=${today}`, { token });
       assert.equal(history.data.completions.length, 1);
-      assert.equal(history.data.subHabitCompletions.length, 1);
+      assert.equal(history.data.subHabitCompletions.length, 2);
 
       const summary = await request("/api/analytics/summary", { token });
       assert.equal(summary.data.summary.totalCompleted, 1);
       assert.equal(summary.data.summary.completionRate, 100);
       assert.equal(summary.data.summary.currentStreak, 1);
-      assert.equal(summary.data.summary.subHabitCompleted, 1);
+      assert.equal(summary.data.summary.subHabitCompleted, 2);
       const weekly = await request("/api/analytics/weekly", { token });
       assert.ok(weekly.data.weekly.some((day) => day.date === today && day.completed === 1));
       const monthly = await request("/api/analytics/monthly", { token });

@@ -22,13 +22,13 @@ const links = [
   { to: "/settings", label: "Settings", icon: Settings },
 ];
 
-export default function Sidebar({ authPending = false }) {
+export default function Sidebar() {
   const [open, setOpen] = useState(false);
-  const { user, saveUser } = useApp();
+  const { user, isGuest, logout: logoutUser } = useApp();
   const navigate = useNavigate();
 
   const logout = () => {
-    saveUser(null);
+    logoutUser();
     navigate("/login");
   };
 
@@ -93,13 +93,21 @@ export default function Sidebar({ authPending = false }) {
           </div>
           <div className="sidebar-profile">
             <div className="profile-avatar">
-              {(authPending ? "DayFlow" : user?.name || "DayFlow User").charAt(0).toUpperCase()}
+              {(isGuest ? "Guest" : user?.name || "DayFlow User").charAt(0).toUpperCase()}
             </div>
             <div className="profile-copy">
-              <h4>{authPending ? "DayFlow workspace" : user?.name || "DayFlow User"}</h4>
-              <p>{authPending ? "Preparing your workspace" : user?.email || "Personal workspace"}</p>
+              <h4>{isGuest ? "Guest workspace" : user?.name || "DayFlow User"}</h4>
+              <p>
+                {isGuest
+                  ? "Login / Sign Up to save new progress"
+                  : user?.email || "Personal workspace"}
+              </p>
             </div>
-            <button type="button" onClick={logout} aria-label="Logout">
+            <button
+              type="button"
+              onClick={logout}
+              aria-label={isGuest ? "Exit guest mode" : "Logout"}
+            >
               <LogOut size={16} />
             </button>
           </div>

@@ -52,43 +52,57 @@ function AuthPendingPage() {
   );
 }
 
-function ProtectedLayout({ authPending = false }) {
+function ProtectedLayout() {
   return (
     <div className="app-container">
-      <Sidebar authPending={authPending} />
-      {authPending ? (
-        <AuthPendingPage />
-      ) : (
-        <Suspense fallback={<PageLoading />}>
-          <Routes>
-            <Route path="/" element={<Navigate to="/dashboard" replace />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/habits" element={<Habits />} />
-            <Route path="/calendar" element={<Calendar />} />
-            <Route path="/analytics" element={<Analytics />} />
-            <Route path="/assistant" element={<Assistant />} />
-            <Route path="/settings" element={<Settings />} />
-            <Route path="*" element={<Navigate to="/dashboard" replace />} />
-          </Routes>
-        </Suspense>
-      )}
+      <Sidebar />
+      <Suspense fallback={<PageLoading />}>
+        <Routes>
+          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/habits" element={<Habits />} />
+          <Route path="/calendar" element={<Calendar />} />
+          <Route path="/analytics" element={<Analytics />} />
+          <Route path="/assistant" element={<Assistant />} />
+          <Route path="/settings" element={<Settings />} />
+          <Route path="*" element={<Navigate to="/dashboard" replace />} />
+        </Routes>
+      </Suspense>
     </div>
   );
 }
 
 function App() {
-  const { user, authPending } = useApp();
+  const { authStatus, isGuest } = useApp();
 
-  if (authPending) return <ProtectedLayout authPending />;
+  if (authStatus === "loading") return <AuthPendingPage />;
 
   return (
     <Suspense fallback={<PageLoading />}>
       <Routes>
-        <Route path="/login" element={user ? <Navigate to="/dashboard" /> : <Login />} />
-        <Route path="/register" element={user ? <Navigate to="/dashboard" /> : <Register />} />
+        <Route
+          path="/login"
+          element={
+            authStatus === "authenticated" || isGuest
+              ? <Navigate to="/dashboard" replace />
+              : <Login />
+          }
+        />
+        <Route
+          path="/register"
+          element={
+            authStatus === "authenticated" || isGuest
+              ? <Navigate to="/dashboard" replace />
+              : <Register />
+          }
+        />
         <Route
           path="/*"
-          element={user ? <ProtectedLayout /> : <Navigate to="/login" replace />}
+          element={
+            authStatus === "authenticated" || isGuest
+              ? <ProtectedLayout />
+              : <Navigate to="/login" replace />
+          }
         />
       </Routes>
     </Suspense>

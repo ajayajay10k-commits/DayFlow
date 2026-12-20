@@ -4,7 +4,7 @@ import { useApp } from "../context/AppContext";
 import GoogleSignInButton from "../components/GoogleSignInButton";
 
 export default function Login() {
-  const { loginWithGoogle, authError } = useApp();
+  const { loginWithGoogle, enterGuestMode, authError } = useApp();
   const navigate = useNavigate();
   const [error, setError] = useState("");
 
@@ -15,6 +15,11 @@ export default function Login() {
     } catch (requestError) {
       setError(requestError.message);
     }
+  };
+
+  const continueAsGuest = () => {
+    enterGuestMode();
+    navigate("/dashboard", { replace: true });
   };
 
   return (
@@ -42,6 +47,16 @@ export default function Login() {
         {authError && <div className="form-error" role="alert">{authError}</div>}
         {error && <div className="form-error" role="alert">{error}</div>}
         <GoogleSignInButton onSuccess={googleSignIn} onError={setError} />
+        <button
+          type="button"
+          className="secondary-button auth-submit"
+          onClick={continueAsGuest}
+        >
+          Continue Without Login
+        </button>
+        <p className="auth-security-note">
+          Guest progress stays in this tab and disappears when the page is refreshed.
+        </p>
         <p className="auth-switch">
           New to DayFlow? <Link to="/register">Create an account</Link>
         </p>
