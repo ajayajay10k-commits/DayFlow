@@ -4,7 +4,7 @@ import cors from "cors";
 import helmet from "helmet";
 import { pathToFileURL } from "node:url";
 
-import prisma from "./config/database.js";
+import prisma, { connectDatabase } from "./config/database.js";
 
 import authRoutes from "./routes/authRoutes.js";
 import habitRoutes from "./routes/habitRoutes.js";
@@ -121,7 +121,13 @@ app.use(errorMiddleware);
 export default app;
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  app.listen(port, () => {
-    console.log(`DayFlow API listening on port ${port}`);
-  });
+  try {
+    await connectDatabase();
+    app.listen(port, () => {
+      console.log(`DayFlow API listening on port ${port}`);
+    });
+  } catch (error) {
+    console.error("Database connection failed during startup:", error.code || error.name);
+    process.exitCode = 1;
+  }
 }

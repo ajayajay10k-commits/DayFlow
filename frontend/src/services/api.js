@@ -9,7 +9,7 @@ export async function apiRequest(path, options = {}) {
   if (!API_URL) throw new Error("API URL is not configured.");
   const {
     timeout = 15000,
-    retries = 0,
+    retries = (options.method || "GET").toUpperCase() === "GET" ? 2 : 0,
     retryDelay = 500,
     ...fetchOptions
   } = options;

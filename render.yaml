@@ -3,7 +3,7 @@ services:
     name: dayflow-1-pcpr
     runtime: node
     rootDir: backend
-    buildCommand: npm ci && npm run prisma:generate
+    buildCommand: npm ci --include=dev && npm run prisma:generate && npm run prisma:deploy
     startCommand: npm start
     envVars:
       - key: NODE_ENV

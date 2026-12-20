@@ -1,3 +1,5 @@
+import { isDatabaseUnavailable } from "../config/database.js";
+
 export function notFound(req, res) {
   res.status(404).json({ message: `Route not found: ${req.method} ${req.originalUrl}` });
 }
@@ -44,7 +46,8 @@ export function errorMiddleware(error, req, res, next) {
   let status = Number.isInteger(error?.status) && error.status >= 400 && error.status < 500
     ? error.status
     : 500;
-  if (error?.code === "P2002") status = 409;
+  if (isDatabaseUnavailable(error)) status = 503;
+  else if (error?.code === "P2002") status = 409;
   else if (error?.code === "P2025") status = 404;
   else if (error?.type === "entity.parse.failed") status = 400;
   else if (error?.message === "Origin is not allowed by CORS.") status = 403;
@@ -78,6 +81,9 @@ export function errorMiddleware(error, req, res, next) {
   }
   if (error?.message === "Origin is not allowed by CORS.") {
     return res.status(status).json({ message: error.message });
+  }
+  if (status === 503 && isDatabaseUnavailable(error)) {
+    return res.status(503).json({ message: "The database is temporarily unavailable. Please try again shortly." });
   }
   res.status(status).json({
     message: status === 500 ? "An unexpected server error occurred." : error.message,
