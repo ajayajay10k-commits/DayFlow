@@ -212,45 +212,30 @@ test(
         body: { habitId, date: today, completed: "false" },
       });
       assert.equal(invalidBoolean.response.status, 400);
-      const habitCompletion = await request("/api/completions", {
+      const manualParentCompletion = await request("/api/completions", {
         token,
         method: "POST",
         body: { habitId, date: today, completed: true },
       });
-      assert.equal(habitCompletion.response.status, 200);
-      assert.equal(habitCompletion.data.completion.completed, true);
-      assert.ok(habitCompletion.data.completion.completedAt);
+      assert.equal(manualParentCompletion.response.status, 400);
 
       const analyticsOverview = await request("/api/analytics", { token });
       assert.equal(analyticsOverview.response.status, 200);
-      assert.equal(analyticsOverview.data.summary.completedToday, 1);
+      assert.equal(analyticsOverview.data.summary.completedToday, 0);
       assert.equal(analyticsOverview.data.weekly.length, 7);
-      assert.equal(analyticsOverview.data.monthly.completed, 1);
+      assert.equal(analyticsOverview.data.monthly.completed, 0);
       const repeatedCompletion = await request("/api/completions", {
         token,
         method: "POST",
         body: { habitId, date: today, completed: true },
       });
-      assert.equal(repeatedCompletion.data.completion.id, habitCompletion.data.completion.id);
+      assert.equal(repeatedCompletion.response.status, 400);
       const futureCompletion = await request("/api/completions", {
         token,
         method: "POST",
         body: { habitId, date: addDays(today, 1), completed: true },
       });
       assert.equal(futureCompletion.response.status, 400);
-      const markedIncomplete = await request(`/api/completions/${habitCompletion.data.completion.id}`, {
-        token,
-        method: "PUT",
-        body: { completed: false },
-      });
-      assert.equal(markedIncomplete.data.completion.completedAt, null);
-      const markedComplete = await request(`/api/completions/${habitCompletion.data.completion.id}`, {
-        token,
-        method: "PUT",
-        body: { completed: true },
-      });
-      assert.ok(markedComplete.data.completion.completedAt);
-
       const subHabitCompletion = await request("/api/completions", {
         token,
         method: "POST",
@@ -277,6 +262,7 @@ test(
       const history = await request(`/api/completions?start=${today}&end=${today}`, { token });
       assert.equal(history.data.completions.length, 1);
       assert.equal(history.data.subHabitCompletions.length, 2);
+      const habitCompletionId = history.data.completions[0].id;
 
       const summary = await request("/api/analytics/summary", { token });
       assert.equal(summary.data.summary.totalCompleted, 1);
@@ -296,7 +282,7 @@ test(
       assert.equal(otherUser.response.status, 201);
       const crossUserHabit = await request(`/api/habits/${habitId}`, { token: otherUser.data.token });
       assert.equal(crossUserHabit.response.status, 404);
-      const crossUserCompletion = await request(`/api/completions/${habitCompletion.data.completion.id}`, {
+      const crossUserCompletion = await request(`/api/completions/${habitCompletionId}`, {
         token: otherUser.data.token,
         method: "PUT",
         body: { completed: false },
@@ -308,7 +294,7 @@ test(
         method: "DELETE",
       });
       assert.equal(deletedSubHabit.response.status, 204);
-      const deletedCompletion = await request(`/api/completions/${habitCompletion.data.completion.id}`, {
+      const deletedCompletion = await request(`/api/completions/${habitCompletionId}`, {
         token,
         method: "DELETE",
       });

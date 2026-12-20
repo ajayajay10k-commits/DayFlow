@@ -49,13 +49,16 @@ export async function setHabitCompletion(req, res, next) {
       (typeof subHabitId !== "string" || !subHabitId)) {
       return res.status(400).json({ message: "subHabitId must be a non-empty string." });
     }
-    const [habit, settings] = await Promise.all([
+    const [habit, settings, subHabitCount] = await Promise.all([
       prisma.habit.findFirst({
         where: { id: habitId, userId: req.user.id },
       }),
       prisma.userSettings.findUnique({
         where: { userId: req.user.id },
         select: { timezone: true },
+      }),
+      prisma.subHabit.count({
+        where: { habitId, enabled: true },
       }),
     ]);
     if (!habit) return res.status(404).json({ message: "Habit was not found." });
@@ -65,6 +68,15 @@ export async function setHabitCompletion(req, res, next) {
     if (dateKey > today) return res.status(400).json({ message: "Future dates cannot be completed." });
     if (!isHabitScheduledOn(habit, dateValue)) {
       return res.status(400).json({ message: "This habit is not scheduled for the selected date." });
+    }
+
+    if (
+      (subHabitId === undefined || subHabitId === null) &&
+      subHabitCount > 0
+    ) {
+      return res.status(400).json({
+        message: "Complete every sub-habit to mark this habit complete.",
+      });
     }
 
     if (subHabitId !== undefined && subHabitId !== null) {
