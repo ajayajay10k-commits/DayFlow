@@ -1,6 +1,7 @@
 import prisma from "../config/database.js";
 import { dateKeyInTimezone, parseDateOnly } from "../utils/dates.js";
 import { isHabitScheduledOn } from "../utils/habits.js";
+import { isSubHabitScheduledOn } from "../utils/subHabitSchedule.js";
 
 export async function listCompletions(req, res, next) {
   try {
@@ -49,7 +50,7 @@ export async function setHabitCompletion(req, res, next) {
       (typeof subHabitId !== "string" || !subHabitId)) {
       return res.status(400).json({ message: "subHabitId must be a non-empty string." });
     }
-    const [habit, settings, subHabitCount] = await Promise.all([
+    const [habit, settings, subHabits] = await Promise.all([
       prisma.habit.findFirst({
         where: { id: habitId, userId: req.user.id },
       }),
@@ -57,7 +58,7 @@ export async function setHabitCompletion(req, res, next) {
         where: { userId: req.user.id },
         select: { timezone: true },
       }),
-      prisma.subHabit.count({
+      prisma.subHabit.findMany({
         where: { habitId, enabled: true },
       }),
     ]);
@@ -69,10 +70,11 @@ export async function setHabitCompletion(req, res, next) {
     if (!isHabitScheduledOn(habit, dateValue)) {
       return res.status(400).json({ message: "This habit is not scheduled for the selected date." });
     }
+    const dueSubHabits = subHabits.filter((subHabit) => isSubHabitScheduledOn(subHabit, dateValue));
 
     if (
       (subHabitId === undefined || subHabitId === null) &&
-      subHabitCount > 0
+      dueSubHabits.length > 0
     ) {
       return res.status(400).json({
         message: "Complete every sub-habit to mark this habit complete.",
@@ -84,6 +86,9 @@ export async function setHabitCompletion(req, res, next) {
         where: { id: subHabitId, habitId: habit.id, enabled: true },
       });
       if (!subHabit) return res.status(404).json({ message: "Sub-habit was not found." });
+      if (!dueSubHabits.some((item) => item.id === subHabitId)) {
+        return res.status(400).json({ message: "This sub-habit is not scheduled for the selected date." });
+      }
       const record = await prisma.$transaction(async (tx) => {
         const completion = await tx.subHabitCompletion.upsert({
           where: { subHabitId_date: { subHabitId, date: dateValue } },
@@ -97,7 +102,7 @@ export async function setHabitCompletion(req, res, next) {
           update: { completed, completedAt: completed ? new Date() : null },
         });
         const subHabits = await tx.subHabit.findMany({
-          where: { habitId: habit.id, enabled: true },
+          where: { id: { in: dueSubHabits.map((item) => item.id) } },
           select: {
             id: true,
             completions: {

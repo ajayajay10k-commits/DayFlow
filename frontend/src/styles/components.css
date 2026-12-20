@@ -344,6 +344,20 @@
   padding: 7px 8px;
 }
 
+.subtask-editor-row:has(.subhabit-schedule) {
+  flex-wrap: wrap;
+}
+
+.subtask-editor-row .subhabit-schedule {
+  flex: 1 1 180px;
+}
+
+.subhabit-schedule {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .subtask-editor-row span {
   flex: 1;
   display: flex;

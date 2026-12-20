@@ -8,6 +8,7 @@ import {
   useState,
 } from "react";
 import { apiAvailable, apiRequest } from "../services/api";
+import { subHabitScheduledOn } from "../services/subHabitSchedule";
 
 const AppContext = createContext(null);
 
@@ -52,6 +53,8 @@ function normalizeHabit(habit, today) {
         id: subtask.id,
         name: subtask.name,
         customDate: subtask.customDate?.slice(0, 10) || "",
+        schedule: subtask.schedule || (subtask.customDate ? "Custom" : "Daily"),
+        scheduleDays: subtask.scheduleDays || "[]",
         done: Boolean(completions[today]),
         completions,
       };
@@ -77,7 +80,9 @@ function deriveParentCompletions(habit, date, currentDate) {
       ),
     ]);
     for (const date of dates) {
-      completions[date] = habit.subtasks.every(
+      const due = habit.subtasks.filter((subtask) => subHabitScheduledOn(subtask, date));
+      if (!due.length) continue;
+      completions[date] = due.every(
         (subtask) =>
           (subtask.completions?.[date] ??
             (date === currentDate ? subtask.done : undefined)) === true,
@@ -504,6 +509,8 @@ export function AppProvider({ children }) {
           id: crypto.randomUUID(),
           name: subtask.name,
           customDate: subtask.customDate || "",
+          schedule: subtask.schedule || (subtask.customDate ? "Custom" : "Daily"),
+          scheduleDays: subtask.scheduleDays || [],
           done: false,
         })),
         completions: {},
@@ -594,7 +601,7 @@ export function AppProvider({ children }) {
     const current = habitsRef.current;
     const target = current.find((habit) => habit.id === id);
     if (!target) return;
-    if (target.subtasks?.length) return;
+    if (target.subtasks?.some((subtask) => subHabitScheduledOn(subtask, date))) return;
     const previous = Boolean((target.completions || {})[date]);
     const completed = !previous;
     const optimistic = current.map((habit) =>

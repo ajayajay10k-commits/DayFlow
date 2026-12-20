@@ -5,6 +5,7 @@ import HabitModal from "../components/HabitModal";
 import ConfirmDialog from "../components/ConfirmDialog";
 import { useApp } from "../context/AppContext";
 import { currentHabitStreak, habitActiveOn, habitScheduledOn } from "../services/habitSchedule";
+import { subHabitScheduledOn } from "../services/subHabitSchedule";
 
 function istDateParts() {
   const parts = new Intl.DateTimeFormat("en-US", {
@@ -149,9 +150,10 @@ export default function Dashboard() {
             {dueHabits.map((habit) => {
               const isExpanded = expanded.includes(habit.id);
               const isComplete = Boolean(habit.completions?.[today]);
-              const completedSubtasks = habit.subtasks.filter((subtask) => subtask.done).length;
-              const subtaskProgress = habit.subtasks.length
-                ? Math.round((completedSubtasks / habit.subtasks.length) * 100)
+              const dueSubtasks = habit.subtasks.filter((subtask) => subHabitScheduledOn(subtask, today));
+              const completedSubtasks = dueSubtasks.filter((subtask) => subtask.done).length;
+              const subtaskProgress = dueSubtasks.length
+                ? Math.round((completedSubtasks / dueSubtasks.length) * 100)
                 : 0;
               return (
                 <article className="habit-card" key={habit.id}>
@@ -162,7 +164,7 @@ export default function Dashboard() {
                       <h3>{habit.name}</h3>
                       {habit.description && <p>{habit.description}</p>}
                       <span className="habit-subtask-count">
-                        {completedSubtasks}/{habit.subtasks.length} sub-habits
+                        {completedSubtasks}/{dueSubtasks.length} sub-habits
                       </span>
                     </div>
                     <button
@@ -183,26 +185,26 @@ export default function Dashboard() {
                       <input
                         type="checkbox"
                         checked={isComplete}
-                        disabled={habit.subtasks.length > 0}
+                        disabled={dueSubtasks.length > 0}
                         onChange={() => void toggleHabit(habit.id, today).catch((requestError) => setError(requestError.message))}
                       />
                       <span>
                         {isComplete
                           ? "Completed"
-                          : habit.subtasks.length > 0
+                          : dueSubtasks.length > 0
                             ? "Complete sub-habits"
                             : "Mark done"}
                       </span>
                     </label>
                   </div>
-                  {habit.subtasks.length > 0 && (
+                  {dueSubtasks.length > 0 && (
                     <div className="habit-progress-bar">
                       <div style={{ width: `${subtaskProgress}%` }} />
                     </div>
                   )}
                   {isExpanded && (
                     <div className="subtask-list">
-                      {habit.subtasks.map((subtask) => (
+                      {dueSubtasks.map((subtask) => (
                         <div className="subtask-row" key={subtask.id}>
                           <label className="subtask">
                             <input
@@ -216,8 +218,8 @@ export default function Dashboard() {
                           </label>
                         </div>
                       ))}
-                      {habit.subtasks.length === 0 && (
-                        <p className="empty-subtasks">No sub-habits yet.</p>
+                      {dueSubtasks.length === 0 && (
+                        <p className="empty-subtasks">No sub-habits scheduled today.</p>
                       )}
                       <div className="habit-management">
                         <button type="button" onClick={() => { setEditingHabit(habit); setModalOpen(true); }}>

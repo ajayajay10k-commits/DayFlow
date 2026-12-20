@@ -1,11 +1,5 @@
 import prisma from "../config/database.js";
-import { parseDateOnly } from "../utils/dates.js";
-
-function customDateInput(value) {
-  if (value === null) return { value: null };
-  const parsed = parseDateOnly(value);
-  return parsed ? { value: parsed } : { error: "customDate must use a valid YYYY-MM-DD date." };
-}
+import { subHabitScheduleInput } from "../utils/subHabitSchedule.js";
 
 export async function createSubHabit(req, res, next) {
   try {
@@ -26,18 +20,14 @@ export async function createSubHabit(req, res, next) {
     if (req.body.enabled !== undefined && typeof req.body.enabled !== "boolean") {
       return res.status(400).json({ message: "enabled must be a boolean." });
     }
-    let customDate;
-    if (req.body.customDate !== undefined) {
-      const parsed = customDateInput(req.body.customDate);
-      if (parsed.error) return res.status(400).json({ message: parsed.error });
-      customDate = parsed.value;
-    }
+    const schedule = subHabitScheduleInput(req.body);
+    if (schedule.error) return res.status(400).json({ message: schedule.error });
     const subHabit = await prisma.subHabit.create({
       data: {
         habitId: habit.id,
         name: req.body.name.trim(),
         ...(req.body.description === undefined ? {} : { description: req.body.description.slice(0, 240) }),
-        ...(customDate === undefined ? {} : { customDate }),
+        ...schedule.data,
         ...(req.body.sortOrder === undefined ? {} : { sortOrder: req.body.sortOrder }),
         ...(req.body.enabled === undefined ? {} : { enabled: req.body.enabled }),
       },
@@ -85,10 +75,10 @@ export async function updateSubHabit(req, res, next) {
       }
       data.enabled = req.body.enabled;
     }
-    if (req.body.customDate !== undefined) {
-      const parsed = customDateInput(req.body.customDate);
-      if (parsed.error) return res.status(400).json({ message: parsed.error });
-      data.customDate = parsed.value;
+    if (req.body.customDate !== undefined || req.body.schedule !== undefined || req.body.scheduleDays !== undefined) {
+      const schedule = subHabitScheduleInput(req.body, subHabit);
+      if (schedule.error) return res.status(400).json({ message: schedule.error });
+      Object.assign(data, schedule.data);
     }
     if (Object.keys(data).length === 0) {
       return res.status(400).json({ message: "Provide at least one sub-habit field to update." });

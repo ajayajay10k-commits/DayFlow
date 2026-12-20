@@ -36,6 +36,64 @@ function parseScheduleDays(value) {
   }
 }
 
+function SubHabitSchedule({ value, onChange }) {
+  const schedule = value.schedule || (value.customDate ? "Custom" : "Daily");
+  const days = parseScheduleDays(value.scheduleDays);
+  const update = (fields) => onChange({ ...value, ...fields });
+  return (
+    <div className="subhabit-schedule">
+      <label>
+        Schedule
+        <select value={schedule} onChange={(event) => update({
+          schedule: event.target.value,
+          scheduleDays: event.target.value === "Monthly" ? [1] : [],
+          customDate: event.target.value === "Custom" ? value.customDate || "" : "",
+        })}>
+          {["Daily", "Weekly", "Monthly", "Custom"].map((option) => <option key={option}>{option}</option>)}
+        </select>
+      </label>
+      {schedule === "Weekly" && (
+        <fieldset>
+          <legend>Days of week</legend>
+          <div className="icon-picker">
+            {weekdayOptions.map(({ day, label }) => (
+              <label key={day} className="weekday-option">
+                <input type="checkbox" checked={days.includes(day)} onChange={(event) => update({
+                  scheduleDays: event.target.checked ? [...days, day].sort() : days.filter((item) => item !== day),
+                })} />
+                {label}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      {schedule === "Monthly" && (
+        <label>
+          Day of month
+          <input type="number" min="1" max="31" value={days[0] || ""}
+            onChange={(event) => update({ scheduleDays: event.target.value ? [Number(event.target.value)] : [] })} />
+        </label>
+      )}
+      {schedule === "Custom" && (
+        <label>
+          Date
+          <input type="date" value={value.customDate || ""}
+            onChange={(event) => update({ customDate: event.target.value })} />
+        </label>
+      )}
+    </div>
+  );
+}
+
+function subHabitScheduleValid(subtask) {
+  const schedule = subtask.schedule || (subtask.customDate ? "Custom" : "Daily");
+  const days = parseScheduleDays(subtask.scheduleDays);
+  if (schedule === "Weekly") return days.length > 0 && days.every((day) => Number.isInteger(day) && day >= 0 && day <= 6);
+  if (schedule === "Monthly") return days.length === 1 && Number.isInteger(days[0]) && days[0] >= 1 && days[0] <= 31;
+  if (schedule === "Custom") return Boolean(subtask.customDate);
+  return schedule === "Daily";
+}
+
 export default function HabitModal({ open, habit, onClose, onSave, error = "", saving = false, today = todayKey() }) {
   const [form, setForm] = useState({
     name: "",
@@ -53,7 +111,7 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
     subtasks: [],
   });
   const [subtaskName, setSubtaskName] = useState("");
-  const [subtaskDate, setSubtaskDate] = useState("");
+  const [newSubtaskSchedule, setNewSubtaskSchedule] = useState({ schedule: "Daily", scheduleDays: [], customDate: "" });
   const [editingSubtaskIndex, setEditingSubtaskIndex] = useState(null);
   const [validationError, setValidationError] = useState("");
 
@@ -95,7 +153,7 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
     }
     setValidationError("");
     setEditingSubtaskIndex(null);
-    setSubtaskDate("");
+    setNewSubtaskSchedule({ schedule: "Daily", scheduleDays: [], customDate: "" });
   }, [habit, open, today]);
 
   if (!open) return null;
@@ -115,6 +173,10 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
       setValidationError("Select at least one scheduled day.");
       return;
     }
+    if (form.subtasks.some((subtask) => !subHabitScheduleValid(subtask))) {
+      setValidationError("Choose the required days or date for each sub-habit schedule.");
+      return;
+    }
     if (form.reminderEnabled && !form.reminderTime) {
       setValidationError("Choose a reminder time.");
       return;
@@ -128,7 +190,11 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
       schedule: form.schedule,
       scheduleDays: form.schedule === "Monthly"
         ? [Number(form.monthlyDay)]
-        : form.scheduleDays,
+        : form.schedule === "Custom"
+          ? form.scheduleDays
+          : form.schedule === "Weekdays"
+            ? [1, 2, 3, 4, 5]
+            : form.schedule === "Weekends" ? [0, 6] : [],
       startDate: form.startDate,
       endDate: form.endDate || null,
       reminderEnabled: form.reminderEnabled,
@@ -141,6 +207,8 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
               ...(subtask.id ? { id: subtask.id } : {}),
               name: subtask.name,
               customDate: subtask.customDate || null,
+              schedule: subtask.schedule || (subtask.customDate ? "Custom" : "Daily"),
+              scheduleDays: parseScheduleDays(subtask.scheduleDays),
             },
       ),
     });
@@ -149,16 +217,21 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
   const addSubtask = () => {
     const name = subtaskName.trim();
     if (!name) return;
+    if (!subHabitScheduleValid(newSubtaskSchedule)) {
+      setValidationError("Choose the required days or date for the new sub-habit.");
+      return;
+    }
+    setValidationError("");
     setForm((current) => ({
       ...current,
       subtasks: [...current.subtasks, {
         name,
-        customDate: subtaskDate || "",
+        ...newSubtaskSchedule,
         done: false,
       }],
     }));
     setSubtaskName("");
-    setSubtaskDate("");
+    setNewSubtaskSchedule({ schedule: "Daily", scheduleDays: [], customDate: "" });
   };
 
   return (
@@ -322,26 +395,19 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
                         }
                         aria-label={`Edit sub-habit ${index + 1} name`}
                       />
-                      <input
-                        type="date"
-                        value={subtask.customDate || ""}
-                        onChange={(event) =>
-                          setForm((current) => ({
-                            ...current,
-                            subtasks: current.subtasks.map((item, itemIndex) =>
-                              itemIndex === index
-                                ? { ...item, customDate: event.target.value }
-                                : item,
-                            ),
-                          }))
-                        }
-                        aria-label={`Custom date for ${subtask.name}`}
-                      />
+                      <SubHabitSchedule value={subtask} onChange={(updated) =>
+                        setForm((current) => ({
+                          ...current,
+                          subtasks: current.subtasks.map((item, itemIndex) => itemIndex === index ? updated : item),
+                        }))
+                      } />
                     </>
                   ) : (
                     <span>
                       <strong>{subtask.name}</strong>
-                      <small>{subtask.customDate ? `Date: ${subtask.customDate}` : "No custom date"}</small>
+                      <small>{subtask.schedule || (subtask.customDate ? "Custom" : "Daily")}
+                        {subtask.customDate ? ` · ${subtask.customDate}` : ""}
+                      </small>
                     </span>
                   )}
                   <button
@@ -382,13 +448,8 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
               <button type="button" className="secondary-button" onClick={addSubtask}>
                 Add
               </button>
-              <input
-                type="date"
-                value={subtaskDate}
-                onChange={(event) => setSubtaskDate(event.target.value)}
-                aria-label="Custom sub-habit date"
-              />
             </div>
+            <SubHabitSchedule value={newSubtaskSchedule} onChange={setNewSubtaskSchedule} />
           </div>
 
           <label className="toggle-row">

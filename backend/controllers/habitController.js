@@ -1,5 +1,6 @@
 import prisma from "../config/database.js";
 import { dateKeyInTimezone, parseDateOnly } from "../utils/dates.js";
+import { subHabitScheduleInput } from "../utils/subHabitSchedule.js";
 
 const habitInclude = {
   subHabits: {
@@ -35,16 +36,12 @@ function subtaskInput(body) {
       }
       ids.add(subtask.id);
     }
-    let customDate = undefined;
-    if (subtask.customDate !== undefined) {
-      const parsed = dateInput(subtask.customDate, `subtasks[${index}].customDate`, true);
-      if (parsed.error) return parsed;
-      customDate = parsed.value;
-    }
+    const schedule = subHabitScheduleInput(subtask);
+    if (schedule.error) return { error: `subtasks[${index}]: ${schedule.error}` };
     subtasks.push({
       id: subtask.id,
       name: subtask.name.trim(),
-      customDate,
+      ...schedule.data,
       sortOrder: index,
     });
   }
@@ -220,9 +217,11 @@ export async function createHabit(req, res, next) {
         reminderTime,
         enabled: body.enabled ?? true,
         subHabits: {
-          create: subtasks.subtasks.map(({ name: subtaskName, customDate, sortOrder }) => ({
+          create: subtasks.subtasks.map(({ name: subtaskName, customDate, schedule, scheduleDays, sortOrder }) => ({
             name: subtaskName,
             customDate,
+            schedule,
+            scheduleDays,
             sortOrder,
           })),
         },
@@ -390,6 +389,8 @@ export async function updateHabit(req, res, next) {
                 data: {
                   name: subtask.name,
                   customDate: subtask.customDate,
+                  schedule: subtask.schedule,
+                  scheduleDays: subtask.scheduleDays,
                   sortOrder: subtask.sortOrder,
                 },
               });
@@ -399,6 +400,8 @@ export async function updateHabit(req, res, next) {
                   habitId: existing.id,
                   name: subtask.name,
                   customDate: subtask.customDate,
+                  schedule: subtask.schedule,
+                  scheduleDays: subtask.scheduleDays,
                   sortOrder: subtask.sortOrder,
                 },
               });

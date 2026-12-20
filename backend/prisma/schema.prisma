@@ -75,14 +75,16 @@ model Habit {
 // ==========================================
 
 model SubHabit {
-  id          String    @id @default(cuid())
-  habitId     String
+  id           String    @id @default(cuid())
+  habitId      String
 
-  name        String
-  description String    @default("")
-  customDate  DateTime? @db.Date
-  sortOrder   Int       @default(0)
-  enabled     Boolean   @default(true)
+  name         String
+  description  String    @default("")
+  customDate   DateTime? @db.Date
+  schedule     String    @default("Daily")
+  scheduleDays String    @default("[]")
+  sortOrder    Int       @default(0)
+  enabled      Boolean   @default(true)
 
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
