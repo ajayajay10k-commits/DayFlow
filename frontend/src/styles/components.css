@@ -339,8 +339,20 @@
   font-size: 12px;
 }
 
+.subtask-editor-row input {
+  min-width: 0;
+  padding: 7px 8px;
+}
+
 .subtask-editor-row span {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.subtask-editor-row span small {
+  color: var(--muted);
 }
 
 .subtask-editor-row button {
@@ -350,8 +362,20 @@
   font-size: 11px;
 }
 
+.subtask-editor-row button:not(.subtask-remove) {
+  color: var(--primary);
+}
+
+.subtask-editor-row .subtask-remove {
+  color: var(--danger);
+}
+
 .subtask-add-row input {
   flex: 1;
+}
+
+.subtask-add-row input[type="date"] {
+  flex: 0 1 150px;
 }
 
 .toggle-row {

@@ -53,6 +53,8 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
     subtasks: [],
   });
   const [subtaskName, setSubtaskName] = useState("");
+  const [subtaskDate, setSubtaskDate] = useState("");
+  const [editingSubtaskIndex, setEditingSubtaskIndex] = useState(null);
   const [validationError, setValidationError] = useState("");
 
   useEffect(() => {
@@ -92,6 +94,8 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
       });
     }
     setValidationError("");
+    setEditingSubtaskIndex(null);
+    setSubtaskDate("");
   }, [habit, open, today]);
 
   if (!open) return null;
@@ -99,6 +103,14 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
   const submit = (event) => {
     event.preventDefault();
     if (!form.name.trim()) return;
+    if (form.subtasks.some((subtask) =>
+      typeof subtask === "string"
+        ? !subtask.trim()
+        : !subtask.name?.trim(),
+    )) {
+      setValidationError("Sub-habit names cannot be empty.");
+      return;
+    }
     if (form.schedule === "Custom" && !form.scheduleDays.length) {
       setValidationError("Select at least one scheduled day.");
       return;
@@ -128,6 +140,7 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
           : {
               ...(subtask.id ? { id: subtask.id } : {}),
               name: subtask.name,
+              customDate: subtask.customDate || null,
             },
       ),
     });
@@ -138,9 +151,14 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
     if (!name) return;
     setForm((current) => ({
       ...current,
-      subtasks: [...current.subtasks, { name, done: false }],
+      subtasks: [...current.subtasks, {
+        name,
+        customDate: subtaskDate || "",
+        done: false,
+      }],
     }));
     setSubtaskName("");
+    setSubtaskDate("");
   };
 
   return (
@@ -285,25 +303,73 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
 
           <div className="subtasks-editor">
             <label>Sub-habits</label>
-            {form.subtasks.map((subtask, index) => (
-              <div className="subtask-editor-row" key={subtask.id || `${subtask.name}-${index}`}>
-                <span>{subtask.name}</span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setForm((current) => ({
-                      ...current,
-                      subtasks: current.subtasks.filter((_, itemIndex) => itemIndex !== index),
-                    }))
-                  }
-                >
-                  Remove
-                </button>
-              </div>
-            ))}
+            {form.subtasks.map((subtask, index) => {
+              const editing = editingSubtaskIndex === index;
+              return (
+                <div className="subtask-editor-row" key={subtask.id || `${subtask.name}-${index}`}>
+                  {editing ? (
+                    <>
+                      <input
+                        value={subtask.name}
+                        maxLength={100}
+                        onChange={(event) =>
+                          setForm((current) => ({
+                            ...current,
+                            subtasks: current.subtasks.map((item, itemIndex) =>
+                              itemIndex === index ? { ...item, name: event.target.value } : item,
+                            ),
+                          }))
+                        }
+                        aria-label={`Edit sub-habit ${index + 1} name`}
+                      />
+                      <input
+                        type="date"
+                        value={subtask.customDate || ""}
+                        onChange={(event) =>
+                          setForm((current) => ({
+                            ...current,
+                            subtasks: current.subtasks.map((item, itemIndex) =>
+                              itemIndex === index
+                                ? { ...item, customDate: event.target.value }
+                                : item,
+                            ),
+                          }))
+                        }
+                        aria-label={`Custom date for ${subtask.name}`}
+                      />
+                    </>
+                  ) : (
+                    <span>
+                      <strong>{subtask.name}</strong>
+                      <small>{subtask.customDate ? `Date: ${subtask.customDate}` : "No custom date"}</small>
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setEditingSubtaskIndex(editing ? null : index)}
+                  >
+                    {editing ? "Done" : "Edit"}
+                  </button>
+                  <button
+                    type="button"
+                    className="subtask-remove"
+                    onClick={() => {
+                      setEditingSubtaskIndex(null);
+                      setForm((current) => ({
+                        ...current,
+                        subtasks: current.subtasks.filter((_, itemIndex) => itemIndex !== index),
+                      }));
+                    }}
+                  >
+                    Remove
+                  </button>
+                </div>
+              );
+            })}
             <div className="subtask-add-row">
               <input
                 value={subtaskName}
+                maxLength={100}
                 onChange={(event) => setSubtaskName(event.target.value)}
                 onKeyDown={(event) => {
                   if (event.key === "Enter") {
@@ -316,6 +382,12 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
               <button type="button" className="secondary-button" onClick={addSubtask}>
                 Add
               </button>
+              <input
+                type="date"
+                value={subtaskDate}
+                onChange={(event) => setSubtaskDate(event.target.value)}
+                aria-label="Custom sub-habit date"
+              />
             </div>
           </div>
 

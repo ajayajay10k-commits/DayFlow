@@ -51,6 +51,7 @@ function normalizeHabit(habit, today) {
       return {
         id: subtask.id,
         name: subtask.name,
+        customDate: subtask.customDate?.slice(0, 10) || "",
         done: Boolean(completions[today]),
         completions,
       };
@@ -502,6 +503,7 @@ export function AppProvider({ children }) {
         subtasks: (habit.subtasks || []).map((subtask) => ({
           id: crypto.randomUUID(),
           name: subtask.name,
+          customDate: subtask.customDate || "",
           done: false,
         })),
         completions: {},
@@ -532,6 +534,7 @@ export function AppProvider({ children }) {
                 return {
                   ...subtask,
                   id: subtask.id || crypto.randomUUID(),
+                  customDate: subtask.customDate || "",
                   done: subtask.done || false,
                   completions: previous?.completions || {},
                 };

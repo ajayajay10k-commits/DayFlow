@@ -35,7 +35,18 @@ function subtaskInput(body) {
       }
       ids.add(subtask.id);
     }
-    subtasks.push({ id: subtask.id, name: subtask.name.trim(), sortOrder: index });
+    let customDate = undefined;
+    if (subtask.customDate !== undefined) {
+      const parsed = dateInput(subtask.customDate, `subtasks[${index}].customDate`, true);
+      if (parsed.error) return parsed;
+      customDate = parsed.value;
+    }
+    subtasks.push({
+      id: subtask.id,
+      name: subtask.name.trim(),
+      customDate,
+      sortOrder: index,
+    });
   }
   return { subtasks };
 }
@@ -209,8 +220,9 @@ export async function createHabit(req, res, next) {
         reminderTime,
         enabled: body.enabled ?? true,
         subHabits: {
-          create: subtasks.subtasks.map(({ name: subtaskName, sortOrder }) => ({
+          create: subtasks.subtasks.map(({ name: subtaskName, customDate, sortOrder }) => ({
             name: subtaskName,
+            customDate,
             sortOrder,
           })),
         },
@@ -375,11 +387,20 @@ export async function updateHabit(req, res, next) {
             if (subtask.id) {
               await transaction.subHabit.update({
                 where: { id: subtask.id },
-                data: { name: subtask.name, sortOrder: subtask.sortOrder },
+                data: {
+                  name: subtask.name,
+                  customDate: subtask.customDate,
+                  sortOrder: subtask.sortOrder,
+                },
               });
             } else {
               await transaction.subHabit.create({
-                data: { habitId: existing.id, name: subtask.name, sortOrder: subtask.sortOrder },
+                data: {
+                  habitId: existing.id,
+                  name: subtask.name,
+                  customDate: subtask.customDate,
+                  sortOrder: subtask.sortOrder,
+                },
               });
             }
           }

@@ -80,6 +80,7 @@ model SubHabit {
 
   name        String
   description String    @default("")
+  customDate  DateTime? @db.Date
   sortOrder   Int       @default(0)
   enabled     Boolean   @default(true)
 

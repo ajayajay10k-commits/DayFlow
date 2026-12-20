@@ -168,15 +168,17 @@ test(
       const addedSubHabit = await request(`/api/habits/${habitId}/subhabits`, {
         token,
         method: "POST",
-        body: { name: "Additional sub-habit" },
+        body: { name: "Additional sub-habit", customDate: today },
       });
       assert.equal(addedSubHabit.response.status, 201);
+      assert.equal(addedSubHabit.data.subHabit.customDate.slice(0, 10), today);
       const renamedSubHabit = await request(`/api/subhabits/${addedSubHabit.data.subHabit.id}`, {
         token,
         method: "PUT",
-        body: { name: "Renamed additional sub-habit", sortOrder: 1 },
+        body: { name: "Renamed additional sub-habit", sortOrder: 1, customDate: null },
       });
       assert.equal(renamedSubHabit.data.subHabit.name, "Renamed additional sub-habit");
+      assert.equal(renamedSubHabit.data.subHabit.customDate, null);
 
       const updatedHabit = await request(`/api/habits/${habitId}`, {
         token,
@@ -186,13 +188,14 @@ test(
           schedule: "Custom",
           scheduleDays: [new Date(`${today}T00:00:00.000Z`).getUTCDay()],
           subtasks: [
-            { id: initialSubHabit.id, name: "Renamed sub-habit" },
+            { id: initialSubHabit.id, name: "Renamed sub-habit", customDate: today },
             { id: addedSubHabit.data.subHabit.id, name: "Renamed additional sub-habit" },
           ],
         },
       });
       assert.equal(updatedHabit.data.habit.name, "Updated API test habit");
       assert.equal(updatedHabit.data.habit.subHabits.length, 2);
+      assert.equal(updatedHabit.data.habit.subHabits[0].customDate.slice(0, 10), today);
       const listedHabits = await request("/api/habits", { token });
       assert.equal(listedHabits.data.habits.length, 1);
       assert.equal(listedHabits.data.habits[0].schedule, "Custom");
