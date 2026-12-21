@@ -1,8 +1,9 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import App from "./App";
-import { AppProvider } from "./context/AppContext";
+import { lazy, Suspense } from "react";
+import { useLocation } from "react-router-dom";
+import Home from "./pages/Home";
 import "./styles/global.css";
 import "./styles/components.css";
 import "./styles/responsive.css";
@@ -11,12 +12,28 @@ import "./styles/premium.css";
 import "./styles/redesign.css";
 import "./styles/studio.css";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+const AppRuntime = lazy(() => import("./AppRuntime"));
+
+function Site() {
+  const { pathname } = useLocation();
+  return pathname === "/" ? <Home /> : (
+    <Suspense fallback={<p role="status">Loading DayFlow…</p>}>
+      <AppRuntime />
+    </Suspense>
+  );
+}
+
+const root = document.getElementById("root");
+const site = (
   <React.StrictMode>
     <BrowserRouter>
-      <AppProvider>
-        <App />
-      </AppProvider>
+      <Site />
     </BrowserRouter>
   </React.StrictMode>,
 );
+
+if (window.location.pathname === "/" && root.querySelector(".public-home")) {
+  ReactDOM.hydrateRoot(root, site);
+} else {
+  ReactDOM.createRoot(root).render(site);
+}

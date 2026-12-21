@@ -1,8 +1,23 @@
 {
+  "headers": [
+    {
+      "source": "/app.html",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/:page(login|register|dashboard|habits|calendar|analytics|assistant|studio|fitness|settings)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/home-workout/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    }
+  ],
   "rewrites": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+      "source": "/:page(login|register|dashboard|habits|calendar|analytics|assistant|studio|fitness|settings)",
+      "destination": "/app.html"
+    },
+    { "source": "/home-workout/:path*", "destination": "/app.html" }
   ]
 }

@@ -41,15 +41,15 @@ export default function Home() {
 
       <section className="home-hero">
         <div className="home-hero-content">
-          <span className="home-eyebrow">YOUR DAILY PROGRESS PARTNER</span>
+          <span className="home-eyebrow">HABIT TRACKER &amp; DAILY PLANNER</span>
           <h1>
             Small habits.
             <br />
             <span>Big changes.</span>
           </h1>
           <p>
-            Turn your goals into everyday actions. Build better habits,
-            plan your day, and follow your progress with DayFlow.
+            DayFlow is a personal habit tracker and daily planner. Turn your goals
+            into everyday actions, schedule routines, and track your progress.
           </p>
 
           <div className="home-hero-actions">
@@ -101,7 +101,7 @@ export default function Home() {
       <section className="home-features" id="features">
         <div className="home-section-heading">
           <span className="home-eyebrow">EVERYDAY TOOLS</span>
-          <h2>Everything you need to move forward</h2>
+          <h2>Tools for habits and daily planning</h2>
           <p>Simple tools to help turn your intentions into consistent actions.</p>
         </div>
 
