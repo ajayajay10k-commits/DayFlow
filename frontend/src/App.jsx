@@ -1,8 +1,9 @@
-import { lazy, Suspense } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+﻿import { lazy, Suspense } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Sidebar from "./components/Sidebar";
 import { WorkspaceProvider } from "./context/WorkspaceContext";
 import Login from "./pages/Login";
+import Home from "./pages/Home";
 import { useApp } from "./context/AppContext";
 
 const Studio = lazy(() => import("./pages/Studio"));
@@ -82,12 +83,18 @@ function ProtectedLayout() {
 
 function App() {
   const { authStatus, isGuest } = useApp();
+  const location = useLocation();
 
-  if (authStatus === "loading") return <AuthPendingPage />;
+  // Keep the public homepage accessible while authentication loads.
+  if (authStatus === "loading" && location.pathname !== "/") {
+    return <AuthPendingPage />;
+  }
 
   return (
     <Suspense fallback={<PageLoading />}>
       <Routes>
+        <Route path="/" element={<Home />} />
+
         <Route
           path="/login"
           element={
@@ -96,6 +103,7 @@ function App() {
               : <Login />
           }
         />
+
         <Route
           path="/register"
           element={
@@ -104,6 +112,7 @@ function App() {
               : <Register />
           }
         />
+
         <Route
           path="/*"
           element={
@@ -118,3 +127,4 @@ function App() {
 }
 
 export default App;
+

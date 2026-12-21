@@ -6,11 +6,11 @@
 
     <link rel="icon" type="image/png" href="/favicon.png" />
 
-    <title>DayFlow - Habit Tracker</title>
+    <title>DayFlow - Habit Tracker &amp; Daily Planner</title>
 
     <meta
       name="description"
-      content="Build better habits, organize your daily tasks, track your progress, and achieve your goals with DayFlow, your personal daily habit tracker."
+      content="Build better habits and organize your day with DayFlow, a personal habit tracker and daily planner. Create routines, track progress, and achieve your goals."
     />
 
     <meta name="application-name" content="DayFlow" />
@@ -162,20 +162,41 @@
     </style>
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="DayFlow - Your Personal Daily Habit Tracker" />
+    <meta property="og:title" content="DayFlow - Habit Tracker &amp; Daily Planner" />
     <meta
       property="og:description"
-      content="Build better habits, organize your daily tasks, track your progress, and achieve your goals with DayFlow."
+      content="Build better habits, plan your daily routines, and track your progress with DayFlow."
     />
     <meta property="og:url" content="https://dayflowx.vercel.app/" />
     <meta property="og:site_name" content="DayFlow" />
 
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="DayFlow - Your Personal Daily Habit Tracker" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DayFlow - Habit Tracker &amp; Daily Planner" />
     <meta
       name="twitter:description"
-      content="Build better habits, organize your daily tasks, track your progress, and achieve your goals with DayFlow."
+      content="Build better habits, plan your daily routines, and track your progress with DayFlow."
     />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://dayflowx.vercel.app/#website",
+          "name": "DayFlow",
+          "url": "https://dayflowx.vercel.app/",
+          "description": "DayFlow is a personal habit tracker and daily planner that helps people build better habits and track their progress."
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://dayflowx.vercel.app/#organization",
+          "name": "DayFlow",
+          "url": "https://dayflowx.vercel.app/",
+          "logo": "https://dayflowx.vercel.app/dayflow-logo.svg"
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
     <div id="root">
@@ -207,3 +228,4 @@
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
+
