@@ -6,6 +6,7 @@ import {
   CalendarDays,
   CheckSquare,
   LayoutDashboard,
+  Sparkles,
   LogOut,
   Menu,
   Settings,
@@ -19,6 +20,7 @@ const links = [
   { to: "/calendar", label: "Calendar", icon: CalendarDays },
   { to: "/analytics", label: "Analytics", icon: BarChart3 },
   { to: "/assistant", label: "AI Assistant", icon: Bot },
+  { to: "/studio", label: "Habit Studio", icon: Sparkles },
   { to: "/settings", label: "Settings", icon: Settings },
 ];
 
@@ -125,7 +127,7 @@ export default function Sidebar() {
             aria-label={label}
           >
             <Icon size={20} />
-            <span>{label === "AI Assistant" ? "Coach" : label === "My Habits" ? "Habits" : label}</span>
+            <span>{label === "AI Assistant" ? "Coach" : label === "My Habits" ? "Habits" : label === "Habit Studio" ? "Studio" : label}</span>
           </NavLink>
         ))}
       </nav>

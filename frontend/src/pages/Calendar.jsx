@@ -8,7 +8,7 @@ const dateKey = (date) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
 export default function Calendar() {
-  const { habits, toggleHabit, todayKey, settings } = useApp();
+  const { habits, toggleHabit, todayKey, settings, pendingCompletions } = useApp();
   const today = todayKey();
   const weekStartsOn = settings.weekStartsOn ?? 1;
   const [currentDate, setCurrentDate] = useState(() => dateFromKey(today));
@@ -126,7 +126,7 @@ export default function Calendar() {
                   className={`calendar-habit-row ${habit.complete ? "complete" : ""}`}
                   key={habit.id}
                   onClick={() => void toggleHabit(habit.id, selectedKey).catch((requestError) => setError(requestError.message))}
-                  disabled={selectedKey > today}
+                  disabled={selectedKey > today || pendingCompletions.has(habit.id)}
                 >
                   <span>{habit.icon}</span>
                   <strong>{habit.name}</strong>

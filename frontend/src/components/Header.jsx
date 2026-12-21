@@ -18,9 +18,9 @@ export default function Header({ title, breadcrumb = "Workspace" }) {
         >
           <Bell size={18} />
         </button>
-        <span className="topbar-avatar">
+        <button type="button" className="topbar-avatar avatar-settings" onClick={() => navigate("/settings")} aria-label="Open settings" title="Settings">
           {(user?.name || "User").charAt(0).toUpperCase()}
-        </span>
+        </button>
       </div>
     </header>
   );

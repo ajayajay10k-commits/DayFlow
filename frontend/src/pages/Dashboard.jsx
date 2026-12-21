@@ -1,4 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { useWorkspace } from "../context/WorkspaceContext";
 import { ChevronDown, ChevronUp, Plus } from "lucide-react";
 import Header from "../components/Header";
 import HabitModal from "../components/HabitModal";
@@ -6,10 +8,12 @@ import ConfirmDialog from "../components/ConfirmDialog";
 import { useApp } from "../context/AppContext";
 import { currentHabitStreak, habitActiveOn, habitScheduledOn } from "../services/habitSchedule";
 import { subHabitScheduledOn } from "../services/subHabitSchedule";
+import { exerciseHabitName, exerciseLabel, initialExercise } from "../services/exerciseHabit";
+import ExerciseRunner from "../components/ExerciseRunner";
 
-function istDateParts() {
+function dateParts(timeZone) {
   const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Asia/Kolkata",
+    timeZone,
     weekday: "long",
     month: "long",
     day: "numeric",
@@ -37,14 +41,17 @@ function greetingForHour(hour) {
 }
 
 export default function Dashboard() {
+  const { data: studio } = useWorkspace();
   const {
     habits,
     todayKey,
+    settings,
     createHabit,
     updateHabit,
     deleteHabit,
     toggleHabit,
     toggleSubtask,
+    pendingCompletions,
   } = useApp();
   const [modalOpen, setModalOpen] = useState(false);
   const [editingHabit, setEditingHabit] = useState(null);
@@ -52,9 +59,12 @@ export default function Dashboard() {
   const [expanded, setExpanded] = useState(habits.map((habit) => habit.id));
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [activeExercise,setActiveExercise]=useState(null);
 
   const today = todayKey();
-  const ist = useMemo(istDateParts, []);
+  const [clock, setClock] = useState(0);
+  useEffect(() => { const timer = setInterval(() => setClock(t => t + 1), 60000); return () => clearInterval(timer); }, []);
+  const ist = useMemo(() => dateParts(settings.timezone || "Asia/Kolkata"), [settings.timezone, clock]);
   const greeting = greetingForHour(ist.hour);
   const activeHabits = useMemo(
     () => habits.filter((habit) => habitActiveOn(habit, today)),
@@ -70,7 +80,7 @@ export default function Dashboard() {
     ? Math.round((completed / dueHabits.length) * 100)
     : 0;
 
-  const streak = currentHabitStreak(habits, today);
+  const streak = useMemo(() => currentHabitStreak(habits, today, studio.freezes), [habits, today, studio.freezes]);
 
   const openCreate = () => {
     setEditingHabit(null);
@@ -109,7 +119,7 @@ export default function Dashboard() {
         {error && <div className="form-error" role="alert">{error}</div>}
         <section className="welcome-section">
           <div>
-              <p className="date-label">{ist.date} · IST</p>
+              <p className="date-label">{ist.date} · {settings.timezone || "Asia/Kolkata"}</p>
               <h1>{greeting.title}! <span>{greeting.icon}</span></h1>
               <p className="welcome-description">{greeting.message}</p>
           </div>
@@ -139,6 +149,8 @@ export default function Dashboard() {
             <p>{dueHabits.length && remaining === 0 ? "Every scheduled habit is complete." : "Small steps compound into lasting change."}</p>
           </div>
         </section>
+
+        <Link className="studio-shortcut" to="/studio">✦ Daily goal · {completed}/{studio.goal} wins <span>Open Habit Studio →</span></Link>
 
         <section className="habits-section">
           <div className="section-heading">
@@ -185,7 +197,7 @@ export default function Dashboard() {
                       <input
                         type="checkbox"
                         checked={isComplete}
-                        disabled={dueSubtasks.length > 0}
+                        disabled={dueSubtasks.length > 0 || pendingCompletions.has(habit.id)}
                         onChange={() => void toggleHabit(habit.id, today).catch((requestError) => setError(requestError.message))}
                       />
                       <span>
@@ -204,18 +216,28 @@ export default function Dashboard() {
                   )}
                   {isExpanded && (
                     <div className="subtask-list">
-                      {dueSubtasks.map((subtask) => (
+                          {dueSubtasks.map((subtask) => (
                         <div className="subtask-row" key={subtask.id}>
-                          <label className="subtask">
+                          {(exerciseHabitName(habit.name)||subtask.exercise)?<>
+                            <div className="exercise-subtask">
+                              <strong className={subtask.done?"task-done":""}>{subtask.name}</strong>
+                              <small>{exerciseLabel(subtask.exercise||initialExercise(subtask.name))}</small>
+                            </div>
+                            <button type="button" className="secondary-button" disabled={pendingCompletions.has(habit.id)}
+                              onClick={()=>subtask.done
+                                ?void toggleSubtask(habit.id,subtask.id).catch(e=>setError(e.message))
+                                :setActiveExercise({habit,subtask})}>{subtask.done?"Undo":"Start / resume"}</button>
+                          </>:<label className="subtask">
                             <input
                               type="checkbox"
                               checked={subtask.done}
+                              disabled={pendingCompletions.has(habit.id)}
                               onChange={() => void toggleSubtask(habit.id, subtask.id).catch((requestError) => setError(requestError.message))}
                             />
                             <span className={subtask.done ? "task-done" : ""}>
                               {subtask.name}
                             </span>
-                          </label>
+                          </label>}
                         </div>
                       ))}
                       {dueSubtasks.length === 0 && (
@@ -258,6 +280,9 @@ export default function Dashboard() {
         saving={saving}
         today={today}
       />
+      {activeExercise&&<ExerciseRunner key={activeExercise.subtask.id} {...activeExercise} date={today}
+        onClose={()=>setActiveExercise(null)}
+        onComplete={()=>toggleSubtask(activeExercise.habit.id,activeExercise.subtask.id,today)}/>}
       <ConfirmDialog
         open={Boolean(deleteTarget)}
         title="Delete this habit?"

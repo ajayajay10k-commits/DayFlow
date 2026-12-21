@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
+import { suggestIcon, suggestDescription } from "../services/studio";
+import { workoutSuggestions, addWorkoutSuggestions } from "../services/workoutSuggestions";
+import { exerciseHabitName, initialExercise, normalizeExercise, writeExercise } from "../services/exerciseHabit";
+import { isFitnessExerciseHabit } from "../services/fitnessExercisePicker";
+import FitnessExercisePicker, { ExerciseNameField } from "./FitnessExercisePicker";
 
 const categories = [
   "Health",
@@ -93,6 +98,23 @@ function subHabitScheduleValid(subtask) {
   if (schedule === "Custom") return Boolean(subtask.customDate);
   return schedule === "Daily";
 }
+function ExerciseFields({value,onChange}) {
+  const exercise=normalizeExercise(value);
+  const patch=fields=>onChange({...exercise,...fields});
+  return <fieldset className="exercise-fields">
+    <legend>Exercise settings</legend>
+    <div className="form-grid">
+      <label>Target type<select value={exercise.mode} onChange={e=>patch({mode:e.target.value})}>
+        <option value="reps">Repetitions</option><option value="time">Timed hold or movement</option>
+      </select></label>
+      <label>Sets<input type="number" min="1" max="20" value={exercise.sets} onChange={e=>patch({sets:Number(e.target.value)})}/></label>
+      {exercise.mode==="reps"
+        ?<label>Reps per set<input type="number" min="1" max="200" value={exercise.reps} onChange={e=>patch({reps:Number(e.target.value)})}/></label>
+        :<label>Seconds per set<input type="number" min="5" max="3600" value={exercise.seconds} onChange={e=>patch({seconds:Number(e.target.value)})}/></label>}
+      <label>Rest between sets (seconds)<input type="number" min="0" max="600" value={exercise.rest} onChange={e=>patch({rest:Number(e.target.value)})}/></label>
+    </div>
+  </fieldset>;
+}
 
 export default function HabitModal({ open, habit, onClose, onSave, error = "", saving = false, today = todayKey() }) {
   const [form, setForm] = useState({
@@ -114,6 +136,10 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
   const [newSubtaskSchedule, setNewSubtaskSchedule] = useState({ schedule: "Daily", scheduleDays: [], customDate: "" });
   const [editingSubtaskIndex, setEditingSubtaskIndex] = useState(null);
   const [validationError, setValidationError] = useState("");
+  const [excludedSuggestions, setExcludedSuggestions] = useState([]);
+  const pickerMode=isFitnessExerciseHabit(form.name,form.category);
+  const suggestions = !pickerMode&&(!habit || !habit.subtasks?.length) ? workoutSuggestions(form.name) : [];
+  const exerciseMode=pickerMode||exerciseHabitName(form.name);
 
   useEffect(() => {
     if (habit) {
@@ -152,6 +178,7 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
       });
     }
     setValidationError("");
+    setExcludedSuggestions([]);
     setEditingSubtaskIndex(null);
     setNewSubtaskSchedule({ schedule: "Daily", scheduleDays: [], customDate: "" });
   }, [habit, open, today]);
@@ -182,9 +209,10 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
       return;
     }
     setValidationError("");
+    const subtasks = addWorkoutSuggestions(form.subtasks, suggestions.filter(name => !excludedSuggestions.includes(name)));
     onSave({
       name: form.name.trim(),
-      description: form.description.trim(),
+      description: form.description.trim() || suggestDescription(form.name, form.category),
       category: form.category,
       icon: form.icon,
       schedule: form.schedule,
@@ -200,12 +228,15 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
       reminderEnabled: form.reminderEnabled,
       reminderTime: form.reminderTime || null,
       enabled: form.enabled,
-      subtasks: form.subtasks.map((subtask) =>
+      subtasks: subtasks.map((subtask) =>
         typeof subtask === "string"
           ? { name: subtask }
           : {
               ...(subtask.id ? { id: subtask.id } : {}),
               name: subtask.name,
+              description: subtask.exercise || exerciseMode
+                ? writeExercise(subtask.exercise || initialExercise(subtask.name))
+                : subtask.description || "",
               customDate: subtask.customDate || null,
               schedule: subtask.schedule || (subtask.customDate ? "Custom" : "Daily"),
               scheduleDays: parseScheduleDays(subtask.scheduleDays),
@@ -228,10 +259,18 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
         name,
         ...newSubtaskSchedule,
         done: false,
+        ...(exerciseMode?{exercise:initialExercise(name)}:{}),
       }],
     }));
     setSubtaskName("");
     setNewSubtaskSchedule({ schedule: "Daily", scheduleDays: [], customDate: "" });
+  };
+  const addSelectedExercise=name=>{
+    const index=form.subtasks.length;
+    setForm(current=>({...current,subtasks:[...current.subtasks,{
+      name,schedule:"Daily",scheduleDays:[],customDate:"",done:false,exercise:initialExercise(name)
+    }]}));
+    setEditingSubtaskIndex(index);
   };
 
   return (
@@ -255,12 +294,24 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
             Habit name
             <input
               value={form.name}
-              onChange={(event) => setForm({ ...form, name: event.target.value })}
+              onChange={(event) => setForm(current => ({ ...current, name: event.target.value, ...(!habit ? { icon: suggestIcon(event.target.value, current.category) } : {}) }))}
               maxLength={100}
               required
               placeholder="e.g. Morning workout"
             />
           </label>
+
+          {suggestions.length > 0 && <fieldset className="workout-suggestions">
+            <legend>Suggested exercises</legend>
+            <p>Selected exercises are added when you save. Add them now to edit their settings.</p>
+            {suggestions.map(name=>{
+              const added=form.subtasks.some(s=>s.name?.trim().toLowerCase()===name.toLowerCase());
+              return <label key={name}><input type="checkbox" disabled={added} checked={added||!excludedSuggestions.includes(name)}
+                onChange={event=>setExcludedSuggestions(current=>event.target.checked ? current.filter(n=>n!==name) : [...current,name])}/> {name}</label>;
+            })}
+            <button type="button" className="secondary-button" onClick={()=>setForm(current=>({...current,
+              subtasks:addWorkoutSuggestions(current.subtasks,suggestions.filter(n=>!excludedSuggestions.includes(n)))}))}>Add selected exercises to edit</button>
+          </fieldset>}
 
           <label>
             Description
@@ -271,6 +322,8 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
               placeholder="What does success look like?"
             />
           </label>
+
+          <button type="button" className="secondary-button" onClick={() => setForm(current => ({ ...current, description: suggestDescription(current.name, current.category), icon: suggestIcon(current.name, current.category) }))}>Suggest description & icon</button>
 
           <div className="form-grid">
             <label>
@@ -375,14 +428,16 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
           </fieldset>
 
           <div className="subtasks-editor">
-            <label>Sub-habits</label>
+            <label>{exerciseMode?"Exercises":"Sub-habits"}</label>
+            {pickerMode&&<FitnessExercisePicker onAdd={addSelectedExercise} existing={form.subtasks}/>}
             {form.subtasks.map((subtask, index) => {
               const editing = editingSubtaskIndex === index;
               return (
-                <div className="subtask-editor-row" key={subtask.id || `${subtask.name}-${index}`}>
+                <div className="subtask-editor-row" key={subtask.id || index}>
                   {editing ? (
                     <>
-                      <input
+                      {pickerMode?<ExerciseNameField value={subtask.name} label={`Exercise ${index+1}`} onChange={name=>
+                        setForm(current=>({...current,subtasks:current.subtasks.map((item,i)=>i===index?{...item,name}:item)}))}/>:<input
                         value={subtask.name}
                         maxLength={100}
                         onChange={(event) =>
@@ -394,19 +449,22 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
                           }))
                         }
                         aria-label={`Edit sub-habit ${index + 1} name`}
-                      />
+                      />}
                       <SubHabitSchedule value={subtask} onChange={(updated) =>
                         setForm((current) => ({
                           ...current,
                           subtasks: current.subtasks.map((item, itemIndex) => itemIndex === index ? updated : item),
                         }))
                       } />
+                      {(exerciseMode||subtask.exercise)&&<ExerciseFields value={subtask.exercise||initialExercise(subtask.name)} onChange={exercise=>
+                        setForm(current=>({...current,subtasks:current.subtasks.map((item,i)=>i===index?{...item,exercise}:item)}))}/>}
                     </>
                   ) : (
                     <span>
                       <strong>{subtask.name}</strong>
                       <small>{subtask.schedule || (subtask.customDate ? "Custom" : "Daily")}
                         {subtask.customDate ? ` · ${subtask.customDate}` : ""}
+                        {(exerciseMode||subtask.exercise)?` · ${normalizeExercise(subtask.exercise||initialExercise(subtask.name)).sets} sets`:""}
                       </small>
                     </span>
                   )}
@@ -421,6 +479,7 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
                     className="subtask-remove"
                     onClick={() => {
                       setEditingSubtaskIndex(null);
+                      if(suggestions.includes(subtask.name))setExcludedSuggestions(current=>[...current,subtask.name]);
                       setForm((current) => ({
                         ...current,
                         subtasks: current.subtasks.filter((_, itemIndex) => itemIndex !== index),
@@ -432,7 +491,7 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
                 </div>
               );
             })}
-            <div className="subtask-add-row">
+            {!pickerMode&&<><div className="subtask-add-row">
               <input
                 value={subtaskName}
                 maxLength={100}
@@ -443,13 +502,13 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
                     addSubtask();
                   }
                 }}
-                placeholder="Add a sub-habit"
+                placeholder={exerciseMode?"Add an exercise":"Add a sub-habit"}
               />
               <button type="button" className="secondary-button" onClick={addSubtask}>
                 Add
               </button>
             </div>
-            <SubHabitSchedule value={newSubtaskSchedule} onChange={setNewSubtaskSchedule} />
+            <SubHabitSchedule value={newSubtaskSchedule} onChange={setNewSubtaskSchedule} /></>}
           </div>
 
           <label className="toggle-row">

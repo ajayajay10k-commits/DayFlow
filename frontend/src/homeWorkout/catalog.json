@@ -1,0 +1,2334 @@
+[
+  {
+    "id": "jumping-jacks",
+    "kind": "exercise",
+    "order": 0,
+    "name": "Jumping Jacks",
+    "areas": [
+      "Cardio",
+      "Full Body"
+    ],
+    "motion": "jack",
+    "reps": 30,
+    "seconds": 20,
+    "tip": "Step or hop feet apart while raising arms. Return softly."
+  },
+  {
+    "id": "push-ups",
+    "kind": "exercise",
+    "order": 1,
+    "name": "Push-Ups",
+    "areas": [
+      "Chest",
+      "Arms",
+      "Full Body"
+    ],
+    "motion": "pushup",
+    "reps": 10,
+    "seconds": 30,
+    "tip": "Keep your body aligned and lower with control. Use knees if needed."
+  },
+  {
+    "id": "incline-push-ups",
+    "kind": "exercise",
+    "order": 2,
+    "name": "Incline Push-Ups",
+    "areas": [
+      "Chest",
+      "Arms"
+    ],
+    "motion": "incline",
+    "reps": 10,
+    "seconds": 30,
+    "tip": "Place hands on a stable counter or wall and lower gently."
+  },
+  {
+    "id": "plie-squats",
+    "kind": "exercise",
+    "order": 3,
+    "name": "Plié Squats",
+    "areas": [
+      "Legs",
+      "Full Body"
+    ],
+    "motion": "squat",
+    "reps": 12,
+    "seconds": 35,
+    "tip": "Stand comfortably wide, bend knees in line with toes, then rise."
+  },
+  {
+    "id": "chest-openers",
+    "kind": "exercise",
+    "order": 4,
+    "name": "Chest Openers With Rotation",
+    "areas": [
+      "Chest",
+      "Shoulders"
+    ],
+    "motion": "rotation",
+    "reps": 10,
+    "seconds": 30,
+    "tip": "Open your arms and gently rotate your upper body."
+  },
+  {
+    "id": "wrist-rotation",
+    "kind": "exercise",
+    "order": 5,
+    "name": "Wrist Rotation Warm-Up",
+    "areas": [
+      "Forearms",
+      "Arms"
+    ],
+    "motion": "wrist",
+    "reps": 10,
+    "seconds": 25,
+    "tip": "Rotate wrists slowly in both directions."
+  },
+  {
+    "id": "side-bends",
+    "kind": "exercise",
+    "order": 6,
+    "name": "Alternating Side Bends",
+    "areas": [
+      "Abs",
+      "Full Body"
+    ],
+    "motion": "side",
+    "reps": 10,
+    "seconds": 30,
+    "tip": "Reach one arm overhead and bend gently to the side."
+  },
+  {
+    "id": "hip-rotation",
+    "kind": "exercise",
+    "order": 7,
+    "name": "Standing Hip Rotation",
+    "areas": [
+      "Legs",
+      "Full Body"
+    ],
+    "motion": "hip",
+    "reps": 10,
+    "seconds": 30,
+    "tip": "Circle one hip gently while holding support if needed."
+  },
+  {
+    "id": "cossack",
+    "kind": "exercise",
+    "order": 8,
+    "name": "Side-to-Side Cossack",
+    "areas": [
+      "Legs",
+      "Full Body"
+    ],
+    "motion": "cossack",
+    "reps": 8,
+    "seconds": 35,
+    "tip": "Shift toward one bent knee, keeping the other leg comfortable."
+  },
+  {
+    "id": "squats",
+    "kind": "exercise",
+    "order": 9,
+    "name": "Bodyweight Squats",
+    "areas": [
+      "Legs",
+      "Full Body"
+    ],
+    "motion": "squat",
+    "reps": 12,
+    "seconds": 35,
+    "tip": "Sit hips back, keep feet planted and stand tall."
+  },
+  {
+    "id": "plank",
+    "kind": "exercise",
+    "order": 10,
+    "name": "Forearm Plank",
+    "areas": [
+      "Abs",
+      "Shoulders",
+      "Full Body"
+    ],
+    "motion": "plank",
+    "reps": 0,
+    "seconds": 30,
+    "tip": "Keep a comfortable straight line and breathe normally."
+  },
+  {
+    "id": "bridge",
+    "kind": "exercise",
+    "order": 11,
+    "name": "Glute Bridges",
+    "areas": [
+      "Legs",
+      "Full Body"
+    ],
+    "motion": "bridge",
+    "reps": 12,
+    "seconds": 35,
+    "tip": "Lie on your back, bend knees and lift hips gently."
+  },
+  {
+    "id": "lunges",
+    "kind": "exercise",
+    "order": 12,
+    "name": "Reverse Lunges",
+    "areas": [
+      "Legs",
+      "Full Body"
+    ],
+    "motion": "lunge",
+    "reps": 10,
+    "seconds": 35,
+    "tip": "Step back and bend both knees within a comfortable range."
+  },
+  {
+    "id": "march",
+    "kind": "exercise",
+    "order": 13,
+    "name": "March in Place",
+    "areas": [
+      "Full Body",
+      "Legs"
+    ],
+    "motion": "march",
+    "reps": 0,
+    "seconds": 40,
+    "tip": "March at a comfortable pace, swinging your arms."
+  },
+  {
+    "id": "arm-raises",
+    "kind": "exercise",
+    "order": 14,
+    "name": "Arm Raises",
+    "areas": [
+      "Arms",
+      "Shoulders"
+    ],
+    "motion": "arms",
+    "reps": 12,
+    "seconds": 30,
+    "tip": "Raise arms to shoulder height and lower slowly."
+  },
+  {
+    "id": "triceps",
+    "kind": "exercise",
+    "order": 15,
+    "name": "Standing Triceps Extensions",
+    "areas": [
+      "Arms",
+      "Shoulders"
+    ],
+    "motion": "triceps",
+    "reps": 10,
+    "seconds": 30,
+    "tip": "Bend and straighten elbows overhead without forcing the range."
+  },
+  {
+    "id": "wall-push",
+    "kind": "exercise",
+    "order": 16,
+    "name": "Wall Push-Ups",
+    "areas": [
+      "Chest",
+      "Arms"
+    ],
+    "motion": "incline",
+    "reps": 12,
+    "seconds": 30,
+    "tip": "Place hands on a wall, bend elbows and press away."
+  },
+  {
+    "id": "bird-dog",
+    "kind": "exercise",
+    "order": 17,
+    "name": "Bird Dog",
+    "areas": [
+      "Back",
+      "Abs",
+      "Full Body"
+    ],
+    "motion": "bird",
+    "reps": 8,
+    "seconds": 35,
+    "tip": "From hands and knees, reach opposite arm and leg, then switch."
+  },
+  {
+    "id": "w-raise",
+    "kind": "exercise",
+    "order": 18,
+    "name": "Prone W Raises",
+    "areas": [
+      "Back",
+      "Shoulders"
+    ],
+    "motion": "back",
+    "reps": 10,
+    "seconds": 30,
+    "tip": "Lie face down and lift bent arms gently into a W."
+  },
+  {
+    "id": "superman",
+    "kind": "exercise",
+    "order": 19,
+    "name": "Prone Back Raises",
+    "areas": [
+      "Back",
+      "Abs"
+    ],
+    "motion": "back",
+    "reps": 8,
+    "seconds": 30,
+    "tip": "Lie face down and lift chest slightly without straining your neck."
+  },
+  {
+    "id": "dead-bug",
+    "kind": "exercise",
+    "order": 20,
+    "name": "Dead Bug",
+    "areas": [
+      "Abs",
+      "Full Body"
+    ],
+    "motion": "deadbug",
+    "reps": 8,
+    "seconds": 35,
+    "tip": "Lie on your back and lower opposite arm and leg slowly."
+  },
+  {
+    "id": "knee-crunch",
+    "kind": "exercise",
+    "order": 21,
+    "name": "Knee Crunches",
+    "areas": [
+      "Abs"
+    ],
+    "motion": "crunch",
+    "reps": 12,
+    "seconds": 30,
+    "tip": "Curl shoulders gently toward knees and lower with control."
+  },
+  {
+    "id": "side-plank",
+    "kind": "exercise",
+    "order": 22,
+    "name": "Side Plank",
+    "areas": [
+      "Abs",
+      "Shoulders"
+    ],
+    "motion": "sideplank",
+    "reps": 0,
+    "seconds": 20,
+    "tip": "Support on your forearm and knees or feet. Breathe steadily."
+  },
+  {
+    "id": "hip-hinge",
+    "kind": "exercise",
+    "order": 23,
+    "name": "Hip Hinges",
+    "areas": [
+      "Legs",
+      "Back"
+    ],
+    "motion": "hinge",
+    "reps": 12,
+    "seconds": 35,
+    "tip": "Push hips back with soft knees, then stand."
+  },
+  {
+    "id": "fist-clench",
+    "kind": "exercise",
+    "order": 24,
+    "name": "Fist Clenches",
+    "areas": [
+      "Forearms",
+      "Arms"
+    ],
+    "motion": "wrist",
+    "reps": 15,
+    "seconds": 25,
+    "tip": "Open your fingers and gently close your fists."
+  },
+  {
+    "id": "palm-lift",
+    "kind": "exercise",
+    "order": 25,
+    "name": "Palm Lifts",
+    "areas": [
+      "Forearms"
+    ],
+    "motion": "wrist",
+    "reps": 12,
+    "seconds": 25,
+    "tip": "Rest forearms on a surface and gently lift and lower your hands."
+  },
+  {
+    "id": "shoulder-circles",
+    "kind": "exercise",
+    "order": 26,
+    "name": "Shoulder Circles",
+    "areas": [
+      "Shoulders",
+      "Arms"
+    ],
+    "motion": "arms",
+    "reps": 10,
+    "seconds": 25,
+    "tip": "Circle shoulders slowly in a comfortable range."
+  },
+  {
+    "id": "wall-slides",
+    "kind": "exercise",
+    "order": 27,
+    "name": "Wall Slides",
+    "areas": [
+      "Shoulders",
+      "Back"
+    ],
+    "motion": "arms",
+    "reps": 10,
+    "seconds": 30,
+    "tip": "Slide arms up and down a wall without arching your back."
+  },
+  {
+    "id": "morning-reach",
+    "kind": "exercise",
+    "order": 28,
+    "name": "Morning Reach",
+    "areas": [
+      "Full Body",
+      "Shoulders"
+    ],
+    "motion": "stretch",
+    "reps": 0,
+    "seconds": 30,
+    "tip": "Reach upward gently and breathe, then release."
+  },
+  {
+    "id": "calf-raises",
+    "kind": "exercise",
+    "order": 29,
+    "name": "Calf Raises",
+    "areas": [
+      "Legs"
+    ],
+    "motion": "calf",
+    "reps": 12,
+    "seconds": 30,
+    "tip": "Rise onto your toes and lower slowly. Use support if needed."
+  },
+  {
+    "id": "step-jacks",
+    "kind": "exercise",
+    "order": 30,
+    "name": "Step Jacks",
+    "areas": [
+      "Full Body",
+      "Legs",
+      "Arms"
+    ],
+    "motion": "jack",
+    "reps": 12,
+    "seconds": 35,
+    "tip": "Step one foot out as arms rise, then switch sides."
+  },
+  {
+    "id": "program-0-0",
+    "kind": "program",
+    "order": 0,
+    "name": "Beginner Abs Training",
+    "category": "Abs",
+    "level": "Beginner",
+    "goal": "Core strengthening",
+    "description": "A beginner bodyweight session focused on abs.",
+    "entries": [
+      {
+        "exerciseId": "dead-bug",
+        "sets": 2,
+        "reps": 8,
+        "seconds": 35,
+        "rest": 35
+      },
+      {
+        "exerciseId": "plank",
+        "sets": 2,
+        "reps": 0,
+        "seconds": 30,
+        "rest": 35
+      },
+      {
+        "exerciseId": "knee-crunch",
+        "sets": 2,
+        "reps": 12,
+        "seconds": 30,
+        "rest": 35
+      },
+      {
+        "exerciseId": "side-plank",
+        "sets": 2,
+        "reps": 0,
+        "seconds": 20,
+        "rest": 35
+      }
+    ],
+    "minutes": 8
+  },
+  {
+    "id": "program-0-1",
+    "kind": "program",
+    "order": 1,
+    "name": "Intermediate Abs Training",
+    "category": "Abs",
+    "level": "Intermediate",
+    "goal": "Core strengthening",
+    "description": "A intermediate bodyweight session focused on abs.",
+    "entries": [
+      {
+        "exerciseId": "dead-bug",
+        "sets": 3,
+        "reps": 8,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "plank",
+        "sets": 3,
+        "reps": 0,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "knee-crunch",
+        "sets": 3,
+        "reps": 12,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "side-plank",
+        "sets": 3,
+        "reps": 0,
+        "seconds": 20,
+        "rest": 30
+      }
+    ],
+    "minutes": 12
+  },
+  {
+    "id": "program-0-2",
+    "kind": "program",
+    "order": 2,
+    "name": "Advanced Abs Training",
+    "category": "Abs",
+    "level": "Advanced",
+    "goal": "Core strengthening",
+    "description": "A advanced bodyweight session focused on abs.",
+    "entries": [
+      {
+        "exerciseId": "dead-bug",
+        "sets": 4,
+        "reps": 8,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "plank",
+        "sets": 4,
+        "reps": 0,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "knee-crunch",
+        "sets": 4,
+        "reps": 12,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "side-plank",
+        "sets": 4,
+        "reps": 0,
+        "seconds": 20,
+        "rest": 30
+      }
+    ],
+    "minutes": 16
+  },
+  {
+    "id": "program-1-0",
+    "kind": "program",
+    "order": 3,
+    "name": "Beginner Arms Training",
+    "category": "Arms",
+    "level": "Beginner",
+    "goal": "Build muscle",
+    "description": "A beginner bodyweight session focused on arms.",
+    "entries": [
+      {
+        "exerciseId": "arm-raises",
+        "sets": 2,
+        "reps": 12,
+        "seconds": 30,
+        "rest": 35
+      },
+      {
+        "exerciseId": "triceps",
+        "sets": 2,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 35
+      },
+      {
+        "exerciseId": "push-ups",
+        "sets": 2,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 35
+      },
+      {
+        "exerciseId": "wrist-rotation",
+        "sets": 2,
+        "reps": 10,
+        "seconds": 25,
+        "rest": 35
+      }
+    ],
+    "minutes": 8
+  },
+  {
+    "id": "program-1-1",
+    "kind": "program",
+    "order": 4,
+    "name": "Intermediate Arms Training",
+    "category": "Arms",
+    "level": "Intermediate",
+    "goal": "Build muscle",
+    "description": "A intermediate bodyweight session focused on arms.",
+    "entries": [
+      {
+        "exerciseId": "arm-raises",
+        "sets": 3,
+        "reps": 12,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "triceps",
+        "sets": 3,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "push-ups",
+        "sets": 3,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "wrist-rotation",
+        "sets": 3,
+        "reps": 10,
+        "seconds": 25,
+        "rest": 30
+      }
+    ],
+    "minutes": 12
+  },
+  {
+    "id": "program-1-2",
+    "kind": "program",
+    "order": 5,
+    "name": "Advanced Arms Training",
+    "category": "Arms",
+    "level": "Advanced",
+    "goal": "Build muscle",
+    "description": "A advanced bodyweight session focused on arms.",
+    "entries": [
+      {
+        "exerciseId": "arm-raises",
+        "sets": 4,
+        "reps": 12,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "triceps",
+        "sets": 4,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "push-ups",
+        "sets": 4,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "wrist-rotation",
+        "sets": 4,
+        "reps": 10,
+        "seconds": 25,
+        "rest": 30
+      }
+    ],
+    "minutes": 16
+  },
+  {
+    "id": "program-2-0",
+    "kind": "program",
+    "order": 6,
+    "name": "Beginner Forearms Training",
+    "category": "Forearms",
+    "level": "Beginner",
+    "goal": "Build muscle",
+    "description": "A beginner bodyweight session focused on forearms.",
+    "entries": [
+      {
+        "exerciseId": "wrist-rotation",
+        "sets": 2,
+        "reps": 10,
+        "seconds": 25,
+        "rest": 35
+      },
+      {
+        "exerciseId": "fist-clench",
+        "sets": 2,
+        "reps": 15,
+        "seconds": 25,
+        "rest": 35
+      },
+      {
+        "exerciseId": "palm-lift",
+        "sets": 2,
+        "reps": 12,
+        "seconds": 25,
+        "rest": 35
+      }
+    ],
+    "minutes": 7
+  },
+  {
+    "id": "program-2-1",
+    "kind": "program",
+    "order": 7,
+    "name": "Intermediate Forearms Training",
+    "category": "Forearms",
+    "level": "Intermediate",
+    "goal": "Build muscle",
+    "description": "A intermediate bodyweight session focused on forearms.",
+    "entries": [
+      {
+        "exerciseId": "wrist-rotation",
+        "sets": 3,
+        "reps": 10,
+        "seconds": 25,
+        "rest": 30
+      },
+      {
+        "exerciseId": "fist-clench",
+        "sets": 3,
+        "reps": 15,
+        "seconds": 25,
+        "rest": 30
+      },
+      {
+        "exerciseId": "palm-lift",
+        "sets": 3,
+        "reps": 12,
+        "seconds": 25,
+        "rest": 30
+      }
+    ],
+    "minutes": 8
+  },
+  {
+    "id": "program-2-2",
+    "kind": "program",
+    "order": 8,
+    "name": "Advanced Forearms Training",
+    "category": "Forearms",
+    "level": "Advanced",
+    "goal": "Build muscle",
+    "description": "A advanced bodyweight session focused on forearms.",
+    "entries": [
+      {
+        "exerciseId": "wrist-rotation",
+        "sets": 4,
+        "reps": 10,
+        "seconds": 25,
+        "rest": 30
+      },
+      {
+        "exerciseId": "fist-clench",
+        "sets": 4,
+        "reps": 15,
+        "seconds": 25,
+        "rest": 30
+      },
+      {
+        "exerciseId": "palm-lift",
+        "sets": 4,
+        "reps": 12,
+        "seconds": 25,
+        "rest": 30
+      }
+    ],
+    "minutes": 11
+  },
+  {
+    "id": "program-3-0",
+    "kind": "program",
+    "order": 9,
+    "name": "Beginner Chest Training",
+    "category": "Chest",
+    "level": "Beginner",
+    "goal": "Build muscle",
+    "description": "A beginner bodyweight session focused on chest.",
+    "entries": [
+      {
+        "exerciseId": "chest-openers",
+        "sets": 2,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 35
+      },
+      {
+        "exerciseId": "wall-push",
+        "sets": 2,
+        "reps": 12,
+        "seconds": 30,
+        "rest": 35
+      },
+      {
+        "exerciseId": "incline-push-ups",
+        "sets": 2,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 35
+      }
+    ],
+    "minutes": 7
+  },
+  {
+    "id": "program-3-1",
+    "kind": "program",
+    "order": 10,
+    "name": "Intermediate Chest Training",
+    "category": "Chest",
+    "level": "Intermediate",
+    "goal": "Build muscle",
+    "description": "A intermediate bodyweight session focused on chest.",
+    "entries": [
+      {
+        "exerciseId": "chest-openers",
+        "sets": 3,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "wall-push",
+        "sets": 3,
+        "reps": 12,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "incline-push-ups",
+        "sets": 3,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "push-ups",
+        "sets": 3,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      }
+    ],
+    "minutes": 12
+  },
+  {
+    "id": "program-3-2",
+    "kind": "program",
+    "order": 11,
+    "name": "Advanced Chest Training",
+    "category": "Chest",
+    "level": "Advanced",
+    "goal": "Build muscle",
+    "description": "A advanced bodyweight session focused on chest.",
+    "entries": [
+      {
+        "exerciseId": "chest-openers",
+        "sets": 4,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "wall-push",
+        "sets": 4,
+        "reps": 12,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "incline-push-ups",
+        "sets": 4,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "push-ups",
+        "sets": 4,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      }
+    ],
+    "minutes": 16
+  },
+  {
+    "id": "program-4-0",
+    "kind": "program",
+    "order": 12,
+    "name": "Beginner Legs Training",
+    "category": "Legs",
+    "level": "Beginner",
+    "goal": "Build muscle",
+    "description": "A beginner bodyweight session focused on legs.",
+    "entries": [
+      {
+        "exerciseId": "squats",
+        "sets": 2,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 35
+      },
+      {
+        "exerciseId": "plie-squats",
+        "sets": 2,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 35
+      },
+      {
+        "exerciseId": "bridge",
+        "sets": 2,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 35
+      },
+      {
+        "exerciseId": "lunges",
+        "sets": 2,
+        "reps": 10,
+        "seconds": 35,
+        "rest": 35
+      },
+      {
+        "exerciseId": "calf-raises",
+        "sets": 2,
+        "reps": 12,
+        "seconds": 30,
+        "rest": 35
+      }
+    ],
+    "minutes": 11
+  },
+  {
+    "id": "program-4-1",
+    "kind": "program",
+    "order": 13,
+    "name": "Intermediate Legs Training",
+    "category": "Legs",
+    "level": "Intermediate",
+    "goal": "Build muscle",
+    "description": "A intermediate bodyweight session focused on legs.",
+    "entries": [
+      {
+        "exerciseId": "squats",
+        "sets": 3,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "plie-squats",
+        "sets": 3,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "bridge",
+        "sets": 3,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "lunges",
+        "sets": 3,
+        "reps": 10,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "calf-raises",
+        "sets": 3,
+        "reps": 12,
+        "seconds": 30,
+        "rest": 30
+      }
+    ],
+    "minutes": 16
+  },
+  {
+    "id": "program-4-2",
+    "kind": "program",
+    "order": 14,
+    "name": "Advanced Legs Training",
+    "category": "Legs",
+    "level": "Advanced",
+    "goal": "Build muscle",
+    "description": "A advanced bodyweight session focused on legs.",
+    "entries": [
+      {
+        "exerciseId": "squats",
+        "sets": 4,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "plie-squats",
+        "sets": 4,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "bridge",
+        "sets": 4,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "lunges",
+        "sets": 4,
+        "reps": 10,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "calf-raises",
+        "sets": 4,
+        "reps": 12,
+        "seconds": 30,
+        "rest": 30
+      }
+    ],
+    "minutes": 21
+  },
+  {
+    "id": "program-5-0",
+    "kind": "program",
+    "order": 15,
+    "name": "Beginner Shoulders Training",
+    "category": "Shoulders",
+    "level": "Beginner",
+    "goal": "Build muscle",
+    "description": "A beginner bodyweight session focused on shoulders.",
+    "entries": [
+      {
+        "exerciseId": "shoulder-circles",
+        "sets": 2,
+        "reps": 10,
+        "seconds": 25,
+        "rest": 35
+      },
+      {
+        "exerciseId": "wall-slides",
+        "sets": 2,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 35
+      },
+      {
+        "exerciseId": "arm-raises",
+        "sets": 2,
+        "reps": 12,
+        "seconds": 30,
+        "rest": 35
+      },
+      {
+        "exerciseId": "triceps",
+        "sets": 2,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 35
+      }
+    ],
+    "minutes": 8
+  },
+  {
+    "id": "program-5-1",
+    "kind": "program",
+    "order": 16,
+    "name": "Intermediate Shoulders Training",
+    "category": "Shoulders",
+    "level": "Intermediate",
+    "goal": "Build muscle",
+    "description": "A intermediate bodyweight session focused on shoulders.",
+    "entries": [
+      {
+        "exerciseId": "shoulder-circles",
+        "sets": 3,
+        "reps": 10,
+        "seconds": 25,
+        "rest": 30
+      },
+      {
+        "exerciseId": "wall-slides",
+        "sets": 3,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "arm-raises",
+        "sets": 3,
+        "reps": 12,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "triceps",
+        "sets": 3,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      }
+    ],
+    "minutes": 12
+  },
+  {
+    "id": "program-5-2",
+    "kind": "program",
+    "order": 17,
+    "name": "Advanced Shoulders Training",
+    "category": "Shoulders",
+    "level": "Advanced",
+    "goal": "Build muscle",
+    "description": "A advanced bodyweight session focused on shoulders.",
+    "entries": [
+      {
+        "exerciseId": "shoulder-circles",
+        "sets": 4,
+        "reps": 10,
+        "seconds": 25,
+        "rest": 30
+      },
+      {
+        "exerciseId": "wall-slides",
+        "sets": 4,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "arm-raises",
+        "sets": 4,
+        "reps": 12,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "triceps",
+        "sets": 4,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      }
+    ],
+    "minutes": 16
+  },
+  {
+    "id": "program-6-0",
+    "kind": "program",
+    "order": 18,
+    "name": "Beginner Back Training",
+    "category": "Back",
+    "level": "Beginner",
+    "goal": "Build muscle",
+    "description": "A beginner bodyweight session focused on back.",
+    "entries": [
+      {
+        "exerciseId": "hip-hinge",
+        "sets": 2,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 35
+      },
+      {
+        "exerciseId": "bird-dog",
+        "sets": 2,
+        "reps": 8,
+        "seconds": 35,
+        "rest": 35
+      },
+      {
+        "exerciseId": "w-raise",
+        "sets": 2,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 35
+      },
+      {
+        "exerciseId": "superman",
+        "sets": 2,
+        "reps": 8,
+        "seconds": 30,
+        "rest": 35
+      }
+    ],
+    "minutes": 9
+  },
+  {
+    "id": "program-6-1",
+    "kind": "program",
+    "order": 19,
+    "name": "Intermediate Back Training",
+    "category": "Back",
+    "level": "Intermediate",
+    "goal": "Build muscle",
+    "description": "A intermediate bodyweight session focused on back.",
+    "entries": [
+      {
+        "exerciseId": "hip-hinge",
+        "sets": 3,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "bird-dog",
+        "sets": 3,
+        "reps": 8,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "w-raise",
+        "sets": 3,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "superman",
+        "sets": 3,
+        "reps": 8,
+        "seconds": 30,
+        "rest": 30
+      }
+    ],
+    "minutes": 12
+  },
+  {
+    "id": "program-6-2",
+    "kind": "program",
+    "order": 20,
+    "name": "Advanced Back Training",
+    "category": "Back",
+    "level": "Advanced",
+    "goal": "Build muscle",
+    "description": "A advanced bodyweight session focused on back.",
+    "entries": [
+      {
+        "exerciseId": "hip-hinge",
+        "sets": 4,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "bird-dog",
+        "sets": 4,
+        "reps": 8,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "w-raise",
+        "sets": 4,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "superman",
+        "sets": 4,
+        "reps": 8,
+        "seconds": 30,
+        "rest": 30
+      }
+    ],
+    "minutes": 17
+  },
+  {
+    "id": "program-7-0",
+    "kind": "program",
+    "order": 21,
+    "name": "Beginner Full Body Training",
+    "category": "Full Body",
+    "level": "Beginner",
+    "goal": "Strength training",
+    "description": "A beginner bodyweight session focused on full body.",
+    "entries": [
+      {
+        "exerciseId": "march",
+        "sets": 2,
+        "reps": 0,
+        "seconds": 40,
+        "rest": 35
+      },
+      {
+        "exerciseId": "step-jacks",
+        "sets": 2,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 35
+      },
+      {
+        "exerciseId": "squats",
+        "sets": 2,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 35
+      },
+      {
+        "exerciseId": "push-ups",
+        "sets": 2,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 35
+      },
+      {
+        "exerciseId": "plank",
+        "sets": 2,
+        "reps": 0,
+        "seconds": 30,
+        "rest": 35
+      }
+    ],
+    "minutes": 11
+  },
+  {
+    "id": "program-7-1",
+    "kind": "program",
+    "order": 22,
+    "name": "Intermediate Full Body Training",
+    "category": "Full Body",
+    "level": "Intermediate",
+    "goal": "Strength training",
+    "description": "A intermediate bodyweight session focused on full body.",
+    "entries": [
+      {
+        "exerciseId": "march",
+        "sets": 3,
+        "reps": 0,
+        "seconds": 40,
+        "rest": 30
+      },
+      {
+        "exerciseId": "jumping-jacks",
+        "sets": 3,
+        "reps": 30,
+        "seconds": 20,
+        "rest": 30
+      },
+      {
+        "exerciseId": "squats",
+        "sets": 3,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "push-ups",
+        "sets": 3,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "plank",
+        "sets": 3,
+        "reps": 0,
+        "seconds": 30,
+        "rest": 30
+      }
+    ],
+    "minutes": 15
+  },
+  {
+    "id": "program-7-2",
+    "kind": "program",
+    "order": 23,
+    "name": "Advanced Full Body Training",
+    "category": "Full Body",
+    "level": "Advanced",
+    "goal": "Strength training",
+    "description": "A advanced bodyweight session focused on full body.",
+    "entries": [
+      {
+        "exerciseId": "march",
+        "sets": 4,
+        "reps": 0,
+        "seconds": 40,
+        "rest": 30
+      },
+      {
+        "exerciseId": "jumping-jacks",
+        "sets": 4,
+        "reps": 30,
+        "seconds": 20,
+        "rest": 30
+      },
+      {
+        "exerciseId": "squats",
+        "sets": 4,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "push-ups",
+        "sets": 4,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "plank",
+        "sets": 4,
+        "reps": 0,
+        "seconds": 30,
+        "rest": 30
+      }
+    ],
+    "minutes": 20
+  },
+  {
+    "id": "recovery",
+    "kind": "program",
+    "order": 100,
+    "name": "Gentle Mobility",
+    "category": "Full Body",
+    "level": "Beginner",
+    "goal": "Flexibility",
+    "description": "A gentle mobility and recovery session.",
+    "entries": [
+      {
+        "exerciseId": "morning-reach",
+        "sets": 1,
+        "reps": 0,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "chest-openers",
+        "sets": 1,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "wrist-rotation",
+        "sets": 1,
+        "reps": 10,
+        "seconds": 25,
+        "rest": 30
+      },
+      {
+        "exerciseId": "side-bends",
+        "sets": 1,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "hip-rotation",
+        "sets": 1,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      }
+    ],
+    "minutes": 8
+  },
+  {
+    "id": "challenge-0",
+    "kind": "challenge",
+    "order": 0,
+    "name": "28-Day Massive Body Challenge",
+    "days": 28,
+    "description": "A varied bodyweight strength routine with recovery days.",
+    "programIds": [
+      "program-7-0",
+      "program-2-0",
+      "program-1-0",
+      "program-4-0",
+      "program-5-0",
+      "program-6-0",
+      "recovery",
+      "program-7-0",
+      "program-2-0",
+      "program-1-0",
+      "program-4-0",
+      "program-5-0",
+      "program-6-0",
+      "recovery",
+      "program-7-0",
+      "program-2-0",
+      "program-1-0",
+      "program-4-0",
+      "program-5-0",
+      "program-6-0",
+      "recovery",
+      "program-7-0",
+      "program-2-0",
+      "program-1-0",
+      "program-4-0",
+      "program-5-0",
+      "program-6-0",
+      "recovery"
+    ]
+  },
+  {
+    "id": "challenge-1",
+    "kind": "challenge",
+    "order": 1,
+    "name": "28-Day Calisthenics Challenge",
+    "days": 28,
+    "description": "Practice foundational bodyweight movements.",
+    "programIds": [
+      "program-7-0",
+      "program-1-0",
+      "program-4-0",
+      "program-0-0",
+      "program-7-0",
+      "program-6-0",
+      "recovery",
+      "program-7-0",
+      "program-1-0",
+      "program-4-0",
+      "program-0-0",
+      "program-7-0",
+      "program-6-0",
+      "recovery",
+      "program-7-0",
+      "program-1-0",
+      "program-4-0",
+      "program-0-0",
+      "program-7-0",
+      "program-6-0",
+      "recovery",
+      "program-7-0",
+      "program-1-0",
+      "program-4-0",
+      "program-0-0",
+      "program-7-0",
+      "program-6-0",
+      "recovery"
+    ]
+  },
+  {
+    "id": "challenge-2",
+    "kind": "challenge",
+    "order": 2,
+    "name": "28-Day Abs Challenge",
+    "days": 28,
+    "description": "Build a consistent core training habit.",
+    "programIds": [
+      "program-0-0",
+      "program-7-0",
+      "program-0-0",
+      "program-4-0",
+      "program-0-0",
+      "program-7-0",
+      "recovery",
+      "program-0-0",
+      "program-7-0",
+      "program-0-0",
+      "program-4-0",
+      "program-0-0",
+      "program-7-0",
+      "recovery",
+      "program-0-0",
+      "program-7-0",
+      "program-0-0",
+      "program-4-0",
+      "program-0-0",
+      "program-7-0",
+      "recovery",
+      "program-0-0",
+      "program-7-0",
+      "program-0-0",
+      "program-4-0",
+      "program-0-0",
+      "program-7-0",
+      "recovery"
+    ]
+  },
+  {
+    "id": "challenge-3",
+    "kind": "challenge",
+    "order": 3,
+    "name": "28-Day Muscle Building Challenge",
+    "days": 28,
+    "description": "Rotate muscle-focused sessions and recovery.",
+    "programIds": [
+      "program-3-0",
+      "program-1-0",
+      "program-4-0",
+      "program-5-0",
+      "program-6-0",
+      "program-7-0",
+      "recovery",
+      "program-3-0",
+      "program-1-0",
+      "program-4-0",
+      "program-5-0",
+      "program-6-0",
+      "program-7-0",
+      "recovery",
+      "program-3-0",
+      "program-1-0",
+      "program-4-0",
+      "program-5-0",
+      "program-6-0",
+      "program-7-0",
+      "recovery",
+      "program-3-0",
+      "program-1-0",
+      "program-4-0",
+      "program-5-0",
+      "program-6-0",
+      "program-7-0",
+      "recovery"
+    ]
+  },
+  {
+    "id": "featured-0-0",
+    "kind": "program",
+    "order": 110,
+    "name": "Beginner fitness · Beginner",
+    "category": "Full Body",
+    "level": "Beginner",
+    "goal": "Full Body",
+    "description": "A beginner bodyweight session focused on beginner fitness.",
+    "entries": [
+      {
+        "exerciseId": "march",
+        "sets": 2,
+        "reps": 0,
+        "seconds": 40,
+        "rest": 30
+      },
+      {
+        "exerciseId": "squats",
+        "sets": 2,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "wall-push",
+        "sets": 2,
+        "reps": 12,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "bridge",
+        "sets": 2,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "morning-reach",
+        "sets": 2,
+        "reps": 0,
+        "seconds": 30,
+        "rest": 30
+      }
+    ],
+    "minutes": 11
+  },
+  {
+    "id": "featured-0-1",
+    "kind": "program",
+    "order": 111,
+    "name": "Beginner fitness · Intermediate",
+    "category": "Full Body",
+    "level": "Intermediate",
+    "goal": "Full Body",
+    "description": "A intermediate bodyweight session focused on beginner fitness.",
+    "entries": [
+      {
+        "exerciseId": "march",
+        "sets": 3,
+        "reps": 0,
+        "seconds": 40,
+        "rest": 30
+      },
+      {
+        "exerciseId": "squats",
+        "sets": 3,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "wall-push",
+        "sets": 3,
+        "reps": 12,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "bridge",
+        "sets": 3,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "morning-reach",
+        "sets": 3,
+        "reps": 0,
+        "seconds": 30,
+        "rest": 30
+      }
+    ],
+    "minutes": 16
+  },
+  {
+    "id": "featured-0-2",
+    "kind": "program",
+    "order": 112,
+    "name": "Beginner fitness · Advanced",
+    "category": "Full Body",
+    "level": "Advanced",
+    "goal": "Full Body",
+    "description": "A advanced bodyweight session focused on beginner fitness.",
+    "entries": [
+      {
+        "exerciseId": "march",
+        "sets": 4,
+        "reps": 0,
+        "seconds": 40,
+        "rest": 30
+      },
+      {
+        "exerciseId": "squats",
+        "sets": 4,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "wall-push",
+        "sets": 4,
+        "reps": 12,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "bridge",
+        "sets": 4,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "morning-reach",
+        "sets": 4,
+        "reps": 0,
+        "seconds": 30,
+        "rest": 30
+      }
+    ],
+    "minutes": 21
+  },
+  {
+    "id": "featured-1-0",
+    "kind": "program",
+    "order": 113,
+    "name": "Muscle building · Beginner",
+    "category": "Full Body",
+    "level": "Beginner",
+    "goal": "Build muscle",
+    "description": "A beginner bodyweight session focused on muscle building.",
+    "entries": [
+      {
+        "exerciseId": "squats",
+        "sets": 2,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "push-ups",
+        "sets": 2,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "lunges",
+        "sets": 2,
+        "reps": 10,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "w-raise",
+        "sets": 2,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "triceps",
+        "sets": 2,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      }
+    ],
+    "minutes": 10
+  },
+  {
+    "id": "featured-1-1",
+    "kind": "program",
+    "order": 114,
+    "name": "Muscle building · Intermediate",
+    "category": "Full Body",
+    "level": "Intermediate",
+    "goal": "Build muscle",
+    "description": "A intermediate bodyweight session focused on muscle building.",
+    "entries": [
+      {
+        "exerciseId": "squats",
+        "sets": 3,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "push-ups",
+        "sets": 3,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "lunges",
+        "sets": 3,
+        "reps": 10,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "w-raise",
+        "sets": 3,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "triceps",
+        "sets": 3,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      }
+    ],
+    "minutes": 15
+  },
+  {
+    "id": "featured-1-2",
+    "kind": "program",
+    "order": 115,
+    "name": "Muscle building · Advanced",
+    "category": "Full Body",
+    "level": "Advanced",
+    "goal": "Build muscle",
+    "description": "A advanced bodyweight session focused on muscle building.",
+    "entries": [
+      {
+        "exerciseId": "squats",
+        "sets": 4,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "push-ups",
+        "sets": 4,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "lunges",
+        "sets": 4,
+        "reps": 10,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "w-raise",
+        "sets": 4,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "triceps",
+        "sets": 4,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      }
+    ],
+    "minutes": 21
+  },
+  {
+    "id": "featured-2-0",
+    "kind": "program",
+    "order": 116,
+    "name": "Strength training · Beginner",
+    "category": "Full Body",
+    "level": "Beginner",
+    "goal": "Strength training",
+    "description": "A beginner bodyweight session focused on strength training.",
+    "entries": [
+      {
+        "exerciseId": "plank",
+        "sets": 2,
+        "reps": 0,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "squats",
+        "sets": 2,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "hip-hinge",
+        "sets": 2,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "push-ups",
+        "sets": 2,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "bird-dog",
+        "sets": 2,
+        "reps": 8,
+        "seconds": 35,
+        "rest": 30
+      }
+    ],
+    "minutes": 10
+  },
+  {
+    "id": "featured-2-1",
+    "kind": "program",
+    "order": 117,
+    "name": "Strength training · Intermediate",
+    "category": "Full Body",
+    "level": "Intermediate",
+    "goal": "Strength training",
+    "description": "A intermediate bodyweight session focused on strength training.",
+    "entries": [
+      {
+        "exerciseId": "plank",
+        "sets": 3,
+        "reps": 0,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "squats",
+        "sets": 3,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "hip-hinge",
+        "sets": 3,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "push-ups",
+        "sets": 3,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "bird-dog",
+        "sets": 3,
+        "reps": 8,
+        "seconds": 35,
+        "rest": 30
+      }
+    ],
+    "minutes": 16
+  },
+  {
+    "id": "featured-2-2",
+    "kind": "program",
+    "order": 118,
+    "name": "Strength training · Advanced",
+    "category": "Full Body",
+    "level": "Advanced",
+    "goal": "Strength training",
+    "description": "A advanced bodyweight session focused on strength training.",
+    "entries": [
+      {
+        "exerciseId": "plank",
+        "sets": 4,
+        "reps": 0,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "squats",
+        "sets": 4,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "hip-hinge",
+        "sets": 4,
+        "reps": 12,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "push-ups",
+        "sets": 4,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "bird-dog",
+        "sets": 4,
+        "reps": 8,
+        "seconds": 35,
+        "rest": 30
+      }
+    ],
+    "minutes": 21
+  },
+  {
+    "id": "featured-3-0",
+    "kind": "program",
+    "order": 119,
+    "name": "Core strengthening · Beginner",
+    "category": "Abs",
+    "level": "Beginner",
+    "goal": "Core strengthening",
+    "description": "A beginner bodyweight session focused on core strengthening.",
+    "entries": [
+      {
+        "exerciseId": "dead-bug",
+        "sets": 2,
+        "reps": 8,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "plank",
+        "sets": 2,
+        "reps": 0,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "knee-crunch",
+        "sets": 2,
+        "reps": 12,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "side-plank",
+        "sets": 2,
+        "reps": 0,
+        "seconds": 20,
+        "rest": 30
+      }
+    ],
+    "minutes": 8
+  },
+  {
+    "id": "featured-3-1",
+    "kind": "program",
+    "order": 120,
+    "name": "Core strengthening · Intermediate",
+    "category": "Abs",
+    "level": "Intermediate",
+    "goal": "Core strengthening",
+    "description": "A intermediate bodyweight session focused on core strengthening.",
+    "entries": [
+      {
+        "exerciseId": "dead-bug",
+        "sets": 3,
+        "reps": 8,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "plank",
+        "sets": 3,
+        "reps": 0,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "knee-crunch",
+        "sets": 3,
+        "reps": 12,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "side-plank",
+        "sets": 3,
+        "reps": 0,
+        "seconds": 20,
+        "rest": 30
+      }
+    ],
+    "minutes": 12
+  },
+  {
+    "id": "featured-3-2",
+    "kind": "program",
+    "order": 121,
+    "name": "Core strengthening · Advanced",
+    "category": "Abs",
+    "level": "Advanced",
+    "goal": "Core strengthening",
+    "description": "A advanced bodyweight session focused on core strengthening.",
+    "entries": [
+      {
+        "exerciseId": "dead-bug",
+        "sets": 4,
+        "reps": 8,
+        "seconds": 35,
+        "rest": 30
+      },
+      {
+        "exerciseId": "plank",
+        "sets": 4,
+        "reps": 0,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "knee-crunch",
+        "sets": 4,
+        "reps": 12,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "side-plank",
+        "sets": 4,
+        "reps": 0,
+        "seconds": 20,
+        "rest": 30
+      }
+    ],
+    "minutes": 16
+  },
+  {
+    "id": "featured-4-0",
+    "kind": "program",
+    "order": 122,
+    "name": "Flexibility · Beginner",
+    "category": "Full Body",
+    "level": "Beginner",
+    "goal": "Flexibility",
+    "description": "A beginner bodyweight session focused on flexibility.",
+    "entries": [
+      {
+        "exerciseId": "morning-reach",
+        "sets": 1,
+        "reps": 0,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "chest-openers",
+        "sets": 1,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "wrist-rotation",
+        "sets": 1,
+        "reps": 10,
+        "seconds": 25,
+        "rest": 30
+      },
+      {
+        "exerciseId": "side-bends",
+        "sets": 1,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "hip-rotation",
+        "sets": 1,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      }
+    ],
+    "minutes": 7
+  },
+  {
+    "id": "featured-4-1",
+    "kind": "program",
+    "order": 123,
+    "name": "Flexibility · Intermediate",
+    "category": "Full Body",
+    "level": "Intermediate",
+    "goal": "Flexibility",
+    "description": "A intermediate bodyweight session focused on flexibility.",
+    "entries": [
+      {
+        "exerciseId": "morning-reach",
+        "sets": 2,
+        "reps": 0,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "chest-openers",
+        "sets": 2,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "wrist-rotation",
+        "sets": 2,
+        "reps": 10,
+        "seconds": 25,
+        "rest": 30
+      },
+      {
+        "exerciseId": "side-bends",
+        "sets": 2,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "hip-rotation",
+        "sets": 2,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      }
+    ],
+    "minutes": 10
+  },
+  {
+    "id": "featured-4-2",
+    "kind": "program",
+    "order": 124,
+    "name": "Flexibility · Advanced",
+    "category": "Full Body",
+    "level": "Advanced",
+    "goal": "Flexibility",
+    "description": "A advanced bodyweight session focused on flexibility.",
+    "entries": [
+      {
+        "exerciseId": "morning-reach",
+        "sets": 3,
+        "reps": 0,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "chest-openers",
+        "sets": 3,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "wrist-rotation",
+        "sets": 3,
+        "reps": 10,
+        "seconds": 25,
+        "rest": 30
+      },
+      {
+        "exerciseId": "side-bends",
+        "sets": 3,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exerciseId": "hip-rotation",
+        "sets": 3,
+        "reps": 10,
+        "seconds": 30,
+        "rest": 30
+      }
+    ],
+    "minutes": 15
+  }
+]

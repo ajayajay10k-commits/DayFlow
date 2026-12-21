@@ -37,7 +37,7 @@ export function dateFromKey(value) {
   return new Date(year, month - 1, day, 12);
 }
 
-export function currentHabitStreak(habits, today) {
+export function currentHabitStreak(habits, today, protectedDates = []) {
   const enabled = habits.filter((habit) => habit.enabled !== false);
   const startDates = enabled
     .map((habit) => habit.startDate?.slice(0, 10))
@@ -55,7 +55,7 @@ export function currentHabitStreak(habits, today) {
       cursor.setDate(cursor.getDate() - 1);
       continue;
     }
-    if (!due.every((habit) => habit.completions?.[key])) break;
+    if (!protectedDates.includes(key) && !due.every((habit) => habit.completions?.[key])) break;
     count += 1;
     cursor.setDate(cursor.getDate() - 1);
   }

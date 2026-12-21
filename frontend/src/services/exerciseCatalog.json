@@ -1,0 +1,282 @@
+[
+  {
+    "name": "Jumping Jacks",
+    "areas": [
+      "Cardio",
+      "Full Body"
+    ],
+    "motion": "jack",
+    "tip": "Step or hop feet apart while raising arms. Return softly."
+  },
+  {
+    "name": "Push-Ups",
+    "areas": [
+      "Chest",
+      "Arms",
+      "Full Body"
+    ],
+    "motion": "pushup",
+    "tip": "Keep your body aligned and lower with control. Use knees if needed."
+  },
+  {
+    "name": "Incline Push-Ups",
+    "areas": [
+      "Chest",
+      "Arms"
+    ],
+    "motion": "incline",
+    "tip": "Place hands on a stable counter or wall and lower gently."
+  },
+  {
+    "name": "Plié Squats",
+    "areas": [
+      "Legs",
+      "Full Body"
+    ],
+    "motion": "squat",
+    "tip": "Stand comfortably wide, bend knees in line with toes, then rise."
+  },
+  {
+    "name": "Chest Openers With Rotation",
+    "areas": [
+      "Chest",
+      "Shoulders"
+    ],
+    "motion": "rotation",
+    "tip": "Open your arms and gently rotate your upper body."
+  },
+  {
+    "name": "Wrist Rotation Warm-Up",
+    "areas": [
+      "Forearms",
+      "Arms"
+    ],
+    "motion": "wrist",
+    "tip": "Rotate wrists slowly in both directions."
+  },
+  {
+    "name": "Alternating Side Bends",
+    "areas": [
+      "Abs",
+      "Full Body"
+    ],
+    "motion": "side",
+    "tip": "Reach one arm overhead and bend gently to the side."
+  },
+  {
+    "name": "Standing Hip Rotation",
+    "areas": [
+      "Legs",
+      "Full Body"
+    ],
+    "motion": "hip",
+    "tip": "Circle one hip gently while holding support if needed."
+  },
+  {
+    "name": "Side-to-Side Cossack",
+    "areas": [
+      "Legs",
+      "Full Body"
+    ],
+    "motion": "cossack",
+    "tip": "Shift toward one bent knee, keeping the other leg comfortable."
+  },
+  {
+    "name": "Bodyweight Squats",
+    "areas": [
+      "Legs",
+      "Full Body"
+    ],
+    "motion": "squat",
+    "tip": "Sit hips back, keep feet planted and stand tall."
+  },
+  {
+    "name": "Forearm Plank",
+    "areas": [
+      "Abs",
+      "Shoulders",
+      "Full Body"
+    ],
+    "motion": "plank",
+    "tip": "Keep a comfortable straight line and breathe normally."
+  },
+  {
+    "name": "Glute Bridges",
+    "areas": [
+      "Legs",
+      "Full Body"
+    ],
+    "motion": "bridge",
+    "tip": "Lie on your back, bend knees and lift hips gently."
+  },
+  {
+    "name": "Reverse Lunges",
+    "areas": [
+      "Legs",
+      "Full Body"
+    ],
+    "motion": "lunge",
+    "tip": "Step back and bend both knees within a comfortable range."
+  },
+  {
+    "name": "March in Place",
+    "areas": [
+      "Full Body",
+      "Legs"
+    ],
+    "motion": "march",
+    "tip": "March at a comfortable pace, swinging your arms."
+  },
+  {
+    "name": "Arm Raises",
+    "areas": [
+      "Arms",
+      "Shoulders"
+    ],
+    "motion": "arms",
+    "tip": "Raise arms to shoulder height and lower slowly."
+  },
+  {
+    "name": "Standing Triceps Extensions",
+    "areas": [
+      "Arms",
+      "Shoulders"
+    ],
+    "motion": "triceps",
+    "tip": "Bend and straighten elbows overhead without forcing the range."
+  },
+  {
+    "name": "Wall Push-Ups",
+    "areas": [
+      "Chest",
+      "Arms"
+    ],
+    "motion": "incline",
+    "tip": "Place hands on a wall, bend elbows and press away."
+  },
+  {
+    "name": "Bird Dog",
+    "areas": [
+      "Back",
+      "Abs",
+      "Full Body"
+    ],
+    "motion": "bird",
+    "tip": "From hands and knees, reach opposite arm and leg, then switch."
+  },
+  {
+    "name": "Prone W Raises",
+    "areas": [
+      "Back",
+      "Shoulders"
+    ],
+    "motion": "back",
+    "tip": "Lie face down and lift bent arms gently into a W."
+  },
+  {
+    "name": "Prone Back Raises",
+    "areas": [
+      "Back",
+      "Abs"
+    ],
+    "motion": "back",
+    "tip": "Lie face down and lift chest slightly without straining your neck."
+  },
+  {
+    "name": "Dead Bug",
+    "areas": [
+      "Abs",
+      "Full Body"
+    ],
+    "motion": "deadbug",
+    "tip": "Lie on your back and lower opposite arm and leg slowly."
+  },
+  {
+    "name": "Knee Crunches",
+    "areas": [
+      "Abs"
+    ],
+    "motion": "crunch",
+    "tip": "Curl shoulders gently toward knees and lower with control."
+  },
+  {
+    "name": "Side Plank",
+    "areas": [
+      "Abs",
+      "Shoulders"
+    ],
+    "motion": "sideplank",
+    "tip": "Support on your forearm and knees or feet. Breathe steadily."
+  },
+  {
+    "name": "Hip Hinges",
+    "areas": [
+      "Legs",
+      "Back"
+    ],
+    "motion": "hinge",
+    "tip": "Push hips back with soft knees, then stand."
+  },
+  {
+    "name": "Fist Clenches",
+    "areas": [
+      "Forearms",
+      "Arms"
+    ],
+    "motion": "wrist",
+    "tip": "Open your fingers and gently close your fists."
+  },
+  {
+    "name": "Palm Lifts",
+    "areas": [
+      "Forearms"
+    ],
+    "motion": "wrist",
+    "tip": "Rest forearms on a surface and gently lift and lower your hands."
+  },
+  {
+    "name": "Shoulder Circles",
+    "areas": [
+      "Shoulders",
+      "Arms"
+    ],
+    "motion": "arms",
+    "tip": "Circle shoulders slowly in a comfortable range."
+  },
+  {
+    "name": "Wall Slides",
+    "areas": [
+      "Shoulders",
+      "Back"
+    ],
+    "motion": "arms",
+    "tip": "Slide arms up and down a wall without arching your back."
+  },
+  {
+    "name": "Morning Reach",
+    "areas": [
+      "Full Body",
+      "Shoulders"
+    ],
+    "motion": "stretch",
+    "tip": "Reach upward gently and breathe, then release."
+  },
+  {
+    "name": "Calf Raises",
+    "areas": [
+      "Legs"
+    ],
+    "motion": "calf",
+    "tip": "Rise onto your toes and lower slowly. Use support if needed."
+  },
+  {
+    "name": "Step Jacks",
+    "areas": [
+      "Full Body",
+      "Legs",
+      "Arms"
+    ],
+    "motion": "jack",
+    "tip": "Step one foot out as arms rise, then switch sides."
+  }
+]

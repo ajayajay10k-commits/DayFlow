@@ -1,3 +1,4 @@
+import { acquireCompletion } from "../services/completionGate";
 import {
   createContext,
   useCallback,
@@ -9,6 +10,7 @@ import {
 } from "react";
 import { apiAvailable, apiRequest } from "../services/api";
 import { subHabitScheduledOn } from "../services/subHabitSchedule";
+import { readExercise } from "../services/exerciseHabit";
 
 const AppContext = createContext(null);
 
@@ -52,6 +54,8 @@ function normalizeHabit(habit, today) {
       return {
         id: subtask.id,
         name: subtask.name,
+          description: subtask.description || "",
+          exercise: readExercise(subtask.description),
         customDate: subtask.customDate?.slice(0, 10) || "",
         schedule: subtask.schedule || (subtask.customDate ? "Custom" : "Daily"),
         scheduleDays: subtask.scheduleDays || "[]",
@@ -201,6 +205,8 @@ export function AppProvider({ children }) {
   const [authError, setAuthError] = useState("");
   const validationRef = useRef(null);
   const habitsRef = useRef(authenticatedHabits);
+  const completionInFlightRef = useRef(new Set());
+  const [pendingCompletions, setPendingCompletions] = useState(new Set());
   const deleteInFlightRef = useRef(new Map());
   const deletedHabitIdsRef = useRef(new Set());
   const googleLoginInFlightRef = useRef(null);
@@ -506,8 +512,10 @@ export function AppProvider({ children }) {
         id: crypto.randomUUID(),
         enabled: habit.enabled !== false,
         subtasks: (habit.subtasks || []).map((subtask) => ({
+            ...subtask,
           id: crypto.randomUUID(),
           name: subtask.name,
+            exercise:readExercise(subtask.description),
           customDate: subtask.customDate || "",
           schedule: subtask.schedule || (subtask.customDate ? "Custom" : "Daily"),
           scheduleDays: subtask.scheduleDays || [],
@@ -540,6 +548,7 @@ export function AppProvider({ children }) {
                 const previous = habit.subtasks.find((item) => item.id === subtask.id);
                 return {
                   ...subtask,
+                    exercise:readExercise(subtask.description),
                   id: subtask.id || crypto.randomUUID(),
                   customDate: subtask.customDate || "",
                   done: subtask.done || false,
@@ -597,7 +606,7 @@ export function AppProvider({ children }) {
     }
   }, [token, setCurrentHabits]);
 
-  const toggleHabit = useCallback(async (id, date = todayKey()) => {
+  const performToggleHabit = useCallback(async (id, date = todayKey()) => {
     const current = habitsRef.current;
     const target = current.find((habit) => habit.id === id);
     if (!target) return;
@@ -639,7 +648,7 @@ export function AppProvider({ children }) {
     }
   }, [token, todayKey, setCurrentHabits]);
 
-  const toggleSubtask = useCallback(async (habitId, subtaskId, date = todayKey()) => {
+  const performToggleSubtask = useCallback(async (habitId, subtaskId, date = todayKey()) => {
     const current = habitsRef.current;
     const targetHabit = current.find((item) => item.id === habitId);
     const targetSubtask = targetHabit?.subtasks.find((item) => item.id === subtaskId);
@@ -722,6 +731,35 @@ export function AppProvider({ children }) {
     }
   }, [token, todayKey, setCurrentHabits]);
 
+  const runCompletion = useCallback(async (habitId, action) => {
+    if (!acquireCompletion(completionInFlightRef.current, habitId)) return;
+    setPendingCompletions(new Set(completionInFlightRef.current));
+    try {
+      await action();
+    } catch (error) {
+      if (apiAvailable() && token && !isGuest) {
+        try {
+          const { habit } = await apiRequest(`/habits/${habitId}`);
+          const normalized = normalizeHabit(habit, todayKey());
+          setCurrentHabits((latest) => latest.map((item) => item.id === habitId ? normalized : item));
+        } catch {
+          throw new Error("Completion could not be confirmed. Refresh your habits to check the saved state.");
+        }
+      }
+      throw error;
+    } finally {
+      completionInFlightRef.current.delete(habitId);
+      setPendingCompletions(new Set(completionInFlightRef.current));
+    }
+  }, [token, isGuest, todayKey, setCurrentHabits]);
+
+  const toggleHabit = useCallback((id, date) =>
+    runCompletion(id, () => performToggleHabit(id, date)),
+  [runCompletion, performToggleHabit]);
+  const toggleSubtask = useCallback((habitId, subtaskId, date) =>
+    runCompletion(habitId, () => performToggleSubtask(habitId, subtaskId, date)),
+  [runCompletion, performToggleSubtask]);
+
   const authPending = authStatus === "loading";
   const authReady = authStatus !== "loading";
   const remoteMode = apiAvailable() && Boolean(token);
@@ -751,6 +789,7 @@ export function AppProvider({ children }) {
       deleteHabit,
       toggleHabit,
       toggleSubtask,
+      pendingCompletions,
       todayKey,
     }),
     [
@@ -778,6 +817,7 @@ export function AppProvider({ children }) {
       deleteHabit,
       toggleHabit,
       toggleSubtask,
+      pendingCompletions,
       todayKey,
     ],
   );

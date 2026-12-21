@@ -5,6 +5,8 @@ import HabitModal from "../components/HabitModal";
 import ConfirmDialog from "../components/ConfirmDialog";
 import { useApp } from "../context/AppContext";
 import { currentHabitStreak, habitScheduledOn } from "../services/habitSchedule";
+import { workoutSuggestions, addWorkoutSuggestions } from "../services/workoutSuggestions";
+import { writeExercise } from "../services/exerciseHabit";
 
 export default function Habits() {
   const { habits, createHabit, updateHabit, deleteHabit, todayKey } = useApp();
@@ -75,7 +77,10 @@ export default function Habits() {
     }
     setError("");
     try {
-      await createHabit({ ...template, enabled: true, startDate: today, subtasks: [] });
+      const subtasks=addWorkoutSuggestions([],workoutSuggestions(template.name)).map(({exercise,...task})=>({
+        ...task,description:writeExercise(exercise)
+      }));
+      await createHabit({ ...template, enabled: true, startDate: today, subtasks });
     } catch (requestError) {
       setError(requestError.message);
     }

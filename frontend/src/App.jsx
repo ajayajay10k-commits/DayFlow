@@ -1,9 +1,11 @@
 import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import Sidebar from "./components/Sidebar";
+import { WorkspaceProvider } from "./context/WorkspaceContext";
 import Login from "./pages/Login";
 import { useApp } from "./context/AppContext";
 
+const Studio = lazy(() => import("./pages/Studio"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Habits = lazy(() => import("./pages/Habits"));
 const Calendar = lazy(() => import("./pages/Calendar"));
@@ -53,7 +55,9 @@ function AuthPendingPage() {
 }
 
 function ProtectedLayout() {
+  const { user, isGuest } = useApp();
   return (
+    <WorkspaceProvider key={isGuest ? "guest" : user?.id || "local"} account={isGuest ? "guest" : user?.id || "local"}>
     <div className="app-container">
       <Sidebar />
       <Suspense fallback={<PageLoading />}>
@@ -64,11 +68,15 @@ function ProtectedLayout() {
           <Route path="/calendar" element={<Calendar />} />
           <Route path="/analytics" element={<Analytics />} />
           <Route path="/assistant" element={<Assistant />} />
+          <Route path="/studio" element={<Studio />} />
+          <Route path="/fitness" element={<Navigate to="/habits" replace />} />
+          <Route path="/home-workout/*" element={<Navigate to="/habits" replace />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </Suspense>
     </div>
+    </WorkspaceProvider>
   );
 }
 

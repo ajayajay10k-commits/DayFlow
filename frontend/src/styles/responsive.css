@@ -181,3 +181,8 @@
     width: 100%;
   }
 }
+
+/* Keep all navigation links reachable on short screens. */
+.sidebar { overflow-y:auto; overscroll-behavior:contain; }
+.sidebar-logo,.sidebar-section,.sidebar-bottom { flex-shrink:0; }
+.sidebar-menu .sidebar-link { flex-shrink:0; }
