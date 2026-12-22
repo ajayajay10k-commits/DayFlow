@@ -36,8 +36,8 @@ export function createPresetSubtasks(preset,days) {
 }
 export function workoutSuggestions(name) {
   const text=String(name||"").toLowerCase();
-  if(/\\b(posture|postural)\\b/i.test(text))return posturePreset.map(x=>x[0]);
-  if(!/\\b(workouts?|work\\s*out|exercises?|fitness|gym|training|cardio|strength|lifting|bodybuilding|calisthenics|pilates|aerobics|yoga|stretch(?:ing)?|push\\s*ups?|squats?|lunges?|planks?|sit\\s*ups?|running|jogging|leg day|chest day|arm day|back day)\\b/i.test(text)) return [];
+  if(/\b(posture|postural)\b/i.test(text))return posturePreset.map(x=>x[0]);
+  if(!/\b(workouts?|work\s*out|exercises?|fitness|gym|training|cardio|strength|lifting|bodybuilding|calisthenics|pilates|aerobics|yoga|stretch(?:ing)?|push\s*ups?|squats?|lunges?|planks?|sit\s*ups?|running|jogging|leg day|chest day|arm day|back day)\b/i.test(text)) return [];
   const aliases={leg:"Legs",arm:"Arms",hip:"Hips",glute:"Glutes",shoulder:"Shoulders",abs:"Core",abdominal:"Core"};
   const part=bodyParts.find(p=>text.includes(p.toLowerCase())) || Object.entries(aliases).find(([word])=>new RegExp("\\b"+word+"\\b").test(text))?.[1];
   if(part) return exercises.filter(e=>e.area.split(" · ").includes(part)).slice(0,6).map(e=>e.name);
