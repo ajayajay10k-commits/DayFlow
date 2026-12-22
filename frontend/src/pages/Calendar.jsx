@@ -10,7 +10,7 @@ const dateKey = (date) =>
 export default function Calendar() {
   const { habits, toggleHabit, todayKey, settings, pendingCompletions } = useApp();
   const today = todayKey();
-  const weekStartsOn = settings.weekStartsOn ?? 1;
+  const weekStartsOn = settings.weekStartsOn ?? 1;\n  const yesterdayDate = dateFromKey(today);\n  yesterdayDate.setDate(yesterdayDate.getDate() - 1);\n  const yesterdayKey = dateKey(yesterdayDate);
   const [currentDate, setCurrentDate] = useState(() => dateFromKey(today));
   const [selectedDate, setSelectedDate] = useState(() => dateFromKey(today));
   const [error, setError] = useState("");
@@ -50,7 +50,7 @@ export default function Calendar() {
           <div>
             <p className="date-label">HABIT HISTORY</p>
             <h1>Calendar</h1>
-            <p>Review progress by day and keep your routines on track.</p>
+            <p>Review progress by day. You can update today or yesterday’s habit completion.</p>
           </div>
           <button
             type="button"
@@ -92,14 +92,14 @@ export default function Calendar() {
                 const dayProgress = total ? Math.round((completed / total) * 100) : 0;
                 const isToday = key === today;
                 const isSelected = key === selectedKey;
-                const isFuture = key > today;
+                const isFuture = key > today;\n                const isOutsideEditWindow = key < yesterdayKey;
                 return (
                   <button
                     type="button"
                     key={key}
                     className={`calendar-day ${isToday ? "today" : ""} ${isSelected ? "selected" : ""} ${dayProgress === 100 ? "complete" : ""}`}
                     onClick={() => setSelectedDate(date)}
-                    disabled={isFuture}
+                    disabled={isFuture || isOutsideEditWindow}
                   >
                     <span>{day}</span>
                     {total > 0 && <small>{dayProgress}%</small>}
@@ -126,7 +126,7 @@ export default function Calendar() {
                   className={`calendar-habit-row ${habit.complete ? "complete" : ""}`}
                   key={habit.id}
                   onClick={() => void toggleHabit(habit.id, selectedKey).catch((requestError) => setError(requestError.message))}
-                  disabled={selectedKey > today || pendingCompletions.has(habit.id)}
+                  disabled={selectedKey > today || selectedKey < yesterdayKey || pendingCompletions.has(habit.id)}
                 >
                   <span>{habit.icon}</span>
                   <strong>{habit.name}</strong>
