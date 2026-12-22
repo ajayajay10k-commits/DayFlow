@@ -11,7 +11,7 @@ import {
 import { apiAvailable, apiRequest } from "../services/api";
 import { subHabitScheduledOn } from "../services/subHabitSchedule";
 import { readExercise } from "../services/exerciseHabit";
-import { builtInFitnessHabits } from "../services/builtInFitnessHabits";
+import { builtInFitnessHabits, isUnusedLegacyRoutine } from "../services/builtInFitnessHabits";
 
 const AppContext = createContext(null);
 
@@ -537,19 +537,7 @@ export function AppProvider({ children }) {
     return optimisticHabit;
   }, [token, todayKey, setCurrentHabits]);
 
-  // Seed the two built-in routines only after the user's habit store is ready.
-  // Existing custom habits and any already-created built-ins are left untouched.
-  useEffect(() => {
-    if (fitnessSeededRef.current || (!isGuest && authStatus !== "authenticated")) return;
-    fitnessSeededRef.current = true;
-    const builtIns = builtInFitnessHabits();
-    const missing = builtIns.filter((routine) => !habitsRef.current.some((habit) => habit.name === routine.name));
-    if (!missing.length) return;
-    Promise.all(missing.map((routine) => createHabit(routine))).catch((error) => {
-      fitnessSeededRef.current = false;
-      console.error("Could not initialize built-in fitness habits:", error);
-    });
-  }, [authStatus, isGuest, createHabit]);
+
   const updateHabit = useCallback(async (id, updates) => {
     const previous = habitsRef.current.find((habit) => habit.id === id);
     if (!previous) return;
@@ -592,6 +580,35 @@ export function AppProvider({ children }) {
     }
     return optimistic;
   }, [token, todayKey, setCurrentHabits]);
+
+  // Initialize defaults after the habit actions have been declared.
+  useEffect(() => {
+    if (!isGuest && authStatus !== "authenticated") return;
+    const key = "dayflow-fitness-defaults-v2:" + (isGuest ? "guest" : user?.id || "local");
+    if (fitnessSeededRef.current === key) return;
+    try { if (localStorage.getItem(key)) { fitnessSeededRef.current = key; return; } } catch {}
+    fitnessSeededRef.current = key;
+    const routines = builtInFitnessHabits();
+    const jobs = routines.map(routine => {
+      const existing = habitsRef.current.find(habit => habit.name === routine.name);
+      if (!existing) return createHabit(routine);
+      if (!isUnusedLegacyRoutine(existing)) return Promise.resolve();
+      const used = new Set();
+      const subtasks = routine.subtasks.map(sub => {
+        const match = existing.subtasks.find(old => old.name === sub.name && !used.has(old.id));
+        if (match) used.add(match.id);
+        return match ? { ...sub, id: match.id } : sub;
+      });
+      return updateHabit(existing.id, { description: routine.description,
+        schedule: routine.schedule, scheduleDays: routine.scheduleDays, subtasks });
+    });
+    Promise.all(jobs).then(() => {
+      try { localStorage.setItem(key, "1"); } catch {}
+    }).catch(error => {
+      fitnessSeededRef.current = false;
+      console.error("Could not initialize fitness defaults", error);
+    });
+  }, [authStatus, isGuest, user?.id, createHabit, updateHabit]);
 
   const deleteHabit = useCallback(async (id) => {
     if (deleteInFlightRef.current.has(id)) {

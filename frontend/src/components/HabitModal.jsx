@@ -111,6 +111,7 @@ function ExerciseFields({value,onChange}) {
       {exercise.mode==="reps"
         ?<label>Reps per set<input type="number" min="1" max="200" value={exercise.reps} onChange={e=>patch({reps:Number(e.target.value)})}/></label>
         :<label>Seconds per set<input type="number" min="5" max="3600" value={exercise.seconds} onChange={e=>patch({seconds:Number(e.target.value)})}/></label>}
+      <label><input type="checkbox" checked={!!exercise.perSide} onChange={e=>patch({perSide:e.target.checked})}/> Each side</label>
       <label>Rest between sets (seconds)<input type="number" min="0" max="600" value={exercise.rest} onChange={e=>patch({rest:Number(e.target.value)})}/></label>
     </div>
   </fieldset>;

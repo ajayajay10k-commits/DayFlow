@@ -92,14 +92,15 @@ export default function ExerciseRunner({habit,subtask,date,onClose,onComplete}) 
         <p role="status">{step.phase==="rest"?"Rest":`Set ${step.set} of ${config.sets}`}</p>
         <div className="exercise-clock">{step.phase==="rest"||config.mode==="time"
           ?`${Math.floor(step.remaining/60)}:${String(step.remaining%60).padStart(2,"0")}`
-          :`${step.reps} / ${config.reps} reps`}</div>
+          :`${step.reps} / ${config.reps*(config.perSide?2:1)} reps`}</div>
+        {step.phase==="work"&&config.perSide&&<p>{(config.mode==="time"?step.remaining>config.seconds:step.reps<config.reps)?"First side":"Second side"} · {config.mode==="time"?config.seconds+" seconds":config.reps+" reps"} per side</p>}
         <div className="exercise-actions">
           <button className="secondary-button" type="button" onClick={()=>setSoundEnabled(v=>!v)}>{soundEnabled?"Sound on":"Sound off"}</button>
           <button className="primary-button" onClick={()=>{if(!running)playCue();setRunning(v=>!v);}}>{running?"Pause":
             step.phase==="work"&&step.reps===0&&(config.mode==="reps"||step.remaining===config.seconds)?"Start":"Resume"}</button>
           {step.phase==="work"&&config.mode==="reps"&&<button className="secondary-button" disabled={!running} onClick={()=>{
             const p=current.current,n=p.reps+1;
-            if(n>=config.reps)advance();else change({...p,reps:n});
+            if(n>=config.reps*(config.perSide?2:1))advance();else change({...p,reps:n});
           }}>+ Rep</button>}
           <button className="secondary-button" onClick={advance}>{step.phase==="rest"?"Skip rest":"Finish set"}</button>
           <button className="secondary-button" onClick={()=>{setRunning(false);change(newExerciseStep(config));}}>Restart</button>
