@@ -330,7 +330,7 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
               Category
               <select
                 value={form.category}
-                onChange={(event) => { const category=event.target.value; setForm(current=>!habit&&category==="Fitness" ? {...current,category,schedule:"Custom",scheduleDays:FITNESS_DAYS,subtasks:createPresetSubtasks(fitnessPreset,FITNESS_DAYS)} : {...current,category}); }}
+                onChange={(event) => { const category=event.target.value; setForm(current=>!habit&&category==="Fitness" ? (/\\b(posture|postural)\\b/i.test(current.name) ? {...current,category,schedule:"Custom",scheduleDays:POSTURE_DAYS,subtasks:createPresetSubtasks(posturePreset,POSTURE_DAYS)} : {...current,category,schedule:"Custom",scheduleDays:FITNESS_DAYS,subtasks:createPresetSubtasks(fitnessPreset,FITNESS_DAYS)}) : {...current,category}); }}
               >
                 {categories.map((category) => (
                   <option key={category}>{category}</option>
