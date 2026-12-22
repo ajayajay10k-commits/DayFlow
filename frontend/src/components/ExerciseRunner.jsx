@@ -23,8 +23,10 @@ export default function ExerciseRunner({habit,subtask,date,onClose,onComplete}) 
     } catch {return newExerciseStep(config);}
   });
   const [running,setRunning]=useState(false),[saving,setSaving]=useState(false),[error,setError]=useState("");
+  const [soundEnabled,setSoundEnabled]=useState(false);
   const current=useRef(step);
   current.current=step;
+  const lastSpoken=useRef("");
   const motion=findFitnessExercise(subtask.name)?.motion;
   const change=next=>{current.current=next;setStep(next);};
   useEffect(()=>{
@@ -45,7 +47,22 @@ export default function ExerciseRunner({habit,subtask,date,onClose,onComplete}) 
     },200);
     return ()=>clearInterval(timer);
   },[running,step.phase,step.set,config.mode,config.sets,config.rest,config.seconds]);
+  useEffect(()=>{
+    if(!soundEnabled||!running||step.phase==="complete"||(step.phase==="work"&&config.mode==="reps"))return;
+    const spokenKey=`${step.phase}:${step.remaining}`;
+    if(step.remaining>0&&lastSpoken.current!==spokenKey){
+      lastSpoken.current=spokenKey;
+      if("speechSynthesis" in window){
+        window.speechSynthesis.cancel();
+        const cue=new SpeechSynthesisUtterance(String(step.remaining));
+        cue.rate=1.15;cue.pitch=1;cue.volume=0.8;
+        window.speechSynthesis.speak(cue);
+      }
+    }
+    return ()=>{if("speechSynthesis" in window)window.speechSynthesis.cancel();};
+  },[soundEnabled,running,step.phase,step.remaining,config.mode]);
   const advance=()=>{
+    if("speechSynthesis" in window)window.speechSynthesis.cancel();
     const next=finishExerciseSet(current.current,config);
     change(next);
     if(next.phase==="complete"||(next.phase==="work"&&config.mode==="reps"))setRunning(false);
@@ -75,14 +92,15 @@ export default function ExerciseRunner({habit,subtask,date,onClose,onComplete}) 
         <div className="exercise-actions">
           <button className="primary-button" onClick={()=>setRunning(v=>!v)}>{running?"Pause":
             step.phase==="work"&&step.reps===0&&(config.mode==="reps"||step.remaining===config.seconds)?"Start":"Resume"}</button>
+          <button className="secondary-button" aria-pressed={soundEnabled} onClick={()=>setSoundEnabled(v=>!v)}>{soundEnabled?"🔊 Sound counting on":"🔇 Enable sound count"}</button>
           {step.phase==="work"&&config.mode==="reps"&&<button className="secondary-button" disabled={!running} onClick={()=>{
             const p=current.current,n=p.reps+1;
             if(n>=config.reps)advance();else change({...p,reps:n});
           }}>+ Rep</button>}
           <button className="secondary-button" onClick={advance}>{step.phase==="rest"?"Skip rest":"Finish set"}</button>
-          <button className="secondary-button" onClick={()=>{setRunning(false);change(newExerciseStep(config));}}>Restart</button>
+          <button className="secondary-button" onClick={()=>{setRunning(false);if("speechSynthesis" in window)window.speechSynthesis.cancel();change(newExerciseStep(config));}}>Restart</button>
         </div>
-        <small>Close to pause. You can resume in this tab.</small>
+        <small>Close to pause. You can resume in this tab. Sound counting reads the timer seconds aloud when enabled.</small>
       </>}
     </section>
   </div>,document.body);
