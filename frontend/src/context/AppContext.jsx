@@ -225,19 +225,6 @@ export function AppProvider({ children }) {
   const habits = isGuest ? guestHabits : authenticatedHabits;
   const fitnessSeededRef = useRef(false);
 
-  // Seed the two built-in routines only after the user's habit store is ready.
-  // Existing custom habits and any already-created built-ins are left untouched.
-  useEffect(() => {
-    if (fitnessSeededRef.current || (!isGuest && authStatus !== "authenticated")) return;
-    fitnessSeededRef.current = true;
-    const builtIns = builtInFitnessHabits();
-    const missing = builtIns.filter((routine) => !habitsRef.current.some((habit) => habit.name === routine.name));
-    if (!missing.length) return;
-    Promise.all(missing.map((routine) => createHabit(routine))).catch((error) => {
-      fitnessSeededRef.current = false;
-      console.error("Could not initialize built-in fitness habits:", error);
-    });
-  }, [authStatus, isGuest, createHabit]);
   const setCurrentHabits = useCallback(
     (updater) => {
       if (isGuest) setGuestHabits(updater);
@@ -550,6 +537,19 @@ export function AppProvider({ children }) {
     return optimisticHabit;
   }, [token, todayKey, setCurrentHabits]);
 
+  // Seed the two built-in routines only after the user's habit store is ready.
+  // Existing custom habits and any already-created built-ins are left untouched.
+  useEffect(() => {
+    if (fitnessSeededRef.current || (!isGuest && authStatus !== "authenticated")) return;
+    fitnessSeededRef.current = true;
+    const builtIns = builtInFitnessHabits();
+    const missing = builtIns.filter((routine) => !habitsRef.current.some((habit) => habit.name === routine.name));
+    if (!missing.length) return;
+    Promise.all(missing.map((routine) => createHabit(routine))).catch((error) => {
+      fitnessSeededRef.current = false;
+      console.error("Could not initialize built-in fitness habits:", error);
+    });
+  }, [authStatus, isGuest, createHabit]);
   const updateHabit = useCallback(async (id, updates) => {
     const previous = habitsRef.current.find((habit) => habit.id === id);
     if (!previous) return;
