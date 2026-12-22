@@ -294,7 +294,16 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
             Habit name
             <input
               value={form.name}
-              onChange={(event) => { const name=event.target.value; setForm(current => { if(!habit && /\b(posture|postural)\b/i.test(name)) return {...current,name,schedule:"Custom",scheduleDays:POSTURE_DAYS,subtasks:createPresetSubtasks(posturePreset,POSTURE_DAYS),icon:suggestIcon(name,current.category)}; return {...current,name,...(!habit?{icon:suggestIcon(name,current.category)}:{})}; }); }}
+              onChange={(event) => {
+                const name=event.target.value;
+                setForm(current => {
+                  if(!habit && !current.subtasks.length && /\b(posture|postural)\b/i.test(name))
+                    return {...current,name,category:"Fitness",schedule:"Custom",scheduleDays:POSTURE_DAYS,subtasks:createPresetSubtasks(posturePreset,POSTURE_DAYS),icon:suggestIcon(name,"Fitness")};
+                  if(!habit && !current.subtasks.length && current.category==="Fitness" && /\b(workout|work\s*out|fitness|training)\b/i.test(name))
+                    return {...current,name,schedule:"Custom",scheduleDays:FITNESS_DAYS,subtasks:createPresetSubtasks(fitnessPreset,FITNESS_DAYS),icon:suggestIcon(name,current.category)};
+                  return {...current,name,...(!habit?{icon:suggestIcon(name,current.category)}:{})};
+                });
+              }}
               maxLength={100}
               required
               placeholder="e.g. Morning workout"
