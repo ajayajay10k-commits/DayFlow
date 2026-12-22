@@ -10,7 +10,8 @@ const dateKey = (date) =>
 export default function Calendar() {
   const { habits, toggleHabit, todayKey, settings, pendingCompletions } = useApp();
   const today = todayKey();
-  const weekStartsOn = settings.weekStartsOn ?? 1;\n  const yesterdayDate = dateFromKey(today);\n  yesterdayDate.setDate(yesterdayDate.getDate() - 1);\n  const yesterdayKey = dateKey(yesterdayDate);
+  const weekStartsOn = settings.weekStartsOn ?? 1;
+  const yesterdayDate = dateFromKey(today);\n  yesterdayDate.setDate(yesterdayDate.getDate() - 1);\n  const yesterdayKey = dateKey(yesterdayDate);
   const [currentDate, setCurrentDate] = useState(() => dateFromKey(today));
   const [selectedDate, setSelectedDate] = useState(() => dateFromKey(today));
   const [error, setError] = useState("");
@@ -92,7 +93,8 @@ export default function Calendar() {
                 const dayProgress = total ? Math.round((completed / total) * 100) : 0;
                 const isToday = key === today;
                 const isSelected = key === selectedKey;
-                const isFuture = key > today;\n                const isOutsideEditWindow = key < yesterdayKey;
+                const isFuture = key > today;
+                const isOutsideEditWindow = key < yesterdayKey;
                 return (
                   <button
                     type="button"
