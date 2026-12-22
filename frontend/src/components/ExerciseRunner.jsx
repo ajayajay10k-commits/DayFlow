@@ -58,7 +58,8 @@ export default function ExerciseRunner({habit,subtask,date,onClose,onComplete}) 
       const p=current.current;
       if(remaining===p.remaining)return;
       if(remaining===0) {
-        cueRef.current();\n        const next=finishExerciseSet({...p,remaining:0},config);
+        cueRef.current();
+        const next=finishExerciseSet({...p,remaining:0},config);
         change(next);
         if(next.phase==="complete"||(next.phase==="work"&&config.mode==="reps"))setRunning(false);
       } else change({...p,remaining});
@@ -92,7 +93,8 @@ export default function ExerciseRunner({habit,subtask,date,onClose,onComplete}) 
         <div className="exercise-clock">{step.phase==="rest"||config.mode==="time"
           ?`${Math.floor(step.remaining/60)}:${String(step.remaining%60).padStart(2,"0")}`
           :`${step.reps} / ${config.reps} reps`}</div>
-        <div className="exercise-actions">\n          <button className="secondary-button" type="button" onClick={()=>setSoundEnabled(v=>!v)}>{soundEnabled?"Sound on":"Sound off"}</button>
+        <div className="exercise-actions">
+          <button className="secondary-button" type="button" onClick={()=>setSoundEnabled(v=>!v)}>{soundEnabled?"Sound on":"Sound off"}</button>
           <button className="primary-button" onClick={()=>{if(!running)playCue();setRunning(v=>!v);}}>{running?"Pause":
             step.phase==="work"&&step.reps===0&&(config.mode==="reps"||step.remaining===config.seconds)?"Start":"Resume"}</button>
           {step.phase==="work"&&config.mode==="reps"&&<button className="secondary-button" disabled={!running} onClick={()=>{
