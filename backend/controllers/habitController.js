@@ -30,6 +30,9 @@ function subtaskInput(body) {
     if (typeof subtask.name !== "string" || !subtask.name.trim() || subtask.name.trim().length > 100) {
       return { error: `subtasks[${index}].name must contain 1 to 100 characters.` };
     }
+    if (subtask.description !== undefined && (typeof subtask.description !== "string" || subtask.description.length > 2000)) {
+      return { error: `subtasks[${index}].description must be a string of at most 2000 characters.` };
+    }
     if (subtask.id !== undefined) {
       if (typeof subtask.id !== "string" || ids.has(subtask.id)) {
         return { error: "Sub-habit IDs must be unique strings." };
@@ -41,6 +44,7 @@ function subtaskInput(body) {
     subtasks.push({
       id: subtask.id,
       name: subtask.name.trim(),
+      description: subtask.description || "",
       ...schedule.data,
       sortOrder: index,
     });
@@ -217,8 +221,9 @@ export async function createHabit(req, res, next) {
         reminderTime,
         enabled: body.enabled ?? true,
         subHabits: {
-          create: subtasks.subtasks.map(({ name: subtaskName, customDate, schedule, scheduleDays, sortOrder }) => ({
+          create: subtasks.subtasks.map(({ name: subtaskName, description, customDate, schedule, scheduleDays, sortOrder }) => ({
             name: subtaskName,
+            description,
             customDate,
             schedule,
             scheduleDays,
@@ -388,6 +393,7 @@ export async function updateHabit(req, res, next) {
                 where: { id: subtask.id },
                 data: {
                   name: subtask.name,
+                  description: subtask.description,
                   customDate: subtask.customDate,
                   schedule: subtask.schedule,
                   scheduleDays: subtask.scheduleDays,
@@ -399,6 +405,7 @@ export async function updateHabit(req, res, next) {
                 data: {
                   habitId: existing.id,
                   name: subtask.name,
+                  description: subtask.description,
                   customDate: subtask.customDate,
                   schedule: subtask.schedule,
                   scheduleDays: subtask.scheduleDays,

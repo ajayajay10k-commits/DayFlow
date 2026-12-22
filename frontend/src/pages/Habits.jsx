@@ -45,13 +45,10 @@ export default function Habits() {
   const saveHabit = async (habit) => {
     setSaving(true);
     setError("");
-    const saveRequest = editingHabit
-      ? updateHabit(editingHabit.id, habit)
-      : createHabit(habit);
-    setModalOpen(false);
-    setSaving(false);
     try {
-      await saveRequest;
+      if (editingHabit) await updateHabit(editingHabit.id, habit);
+      else await createHabit(habit);
+      setModalOpen(false);
     } catch (requestError) {
       setError(requestError.message);
     } finally {

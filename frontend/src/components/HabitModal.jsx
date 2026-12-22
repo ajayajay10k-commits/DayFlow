@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { suggestIcon, suggestDescription } from "../services/studio";
-import { workoutSuggestions, addWorkoutSuggestions } from "../services/workoutSuggestions";
+import { workoutSuggestions, addWorkoutSuggestions, createPresetSubtasks, fitnessPreset, posturePreset, FITNESS_DAYS, POSTURE_DAYS } from "../services/workoutSuggestions";
 import { exerciseHabitName, initialExercise, normalizeExercise, writeExercise } from "../services/exerciseHabit";
 import { isFitnessExerciseHabit } from "../services/fitnessExercisePicker";
 import FitnessExercisePicker, { ExerciseNameField } from "./FitnessExercisePicker";
@@ -294,7 +294,7 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
             Habit name
             <input
               value={form.name}
-              onChange={(event) => setForm(current => ({ ...current, name: event.target.value, ...(!habit ? { icon: suggestIcon(event.target.value, current.category) } : {}) }))}
+              onChange={(event) => { const name=event.target.value; setForm(current => { if(!habit && /\b(posture|postural)\b/i.test(name)) return {...current,name,schedule:"Custom",scheduleDays:POSTURE_DAYS,subtasks:createPresetSubtasks(posturePreset,POSTURE_DAYS),icon:suggestIcon(name,current.category)}; return {...current,name,...(!habit?{icon:suggestIcon(name,current.category)}:{})}; }); }}
               maxLength={100}
               required
               placeholder="e.g. Morning workout"
@@ -330,7 +330,7 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
               Category
               <select
                 value={form.category}
-                onChange={(event) => setForm({ ...form, category: event.target.value })}
+                onChange={(event) => { const category=event.target.value; setForm(current=>!habit&&category==="Fitness" ? (/\b(posture|postural)\b/i.test(current.name) ? {...current,category,schedule:"Custom",scheduleDays:POSTURE_DAYS,subtasks:createPresetSubtasks(posturePreset,POSTURE_DAYS)} : {...current,category,schedule:"Custom",scheduleDays:FITNESS_DAYS,subtasks:createPresetSubtasks(fitnessPreset,FITNESS_DAYS)}) : {...current,category}); }}
               >
                 {categories.map((category) => (
                   <option key={category}>{category}</option>
