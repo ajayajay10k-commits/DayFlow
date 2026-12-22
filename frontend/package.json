@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/render-public.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test src/services/*.test.js"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",
