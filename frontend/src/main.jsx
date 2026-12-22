@@ -1,9 +1,10 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import { lazy, Suspense } from "react";
 import { useLocation } from "react-router-dom";
 import Home from "./pages/Home";
+import AppRuntime from "./AppRuntime";
+import LoadErrorBoundary from "./components/LoadErrorBoundary";
 import "./styles/global.css";
 import "./styles/components.css";
 import "./styles/responsive.css";
@@ -12,22 +13,16 @@ import "./styles/premium.css";
 import "./styles/redesign.css";
 import "./styles/studio.css";
 
-const AppRuntime = lazy(() => import("./AppRuntime"));
-
 function Site() {
   const { pathname } = useLocation();
-  return pathname === "/" ? <Home /> : (
-    <Suspense fallback={<p role="status">Loading DayFlow…</p>}>
-      <AppRuntime />
-    </Suspense>
-  );
+  return pathname === "/" ? <Home /> : <AppRuntime />;
 }
 
 const root = document.getElementById("root");
 const site = (
   <React.StrictMode>
     <BrowserRouter>
-      <Site />
+      <LoadErrorBoundary><Site /></LoadErrorBoundary>
     </BrowserRouter>
   </React.StrictMode>
 );
