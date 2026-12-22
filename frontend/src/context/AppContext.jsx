@@ -456,8 +456,8 @@ export function AppProvider({ children }) {
       validationRef.current = {
         token,
         promise: apiRequest("/auth/bootstrap", {
-          timeout: 30000,
-          retries: 2,
+          timeout: 8000,
+          retries: 0,
         }),
       };
     }
