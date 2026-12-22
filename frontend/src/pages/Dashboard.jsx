@@ -87,18 +87,13 @@ export default function Dashboard() {
     setModalOpen(true);
   };
 
-  const saveHabit = async (habit) => {
+  const saveHabit = (habit) => {
     setSaving(true);
     setError("");
-    try {
-      if (editingHabit) await updateHabit(editingHabit.id, habit);
-      else await createHabit(habit);
-      setModalOpen(false);
-    } catch (requestError) {
-      setError(requestError.message);
-    } finally {
-      setSaving(false);
-    }
+    const request = editingHabit ? updateHabit(editingHabit.id, habit) : createHabit(habit);
+    setModalOpen(false);
+    setSaving(false);
+    request.catch((requestError) => setError(requestError.message));
   };
 
   const removeHabit = async () => {
