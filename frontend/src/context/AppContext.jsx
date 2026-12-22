@@ -1,4 +1,3 @@
-import { acquireCompletion } from "../services/completionGate";
 import {
   createContext,
   useCallback,
@@ -205,7 +204,8 @@ export function AppProvider({ children }) {
   const [authError, setAuthError] = useState("");
   const validationRef = useRef(null);
   const habitsRef = useRef(authenticatedHabits);
-  const completionInFlightRef = useRef(new Set());
+  const completionQueueRef = useRef(new Map());
+  const completionCountRef = useRef(new Map());
   const [pendingCompletions, setPendingCompletions] = useState(new Set());
   const deleteInFlightRef = useRef(new Map());
   const deletedHabitIdsRef = useRef(new Set());
@@ -631,6 +631,21 @@ export function AppProvider({ children }) {
     }
   }, [token, setCurrentHabits]);
 
+  const queueCompletionRequest = useCallback((habitId, payload) => {
+    const previous = completionQueueRef.current.get(habitId) || Promise.resolve();
+    const request = previous.catch(() => {}).then(() => apiRequest("/completions", {
+      method: "POST",
+      body: JSON.stringify(payload),
+      timeout: 10000,
+    }));
+    completionQueueRef.current.set(habitId, request);
+    return request.finally(() => {
+      if (completionQueueRef.current.get(habitId) === request) {
+        completionQueueRef.current.delete(habitId);
+      }
+    });
+  }, []);
+
   const performToggleHabit = useCallback(async (id, date = todayKey()) => {
     const current = habitsRef.current;
     const target = current.find((habit) => habit.id === id);
@@ -650,11 +665,7 @@ export function AppProvider({ children }) {
     setCurrentHabits(optimistic);
     if (apiAvailable() && token) {
       try {
-        await apiRequest("/completions", {
-          method: "POST",
-          body: JSON.stringify({ habitId: id, date, completed }),
-          timeout: 10000,
-        });
+        await queueCompletionRequest(id, { habitId: id, date, completed });
       } catch (error) {
         setCurrentHabits((latest) => {
           const rolledBack = latest.map((habit) =>
@@ -671,7 +682,7 @@ export function AppProvider({ children }) {
         throw error;
       }
     }
-  }, [token, todayKey, setCurrentHabits]);
+  }, [token, todayKey, setCurrentHabits, queueCompletionRequest]);
 
   const performToggleSubtask = useCallback(async (habitId, subtaskId, date = todayKey()) => {
     const current = habitsRef.current;
@@ -709,15 +720,11 @@ export function AppProvider({ children }) {
     setCurrentHabits(optimistic);
     if (apiAvailable() && token) {
       try {
-        await apiRequest("/completions", {
-          method: "POST",
-          body: JSON.stringify({
-            habitId,
-            subHabitId: subtaskId,
-            date,
-            completed,
-          }),
-          timeout: 10000,
+        await queueCompletionRequest(habitId, {
+          habitId,
+          subHabitId: subtaskId,
+          date,
+          completed,
         });
       } catch (error) {
         setCurrentHabits((latest) => {
@@ -754,11 +761,17 @@ export function AppProvider({ children }) {
         throw error;
       }
     }
-  }, [token, todayKey, setCurrentHabits]);
+  }, [token, todayKey, setCurrentHabits, queueCompletionRequest]);
 
   const runCompletion = useCallback(async (habitId, action) => {
-    if (!acquireCompletion(completionInFlightRef.current, habitId)) return;
-    setPendingCompletions(new Set(completionInFlightRef.current));
+    // Keep the UI responsive during network saves. Each click updates local state
+    // immediately; requests for a habit are serialized so the final state is saved
+    // in click order instead of racing each other on the server.
+    completionCountRef.current.set(
+      habitId,
+      (completionCountRef.current.get(habitId) || 0) + 1,
+    );
+    setPendingCompletions(new Set(completionCountRef.current.keys()));
     try {
       await action();
     } catch (error) {
@@ -773,8 +786,10 @@ export function AppProvider({ children }) {
       }
       throw error;
     } finally {
-      completionInFlightRef.current.delete(habitId);
-      setPendingCompletions(new Set(completionInFlightRef.current));
+      const remaining = (completionCountRef.current.get(habitId) || 1) - 1;
+      if (remaining > 0) completionCountRef.current.set(habitId, remaining);
+      else completionCountRef.current.delete(habitId);
+      setPendingCompletions(new Set(completionCountRef.current.keys()));
     }
   }, [token, isGuest, todayKey, setCurrentHabits]);
 
