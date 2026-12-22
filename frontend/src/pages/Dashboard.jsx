@@ -204,7 +204,7 @@ export default function Dashboard() {
                       <input
                         type="checkbox"
                         checked={isComplete}
-                        disabled={dueSubtasks.length > 0 || pendingCompletions.has(habit.id)}
+                        disabled={dueSubtasks.length > 0}
                         onChange={() => void toggleHabit(habit.id, today).catch((requestError) => setError(requestError.message))}
                       />
                       <span>
@@ -230,15 +230,13 @@ export default function Dashboard() {
                               <strong className={subtask.done?"task-done":""}>{subtask.name}</strong>
                               <small>{exerciseLabel(subtask.exercise||initialExercise(subtask.name))}</small>
                             </div>
-                            <button type="button" className="secondary-button" disabled={pendingCompletions.has(habit.id)}
-                              onClick={()=>subtask.done
+                            <button type="button" className="secondary-button" onClick={()=>subtask.done
                                 ?void toggleSubtask(habit.id,subtask.id).catch(e=>setError(e.message))
                                 :setActiveExercise({habit,subtask})}>{subtask.done?"Undo":"Start / resume"}</button>
                           </>:<label className="subtask">
                             <input
                               type="checkbox"
                               checked={subtask.done}
-                              disabled={pendingCompletions.has(habit.id)}
                               onChange={() => void toggleSubtask(habit.id, subtask.id).catch((requestError) => setError(requestError.message))}
                             />
                             <span className={subtask.done ? "task-done" : ""}>
