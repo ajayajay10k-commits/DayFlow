@@ -4,6 +4,7 @@ import { useApp } from "../context/AppContext";
 import { exerciseLabel, finishExerciseSet, initialExercise, newExerciseStep, normalizeExercise } from "../services/exerciseHabit";
 import { findFitnessExercise } from "../services/fitnessExercisePicker";
 import ExerciseDemo from "./ExerciseDemo";
+import { unlockTimerSound, timerSound } from "../services/timerSound";
 
 export default function ExerciseRunner({habit,subtask,date,onClose,onComplete}) {
   const {user,isGuest}=useApp();
@@ -37,6 +38,7 @@ export default function ExerciseRunner({habit,subtask,date,onClose,onComplete}) 
       const remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));
       const p=current.current;
       if(remaining===p.remaining)return;
+      timerSound(p.remaining,remaining);
       if(remaining===0) {
         const next=finishExerciseSet({...p,remaining:0},config);
         change(next);
@@ -73,7 +75,7 @@ export default function ExerciseRunner({habit,subtask,date,onClose,onComplete}) 
           ?`${Math.floor(step.remaining/60)}:${String(step.remaining%60).padStart(2,"0")}`
           :`${step.reps} / ${config.reps} reps`}</div>
         <div className="exercise-actions">
-          <button className="primary-button" onClick={()=>setRunning(v=>!v)}>{running?"Pause":
+          <button className="primary-button" onClick={()=>{unlockTimerSound();setRunning(v=>!v);}}>{running?"Pause":
             step.phase==="work"&&step.reps===0&&(config.mode==="reps"||step.remaining===config.seconds)?"Start":"Resume"}</button>
           {step.phase==="work"&&config.mode==="reps"&&<button className="secondary-button" disabled={!running} onClick={()=>{
             const p=current.current,n=p.reps+1;

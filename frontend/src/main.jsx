@@ -5,12 +5,6 @@ import { lazy, Suspense } from "react";
 import { useLocation } from "react-router-dom";
 import Home from "./pages/Home";
 import "./styles/global.css";
-import "./styles/components.css";
-import "./styles/responsive.css";
-import "./styles/exerciseHabit.css";
-import "./styles/premium.css";
-import "./styles/redesign.css";
-import "./styles/studio.css";
 
 const AppRuntime = lazy(() => import("./AppRuntime"));
 

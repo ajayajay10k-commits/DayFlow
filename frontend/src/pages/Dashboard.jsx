@@ -1,15 +1,15 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useWorkspace } from "../context/WorkspaceContext";
 import { ChevronDown, ChevronUp, Plus } from "lucide-react";
 import Header from "../components/Header";
-import HabitModal from "../components/HabitModal";
 import ConfirmDialog from "../components/ConfirmDialog";
 import { useApp } from "../context/AppContext";
-import { currentHabitStreak, habitActiveOn, habitScheduledOn } from "../services/habitSchedule";
+import { currentHabitStreak, habitActiveOn, habitScheduledOn, shiftDateKey } from "../services/habitSchedule";
 import { subHabitScheduledOn } from "../services/subHabitSchedule";
 import { exerciseHabitName, exerciseLabel, initialExercise } from "../services/exerciseHabit";
-import ExerciseRunner from "../components/ExerciseRunner";
+const HabitModal = lazy(() => import("../components/HabitModal"));
+const ExerciseRunner = lazy(() => import("../components/ExerciseRunner"));
 
 function dateParts(timeZone) {
   const parts = new Intl.DateTimeFormat("en-US", {
@@ -152,6 +152,7 @@ export default function Dashboard() {
 
         <Link className="studio-shortcut" to="/studio">✦ Daily goal · {completed}/{studio.goal} wins <span>Open Habit Studio →</span></Link>
 
+        <Link className="studio-shortcut" to={`/calendar?date=${shiftDateKey(today, -1)}`}>Review or edit yesterday’s habits →</Link>
         <section className="habits-section">
           <div className="section-heading">
             <div><h2>Today&apos;s habits</h2><p>Build consistency one repeat at a time.</p></div>
@@ -223,7 +224,7 @@ export default function Dashboard() {
                               <strong className={subtask.done?"task-done":""}>{subtask.name}</strong>
                               <small>{exerciseLabel(subtask.exercise||initialExercise(subtask.name))}</small>
                             </div>
-                            <button type="button" className="secondary-button" disabled={pendingCompletions.has(habit.id)}
+                            <button type="button" className="secondary-button" disabled={pendingCompletions.has(habit.id + ":" + subtask.id)}
                               onClick={()=>subtask.done
                                 ?void toggleSubtask(habit.id,subtask.id).catch(e=>setError(e.message))
                                 :setActiveExercise({habit,subtask})}>{subtask.done?"Undo":"Start / resume"}</button>
@@ -231,7 +232,7 @@ export default function Dashboard() {
                             <input
                               type="checkbox"
                               checked={subtask.done}
-                              disabled={pendingCompletions.has(habit.id)}
+                              disabled={pendingCompletions.has(habit.id + ":" + subtask.id)}
                               onChange={() => void toggleSubtask(habit.id, subtask.id).catch((requestError) => setError(requestError.message))}
                             />
                             <span className={subtask.done ? "task-done" : ""}>
@@ -271,7 +272,7 @@ export default function Dashboard() {
         </section>
       </div>
 
-      <HabitModal
+      {modalOpen && <Suspense fallback={<p role="status">Loading habit editor…</p>}><HabitModal
         open={modalOpen}
         habit={editingHabit}
         onClose={() => setModalOpen(false)}
@@ -279,10 +280,10 @@ export default function Dashboard() {
         error={error}
         saving={saving}
         today={today}
-      />
-      {activeExercise&&<ExerciseRunner key={activeExercise.subtask.id} {...activeExercise} date={today}
+      /></Suspense>}
+      {activeExercise&&<Suspense fallback={<p role="status">Loading exercise…</p>}><ExerciseRunner key={activeExercise.subtask.id} {...activeExercise} date={today}
         onClose={()=>setActiveExercise(null)}
-        onComplete={()=>toggleSubtask(activeExercise.habit.id,activeExercise.subtask.id,today)}/>}
+        onComplete={()=>toggleSubtask(activeExercise.habit.id,activeExercise.subtask.id,today)}/></Suspense>}
       <ConfirmDialog
         open={Boolean(deleteTarget)}
         title="Delete this habit?"

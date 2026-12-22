@@ -37,6 +37,12 @@ export function dateFromKey(value) {
   return new Date(year, month - 1, day, 12);
 }
 
+export function shiftDateKey(value, days) {
+  const date = new Date(value + "T12:00:00Z");
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
 export function currentHabitStreak(habits, today, protectedDates = []) {
   const enabled = habits.filter((habit) => habit.enabled !== false);
   const startDates = enabled

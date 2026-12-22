@@ -3,22 +3,29 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import Header from "../components/Header";
 import { useApp } from "../context/AppContext";
 import { dateFromKey, habitScheduledOn } from "../services/habitSchedule";
+import { subHabitScheduledOn } from "../services/subHabitSchedule";
+import { useSearchParams } from "react-router-dom";
 
 const dateKey = (date) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
 export default function Calendar() {
-  const { habits, toggleHabit, todayKey, settings, pendingCompletions } = useApp();
+  const { habits, toggleHabit, toggleSubtask, todayKey, settings, pendingCompletions } = useApp();
+  const [params] = useSearchParams();
   const today = todayKey();
+  const requested = params.get("date");
+  const selectedRequest = requested && /^\d{4}-\d{2}-\d{2}$/.test(requested) &&
+    requested <= today && !Number.isNaN(dateFromKey(requested).getTime()) &&
+    dateKey(dateFromKey(requested)) === requested ? requested : today;
   const weekStartsOn = settings.weekStartsOn ?? 1;
   const [currentDate, setCurrentDate] = useState(() => dateFromKey(today));
   const [selectedDate, setSelectedDate] = useState(() => dateFromKey(today));
   const [error, setError] = useState("");
   useEffect(() => {
-    const accountToday = dateFromKey(today);
+    const accountToday = dateFromKey(selectedRequest);
     setCurrentDate(accountToday);
     setSelectedDate(accountToday);
-  }, [today]);
+  }, [selectedRequest]);
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
   const firstDay = (new Date(year, month, 1).getDay() - weekStartsOn + 7) % 7;
@@ -120,8 +127,21 @@ export default function Calendar() {
             </div>
             <div className="calendar-detail-card">
               <h3>Habits for this day</h3>
-              {selectedHabits.map((habit) => (
-                <button
+              {selectedHabits.map((habit) => {
+                const due = (habit.subtasks || []).filter(sub => subHabitScheduledOn(sub, selectedKey));
+                if (due.length) return <div className="calendar-habit-group" key={habit.id}>
+                  <h4>{habit.icon} {habit.name}</h4>
+                  {due.map(sub => {
+                    const done = Boolean(sub.completions?.[selectedKey] ?? (selectedKey === today && sub.done));
+                    return <label className="subtask" key={sub.id}>
+                      <input type="checkbox" checked={done}
+                        disabled={pendingCompletions.has(habit.id + ":" + sub.id)}
+                        onChange={() => { setError(""); void toggleSubtask(habit.id, sub.id, selectedKey).catch(e => setError(e.message)); }} />
+                      <span className={done ? "task-done" : ""}>{sub.name}</span>
+                    </label>;
+                  })}
+                </div>;
+                return <button
                   type="button"
                   className={`calendar-habit-row ${habit.complete ? "complete" : ""}`}
                   key={habit.id}
@@ -131,8 +151,8 @@ export default function Calendar() {
                   <span>{habit.icon}</span>
                   <strong>{habit.name}</strong>
                   <span>{habit.complete ? "Completed" : "Mark done"}</span>
-                </button>
-              ))}
+                </button>;
+              })}
               {selectedHabits.length === 0 && <p>No habits are scheduled for this day.</p>}
             </div>
           </aside>

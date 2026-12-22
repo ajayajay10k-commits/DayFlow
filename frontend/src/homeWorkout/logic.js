@@ -1,4 +1,4 @@
-export const defaultSettings={weeklyGoal:3,rest:30,sound:false,voice:false,reminders:false,reminderTime:"08:00",level:"Beginner",units:"kg",goal:"Full Body",excluded:[]};
+export const defaultSettings={weeklyGoal:3,rest:30,sound:true,voice:false,reminders:false,reminderTime:"08:00",level:"Beginner",units:"kg",goal:"Full Body",excluded:[]};
 export const initialWorkspace={settings:defaultSettings,customWorkouts:[],challenges:{},draft:null,profile:{weight:70}};
 export function mergeWorkspace(data={}) {
   const settings={...defaultSettings,...data?.settings};

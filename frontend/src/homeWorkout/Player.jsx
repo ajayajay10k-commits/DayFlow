@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useHomeWorkout } from "./Context";
 import { expandEntries, localDay, estimatedCalories, markSetComplete, jumpExercise } from "./logic";
 import ExerciseDemo from "./ExerciseDemo";
+import { unlockTimerSound, timerSound } from "../services/timerSound";
 
 export default function Player() {
   const {data,update,catalog,saveSession}=useHomeWorkout();
@@ -20,11 +21,6 @@ export default function Player() {
   const current=sets[player?.index];
   const checkpoint=p=>update({draft:{...p,running:false}});
   const change=p=>{state.current=p;setPlayer(p);checkpoint(p);};
-  const cue=()=>{
-    if(data.settings.sound) {
-      try {const ctx=new AudioContext(),o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);g.gain.value=.04;o.frequency.value=660;o.start();o.stop(ctx.currentTime+.12);o.onended=()=>ctx.close();} catch {}
-    }
-  };
   const move=(complete=false)=>{
     const p=state.current;if(!p)return;
     const set=sets[p.index];
@@ -34,18 +30,17 @@ export default function Player() {
     }
     if(set?.rest>0) change({...next,phase:"rest",remaining:set.rest,repsDone:0});
     else change({...next,index:p.index+1,phase:"exercise",remaining:sets[p.index+1].seconds,repsDone:0});
-    cue();
   };
   const jump=(direction,complete=false)=>{
     const p=state.current;
     const next=complete?markSetComplete(p,sets,true):p;
     const result=jumpExercise(next,sets,direction);
     if(result.phase==="complete"||direction<0)setRunning(false);
-    change(result);cue();
+    change(result);
   };
   const afterRest=()=>{
     const p=state.current,index=Math.min(p.index+1,sets.length-1);
-    change({...p,index,phase:"exercise",remaining:sets[index].seconds,repsDone:0});cue();
+    change({...p,index,phase:"exercise",remaining:sets[index].seconds,repsDone:0});
   };
   const tickRef=useRef(null);
   tickRef.current=()=>{
@@ -54,6 +49,7 @@ export default function Player() {
     last.current+=delta*1000;
     const p=state.current;if(!p||p.phase==="complete")return;
     const next={...p,remaining:Math.max(0,p.remaining-delta),elapsed:p.elapsed+delta};
+    if(data.settings.sound)timerSound(p.remaining,next.remaining);
     state.current=next;setPlayer(next);
     if(next.remaining===0) {if(next.phase==="rest")afterRest();else move(true);}
     else if(Math.floor(next.elapsed/5)!==Math.floor(p.elapsed/5))checkpoint(next);
@@ -99,7 +95,7 @@ export default function Player() {
     {(saved||!player.done.length) && <button className="hw-primary" onClick={()=>{update({draft:null});navigate("/home-workout");}}>Back to training</button>}
   </section>;
   if(!current)return <section className="hw-panel"><p>This workout contains an unavailable exercise.</p><button onClick={()=>{update({draft:null});navigate("/home-workout");}}>Return to training</button></section>;
-  const toggle=()=>{if(running){tickRef.current();setRunning(false);checkpoint(state.current);}else setRunning(true);};
+  const toggle=()=>{unlockTimerSound();if(running){tickRef.current();setRunning(false);checkpoint(state.current);}else setRunning(true);};
   const restart=()=>{setRunning(false);change({...player,index:0,phase:"exercise",remaining:sets[0].seconds,elapsed:0,done:[],completedSets:[],repsDone:0});};
   return <section className={`hw-player hw-panel ${full?"hw-player-full":""}`}>
     <div className="hw-row"><p className="hw-eyebrow">{player.phase==="rest"?"RECOVERY":player.name}</p>

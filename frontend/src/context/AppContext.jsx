@@ -24,6 +24,7 @@ const defaultSettings = {
 };
 
 const bootstrapCacheKey = "dayflow_bootstrap";
+const dateFormatters = new Map();
 const authTokenKey = "dayflow_token";
 
 function dayKey(date) {
@@ -31,12 +32,12 @@ function dayKey(date) {
 }
 
 function dateKeyInTimezone(timeZone) {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(new Date());
+  if (!dateFormatters.has(timeZone)) {
+    dateFormatters.set(timeZone, new Intl.DateTimeFormat("en-US", {
+      timeZone, year: "numeric", month: "2-digit", day: "2-digit",
+    }));
+  }
+  const parts = dateFormatters.get(timeZone).formatToParts(new Date());
   const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
   return `${values.year}-${values.month}-${values.day}`;
 }
@@ -654,7 +655,7 @@ export function AppProvider({ children }) {
     const targetSubtask = targetHabit?.subtasks.find((item) => item.id === subtaskId);
     if (!targetHabit || !targetSubtask) return;
     const previous = Boolean(
-      targetSubtask.completions?.[date] ?? targetSubtask.done,
+      targetSubtask.completions?.[date] ?? (date === todayKey() && targetSubtask.done),
     );
     const completed = !previous;
     const optimistic = current.map((habit) => {
@@ -731,33 +732,36 @@ export function AppProvider({ children }) {
     }
   }, [token, todayKey, setCurrentHabits]);
 
-  const runCompletion = useCallback(async (habitId, action) => {
-    if (!acquireCompletion(completionInFlightRef.current, habitId)) return;
+  const runCompletion = useCallback(async (habitId, key, action) => {
+    if (!acquireCompletion(completionInFlightRef.current, key)) return;
     setPendingCompletions(new Set(completionInFlightRef.current));
     try {
       await action();
     } catch (error) {
-      if (apiAvailable() && token && !isGuest) {
+      if (apiAvailable() && token && !isGuest &&
+          ![...completionInFlightRef.current].some(k => k !== key && (k === habitId || k.startsWith(habitId + ":")))) {
         try {
           const { habit } = await apiRequest(`/habits/${habitId}`);
           const normalized = normalizeHabit(habit, todayKey());
-          setCurrentHabits((latest) => latest.map((item) => item.id === habitId ? normalized : item));
+          if (![...completionInFlightRef.current].some(k => k !== key && (k === habitId || k.startsWith(habitId + ":")))) {
+            setCurrentHabits((latest) => latest.map((item) => item.id === habitId ? normalized : item));
+          }
         } catch {
           throw new Error("Completion could not be confirmed. Refresh your habits to check the saved state.");
         }
       }
       throw error;
     } finally {
-      completionInFlightRef.current.delete(habitId);
+      completionInFlightRef.current.delete(key);
       setPendingCompletions(new Set(completionInFlightRef.current));
     }
   }, [token, isGuest, todayKey, setCurrentHabits]);
 
   const toggleHabit = useCallback((id, date) =>
-    runCompletion(id, () => performToggleHabit(id, date)),
+    runCompletion(id, id, () => performToggleHabit(id, date)),
   [runCompletion, performToggleHabit]);
   const toggleSubtask = useCallback((habitId, subtaskId, date) =>
-    runCompletion(habitId, () => performToggleSubtask(habitId, subtaskId, date)),
+    runCompletion(habitId, habitId + ":" + subtaskId, () => performToggleSubtask(habitId, subtaskId, date)),
   [runCompletion, performToggleSubtask]);
 
   const authPending = authStatus === "loading";

@@ -3,6 +3,7 @@ import FitnessPhoto, { exercisePart, ModelGallery } from "../components/FitnessP
 import Header from "../components/Header";
 import { useApp } from "../context/AppContext";
 import { useWorkspace } from "../context/WorkspaceContext";
+import { unlockTimerSound, timerSound } from "../services/timerSound";
 import { exercises, workoutDays, bodyParts, filterExercises, prefersGentlePlan, prescription, normalizeEntries, makeWorkoutPlan, expandWorkout, isTimed, restSeconds } from "../services/fitness";
 
 function ExerciseEditor({ entry, onSave, onCancel }) {
@@ -45,6 +46,7 @@ export default function Fitness() {
   const visible=filterExercises(part);
   const visibleIds=new Set(visible.map(e=>e.id));
   const start=(id=null)=>{
+    unlockTimerSound();
     const i=id===null ? 0 : session.findIndex(e=>e.id===id);
     if(!session[i]) return;
     heroRef.current?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"start"});
@@ -52,6 +54,7 @@ export default function Fitness() {
     setRemaining(session[i].seconds);deadline.current=Date.now()+session[i].seconds*1000;setRunning(true);
   };
   const pause=()=>{
+    unlockTimerSound();
     if(running) {setRemaining(Math.max(1,Math.ceil((deadline.current-Date.now())/1000)));setRunning(false);}
     else if(selected!==null) {deadline.current=Date.now()+remaining*1000;setRunning(true);}
   };
@@ -73,8 +76,10 @@ export default function Fitness() {
   useEffect(()=>{advanceRef.current=advance;});
   useEffect(()=>{
     if(!running) return;
+    let previous=Math.ceil((deadline.current-Date.now())/1000);
     const timer=setInterval(()=>{
       const left=Math.max(0,Math.ceil((deadline.current-Date.now())/1000));
+      timerSound(previous,left);previous=left;
       setRemaining(left);
       if(left===0) {clearInterval(timer);advanceRef.current();}
     },150);
