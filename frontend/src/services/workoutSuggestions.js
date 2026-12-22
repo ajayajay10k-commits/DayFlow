@@ -4,35 +4,22 @@ import { initialExercise, normalizeExercise } from "./exerciseHabit.js";
 export const FITNESS_DAYS=[1,3,4,6,0]; // Monday, Wednesday, Thursday, Saturday, Sunday
 export const POSTURE_DAYS=[2,5,0]; // Tuesday, Friday, Sunday
 
+// Exercises grouped by exact weekday for each planned workout session.
 export const fitnessPreset=[
-  ["Step Jacks",3,45,"time"],
-  ["March in Place",3,60,"time"],
-  ["Plie Squats",3,15,"reps"],
-  ["Alternating Side Bends",2,15,"reps"],
-  ["Standing Hip Rotation",2,15,"reps"],
-  ["Morning Reach",2,30,"time"],
-  ["Push-Ups",3,10,"reps"],
-  ["Incline Push-Ups",3,12,"reps"],
-  ["Wall Slides",3,12,"reps"],
-  ["Shoulder Circles",2,20,"reps"],
-  ["Fist Clenches",3,20,"reps"],
-  ["Palm Lifts",3,15,"reps"],
-  ["Forearm Plank",3,45,"time"],
+  ["Push-Ups",3,10,"reps",1],["Incline Push-Ups",3,12,"reps",1],["Wall Push-Ups",3,12,"reps",1],["Standing Triceps Extensions",3,12,"reps",1],["Arm Raises",3,12,"reps",1],["Shoulder Circles",2,20,"reps",1],
+  ["Bodyweight Squats",3,15,"reps",3],["Reverse Lunges",3,10,"reps",3],["Glute Bridges",3,15,"reps",3],["Bodyweight Hip Hinge",3,12,"reps",3],["Standing Hip Abduction",3,12,"reps",3],["Calf Raises",3,15,"reps",3],["Side-to-Side Cossack",2,10,"reps",3],
+  ["Bird Dog",3,10,"reps",4],["Prone Back Raises",3,12,"reps",4],["Prone W Raises",3,12,"reps",4],["Dead Bug",3,12,"reps",4],["Plank",3,30,"time",4],["Side Plank",2,30,"time",4],["Knee Crunches",3,12,"reps",4],
+  ["Jumping Jacks",3,45,"time",6],["Step Jacks",3,45,"time",6],["March in Place",3,60,"time",6],["Plie Squats",3,15,"reps",6],["Alternating Side Bends",2,15,"reps",6],["Standing Hip Rotation",2,15,"reps",6],["Morning Reach",2,30,"time",6],
+  ["Push-Ups",3,10,"reps",0],["Incline Push-Ups",3,12,"reps",0],["Wall Slides",3,12,"reps",0],["Shoulder Circles",2,20,"reps",0],["Fist Clenches",3,20,"reps",0],["Palm Lifts",3,15,"reps",0],["Forearm Plank",3,45,"time",0],
 ];
 export const posturePreset=[
-  ["Bodyweight Hip Hinge",3,12,"reps"],
-  ["Glute Bridges",3,15,"reps"],
-  ["Prone W Raises",3,12,"reps"],
-  ["Wall Slides",3,12,"reps"],
-  ["Dead Bug",3,12,"reps"],
-  ["Side Plank",2,30,"time"],
+  ["Wall Slides",3,12,"reps",0],["Prone W Raises",3,12,"reps",0],["Shoulder Circles",2,20,"reps",0],["Bird Dog",3,10,"reps",0],["Morning Reach",2,30,"time",0],["Chest Openers With Rotation",2,10,"reps",0],
+  ["Chin Tucks",3,12,"reps",2],["Bird Dog",3,10,"reps",2],["Dead Bug",3,12,"reps",2],["Plank",3,30,"time",2],["Prone Back Raises",3,12,"reps",2],["Wall Slides",2,12,"reps",2],
+  ["Bodyweight Hip Hinge",3,12,"reps",5],["Glute Bridges",3,15,"reps",5],["Prone W Raises",3,12,"reps",5],["Wall Slides",3,12,"reps",5],["Dead Bug",3,12,"reps",5],["Side Plank",2,30,"time",5],["Morning Reach",2,30,"time",5],
 ];
-
 export function createPresetSubtasks(preset,days) {
-  // Split exercises into separate numbered workout sessions instead of showing
-  // every exercise on every workout day. Distribute sessions evenly by order.
-  return preset.map(([name,sets,target,mode],index)=>({
-    name,schedule:"Weekly",scheduleDays:[days[Math.min(days.length-1,Math.floor(index*days.length/preset.length))]],customDate:"",done:false,
+  return preset.map(([name,sets,target,mode,weekday])=>({
+    name,schedule:"Weekly",scheduleDays:[weekday ?? days[0]],customDate:"",done:false,
     exercise:normalizeExercise({mode,sets,reps:target,seconds:target,rest:30}),
   }));
 }
