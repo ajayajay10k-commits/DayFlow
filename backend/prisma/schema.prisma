@@ -26,6 +26,10 @@ model User {
   completions     HabitCompletion[]
   subCompletions  SubHabitCompletion[]
   settings        UserSettings?
+  workoutAdmin    Boolean   @default(false)
+  workoutWorkspace WorkoutWorkspace?
+  workoutSessions WorkoutSession[]
+  workoutWeights WeightRecord[]
 }
 
 // ==========================================
@@ -174,4 +178,51 @@ model UserSettings {
   updatedAt       DateTime @updatedAt
 
   user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+
+model WorkoutCatalogItem {
+  id        String   @id
+  kind      String
+  sortOrder Int      @default(0)
+  archived  Boolean  @default(false)
+  data      Json
+  updatedAt DateTime @updatedAt
+  @@index([kind, archived, sortOrder])
+}
+
+model WorkoutWorkspace {
+  userId    String   @id
+  data      Json
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model WorkoutSession {
+  id                 String   @id @default(cuid())
+  userId             String
+  clientId           String
+  programId          String
+  name               String
+  dayKey             String
+  seconds            Int
+  exercisesCompleted Int
+  calories           Int
+  challengeId        String?
+  challengeDay       Int?
+  createdAt          DateTime @default(now())
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([userId, clientId])
+  @@unique([userId, challengeId, challengeDay])
+  @@index([userId, dayKey])
+}
+
+model WeightRecord {
+  id        String   @id @default(cuid())
+  userId    String
+  dayKey    String
+  kg        Float
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([userId, dayKey])
 }

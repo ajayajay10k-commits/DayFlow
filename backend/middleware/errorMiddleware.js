@@ -65,6 +65,8 @@ export function errorMiddleware(error, req, res, next) {
     level: status >= 500 ? "error" : "warn",
     event: "api_request_error",
     status,
+    requestId: req.id,
+    ...(error?.completionTiming ? { operation: "setCompletion", ...error.completionTiming } : {}),
     method: req.method,
     path: req.path,
     error: errorDetails,

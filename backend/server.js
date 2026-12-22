@@ -4,7 +4,8 @@ import cors from "cors";
 import helmet from "helmet";
 import { pathToFileURL } from "node:url";
 
-import prisma, { connectDatabase } from "./config/database.js";
+import prisma, { isDatabaseUnavailable } from "./config/database.js";
+import { createDatabaseReadiness } from "./services/databaseReadiness.js";
 
 import authRoutes from "./routes/authRoutes.js";
 import habitRoutes from "./routes/habitRoutes.js";
@@ -18,6 +19,11 @@ import { errorMiddleware, notFound } from "./middleware/errorMiddleware.js";
 
 const app = express();
 const port = Number(process.env.PORT || 5000);
+const readiness=createDatabaseReadiness({
+  probe:async()=>{await prisma.$connect();await prisma.$queryRaw`SELECT 1`;},
+  isTransient:isDatabaseUnavailable,
+  log:event=>console.log(JSON.stringify(event)),
+});
 
 const productionFrontendOrigin = "https://dayflowx.vercel.app";
 const productionServiceOrigin = "https://dayflow-t0pr.onrender.com";
@@ -85,7 +91,16 @@ app.use((req, res, next) => {
 });
 
 // Health check: Express + MySQL
+app.get("/api/health/live",(req,res)=>res.json({status:"ok",service:"DayFlow API"}));
 app.get("/api/health", async (req, res) => {
+  if(app.locals.readinessEnabled) {
+    const {state,lastCheckedAt}=readiness.snapshot();
+    if(state!=="ready")res.set("Retry-After","3");
+    return res.status(state==="ready"?200:503).json({
+      status:state==="ready"?"ok":"error",service:"DayFlow API",
+      database:state==="ready"?"connected":state, lastCheckedAt,
+    });
+  }
   try {
     await prisma.$queryRaw`SELECT 1`;
 
@@ -105,6 +120,14 @@ app.get("/api/health", async (req, res) => {
   }
 });
 
+// Requests that depend on the database can retry once it is ready.
+app.use("/api",(req,res,next)=>{
+  if(!app.locals.readinessEnabled||readiness.snapshot().state==="ready")return next();
+  return res.set("Retry-After","3").status(503).json({
+    message:"The database is starting or temporarily unavailable. Please try again shortly.",
+  });
+});
+
 // API routes
 app.use("/api/auth", authRoutes);
 app.use("/api/habits", habitRoutes);
@@ -116,18 +139,31 @@ app.use("/api/ai", aiRoutes);
 
 // Error handling
 app.use(notFound);
+app.use((error,req,res,next)=>{
+  if(app.locals.readinessEnabled&&isDatabaseUnavailable(error))readiness.markUnavailable();
+  next(error);
+});
 app.use(errorMiddleware);
 
 export default app;
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  try {
-    await connectDatabase();
-    app.listen(port, () => {
-      console.log(`DayFlow API listening on port ${port}`);
+  app.locals.readinessEnabled=true;
+  const server=app.listen(port,()=>{
+    console.log(`DayFlow API listening on port ${server.address().port}`);
+    void readiness.start();
+  });
+  let closing=false;
+  const shutdown=()=>{
+    if(closing)return;
+    closing=true;readiness.stop();
+    const deadline=setTimeout(()=>process.exit(1),10000);
+    deadline.unref();
+    server.close(async()=>{
+      try {await prisma.$disconnect();} finally {clearTimeout(deadline);}
     });
-  } catch (error) {
-    console.error("Database connection failed during startup:", error.code || error.name);
-    process.exitCode = 1;
-  }
+    server.closeIdleConnections?.();
+  };
+  process.once("SIGTERM",shutdown);
+  process.once("SIGINT",shutdown);
 }

@@ -1,0 +1,972 @@
+%PDF-1.7
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /AcroForm 129 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 11 /Kids [7 0 R 9 0 R 21 0 R 33 0 R 45 0 R 57 0 R 69 0 R 81 0 R 93 0 R 105 0 R 117 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 74 /Type /XObject /Subtype /Form /BBox [0 0 18 18] /Resources << >> >>
+stream
+q 1 1 1 rg 0 0 18 18 re f 0.35 0.45 0.52 RG 1.1 w 0.6 0.6 16.8 16.8 re S Q
+endstream
+endobj
+6 0 obj
+<< /Length 73 /Type /XObject /Subtype /Form /BBox [0 0 18 18] /Resources << >> >>
+stream
+q 0.03 0.46 0.40 rg 0 0 18 18 re f 1 1 1 RG 2.1 w 3 9 m 7 5 l 15 14 l S Q
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 3381  >>
+stream
+0.08 0.15 0.23 rg 0 600 612 192 re f
+BT /B 10 Tf 0.57 0.88 0.79 rg 1 0 0 1 38 753 Tm (PLACEMENT PREPARATION  /  2026) Tj ET
+BT /B 29 Tf 1 1 1 rg 1 0 0 1 38 709 Tm (Python in 10 days) Tj ET
+BT /R 14 Tf 0.88 0.93 0.96 rg 1 0 0 1 38 679 Tm (Interactive study checklist) Tj ET
+BT /R 10 Tf 0.88 0.93 0.96 rg 1 0 0 1 38 643 Tm (Primary language: Python  |  Goal: 2029 software placements) Tj ET
+BT /B 15 Tf 0.12 0.20 0.27 rg 1 0 0 1 38 571 Tm (Your study plan) Tj ET
+BT /R 10 Tf 0.31 0.39 0.46 rg 1 0 0 1 38 548 Tm (Plan 3-4 hours each day. Tick each task as you finish it.) Tj ET
+0.94 0.97 0.97 rg 38 490 536 35 re f
+BT /B 10 Tf 0.03 0.46 0.40 rg 1 0 0 1 49 503 Tm (DAY 01) Tj ET
+BT /B 12 Tf 0.12 0.20 0.27 rg 1 0 0 1 115 503 Tm (Python basics) Tj ET
+BT /R 10 Tf 0.31 0.39 0.46 rg 1 0 0 1 527 503 Tm (p. 2) Tj ET
+BT /B 10 Tf 0.03 0.46 0.40 rg 1 0 0 1 49 468 Tm (DAY 02) Tj ET
+BT /B 12 Tf 0.12 0.20 0.27 rg 1 0 0 1 115 468 Tm (Collections) Tj ET
+BT /R 10 Tf 0.31 0.39 0.46 rg 1 0 0 1 527 468 Tm (p. 3) Tj ET
+0.94 0.97 0.97 rg 38 420 536 35 re f
+BT /B 10 Tf 0.03 0.46 0.40 rg 1 0 0 1 49 433 Tm (DAY 03) Tj ET
+BT /B 12 Tf 0.12 0.20 0.27 rg 1 0 0 1 115 433 Tm (Functions) Tj ET
+BT /R 10 Tf 0.31 0.39 0.46 rg 1 0 0 1 527 433 Tm (p. 4) Tj ET
+BT /B 10 Tf 0.03 0.46 0.40 rg 1 0 0 1 49 398 Tm (DAY 04) Tj ET
+BT /B 12 Tf 0.12 0.20 0.27 rg 1 0 0 1 115 398 Tm (Object-oriented Python) Tj ET
+BT /R 10 Tf 0.31 0.39 0.46 rg 1 0 0 1 527 398 Tm (p. 5) Tj ET
+0.94 0.97 0.97 rg 38 350 536 35 re f
+BT /B 10 Tf 0.03 0.46 0.40 rg 1 0 0 1 49 363 Tm (DAY 05) Tj ET
+BT /B 12 Tf 0.12 0.20 0.27 rg 1 0 0 1 115 363 Tm (Files and exceptions) Tj ET
+BT /R 10 Tf 0.31 0.39 0.46 rg 1 0 0 1 527 363 Tm (p. 6) Tj ET
+BT /B 10 Tf 0.03 0.46 0.40 rg 1 0 0 1 49 328 Tm (DAY 06) Tj ET
+BT /B 12 Tf 0.12 0.20 0.27 rg 1 0 0 1 115 328 Tm (Advanced Python) Tj ET
+BT /R 10 Tf 0.31 0.39 0.46 rg 1 0 0 1 527 328 Tm (p. 7) Tj ET
+0.94 0.97 0.97 rg 38 280 536 35 re f
+BT /B 10 Tf 0.03 0.46 0.40 rg 1 0 0 1 49 293 Tm (DAY 07) Tj ET
+BT /B 12 Tf 0.12 0.20 0.27 rg 1 0 0 1 115 293 Tm (Modules and tools) Tj ET
+BT /R 10 Tf 0.31 0.39 0.46 rg 1 0 0 1 527 293 Tm (p. 8) Tj ET
+BT /B 10 Tf 0.03 0.46 0.40 rg 1 0 0 1 49 258 Tm (DAY 08) Tj ET
+BT /B 12 Tf 0.12 0.20 0.27 rg 1 0 0 1 115 258 Tm (Databases and testing) Tj ET
+BT /R 10 Tf 0.31 0.39 0.46 rg 1 0 0 1 527 258 Tm (p. 9) Tj ET
+0.94 0.97 0.97 rg 38 210 536 35 re f
+BT /B 10 Tf 0.03 0.46 0.40 rg 1 0 0 1 49 223 Tm (DAY 09) Tj ET
+BT /B 12 Tf 0.12 0.20 0.27 rg 1 0 0 1 115 223 Tm (APIs and concurrency) Tj ET
+BT /R 10 Tf 0.31 0.39 0.46 rg 1 0 0 1 527 223 Tm (p. 10) Tj ET
+BT /B 10 Tf 0.03 0.46 0.40 rg 1 0 0 1 49 188 Tm (DAY 10) Tj ET
+BT /B 12 Tf 0.12 0.20 0.27 rg 1 0 0 1 115 188 Tm (Revision and project) Tj ET
+BT /R 10 Tf 0.31 0.39 0.46 rg 1 0 0 1 527 188 Tm (p. 11) Tj ET
+0.03 0.46 0.40 RG 0.6 w 38 155 m 574 155 l S
+BT /B 12 Tf 0.12 0.20 0.27 rg 1 0 0 1 38 130 Tm (How to use) Tj ET
+BT /R 10 Tf 0.31 0.39 0.46 rg 1 0 0 1 38 109 Tm (Open in a PDF viewer that supports forms, such as Adobe Acrobat Reader.) Tj ET
+BT /R 10 Tf 0.31 0.39 0.46 rg 1 0 0 1 38 93 Tm (Click the boxes and save a copy to keep your progress.) Tj ET
+BT /R 10 Tf 0.31 0.39 0.46 rg 1 0 0 1 38 67 Tm (This is a first pass through core Python. Continue DSA and projects afterward.) Tj ET
+BT /B 9 Tf 0.03 0.46 0.40 rg 1 0 0 1 38 26 Tm (PYTHON STUDY TRACKER) Tj ET
+BT /R 9 Tf 0.31 0.39 0.46 rg 1 0 0 1 548 26 Tm (01 / 11) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 20 0 R /Annots [10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R 17 0 R 18 0 R 19 0 R] >>
+endobj
+10 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_1_task_1) /Rect [46 608 64 626] /P 9 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+11 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_1_task_2) /Rect [46 559 64 577] /P 9 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+12 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_1_task_3) /Rect [46 510 64 528] /P 9 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+13 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_1_task_4) /Rect [46 461 64 479] /P 9 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+14 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_1_task_5) /Rect [46 412 64 430] /P 9 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+15 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_1_task_6) /Rect [46 363 64 381] /P 9 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+16 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_1_task_7) /Rect [46 314 64 332] /P 9 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+17 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_1_task_8) /Rect [46 265 64 283] /P 9 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+18 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_1_task_9) /Rect [46 216 64 234] /P 9 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+19 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_1_task_10) /Rect [46 167 64 185] /P 9 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+20 0 obj
+<< /Length 2861  >>
+stream
+0.08 0.15 0.23 rg 0 653 612 139 re f
+BT /B 10 Tf 0.57 0.88 0.79 rg 1 0 0 1 38 759 Tm (PYTHON STUDY TRACKER  /  DAY 01) Tj ET
+BT /B 25 Tf 1 1 1 rg 1 0 0 1 38 721 Tm (Python basics) Tj ET
+BT /R 10 Tf 0.88 0.93 0.96 rg 1 0 0 1 38 691 Tm (Refresh the language and write small programs without looking up syntax.) Tj ET
+BT /R 9 Tf 0.57 0.88 0.79 rg 1 0 0 1 38 670 Tm (10 tasks  |  Check each box when complete) Tj ET
+0.94 0.97 0.97 rg 38 592 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 622 Tm (Types and variables) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 606 Tm (Use int, float, str, bool and None. Practice conversions.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 573 Tm (Input and output) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 557 Tm (Read input, print results and format values with f-strings.) Tj ET
+0.94 0.97 0.97 rg 38 494 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 524 Tm (Operators) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 508 Tm (Practice arithmetic, comparisons, and, or and not.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 475 Tm (Conditions) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 459 Tm (Write if, elif and else branches for a grading program.) Tj ET
+0.94 0.97 0.97 rg 38 396 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 426 Tm (Loops) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 410 Tm (Use for, while and range. Practice break and continue.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 377 Tm (Strings) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 361 Tm (Slice text and use strip, split, join and replace.) Tj ET
+0.94 0.97 0.97 rg 38 298 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 328 Tm (Number exercises) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 312 Tm (Solve even/odd, prime, factorial and Fibonacci problems.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 279 Tm (String exercises) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 263 Tm (Check a palindrome and count vowels in a sentence.) Tj ET
+0.94 0.97 0.97 rg 38 200 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 230 Tm (Independent practice) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 214 Tm (Write a menu-driven calculator from scratch.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 181 Tm (Review) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 165 Tm (Explain your mistakes and redo two problems without notes.) Tj ET
+0.03 0.46 0.40 RG 0.6 w 38 138 m 574 138 l S
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 38 117 Tm (Daily reflection) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 38 99 Tm (What did you find difficult? What will you review tomorrow?) Tj ET
+0.72 0.78 0.80 RG 0.6 w 38 79 m 574 79 l S
+0.72 0.78 0.80 RG 0.6 w 38 57 m 574 57 l S
+BT /B 9 Tf 0.03 0.46 0.40 rg 1 0 0 1 38 26 Tm (PYTHON STUDY TRACKER) Tj ET
+BT /R 9 Tf 0.31 0.39 0.46 rg 1 0 0 1 548 26 Tm (02 / 11) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 32 0 R /Annots [22 0 R 23 0 R 24 0 R 25 0 R 26 0 R 27 0 R 28 0 R 29 0 R 30 0 R 31 0 R] >>
+endobj
+22 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_2_task_1) /Rect [46 608 64 626] /P 21 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+23 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_2_task_2) /Rect [46 559 64 577] /P 21 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+24 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_2_task_3) /Rect [46 510 64 528] /P 21 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+25 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_2_task_4) /Rect [46 461 64 479] /P 21 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+26 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_2_task_5) /Rect [46 412 64 430] /P 21 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+27 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_2_task_6) /Rect [46 363 64 381] /P 21 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+28 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_2_task_7) /Rect [46 314 64 332] /P 21 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+29 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_2_task_8) /Rect [46 265 64 283] /P 21 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+30 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_2_task_9) /Rect [46 216 64 234] /P 21 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+31 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_2_task_10) /Rect [46 167 64 185] /P 21 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+32 0 obj
+<< /Length 2795  >>
+stream
+0.08 0.15 0.23 rg 0 653 612 139 re f
+BT /B 10 Tf 0.57 0.88 0.79 rg 1 0 0 1 38 759 Tm (PYTHON STUDY TRACKER  /  DAY 02) Tj ET
+BT /B 25 Tf 1 1 1 rg 1 0 0 1 38 721 Tm (Collections) Tj ET
+BT /R 10 Tf 0.88 0.93 0.96 rg 1 0 0 1 38 691 Tm (Choose the right collection and understand how objects behave.) Tj ET
+BT /R 9 Tf 0.57 0.88 0.79 rg 1 0 0 1 38 670 Tm (10 tasks  |  Check each box when complete) Tj ET
+0.94 0.97 0.97 rg 38 592 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 622 Tm (Lists) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 606 Tm (Append, insert, remove, sort and slice list elements.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 573 Tm (Tuples) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 557 Tm (Practice packing, unpacking and immutable sequences.) Tj ET
+0.94 0.97 0.97 rg 38 494 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 524 Tm (Sets) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 508 Tm (Use union, intersection and difference to compare data.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 475 Tm (Dictionaries) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 459 Tm (Get, update and iterate over keys and values.) Tj ET
+0.94 0.97 0.97 rg 38 396 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 426 Tm (Comprehensions) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 410 Tm (Build lists, sets and dictionaries with conditions.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 377 Tm (Nested data) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 361 Tm (Read a list of dictionaries representing student records.) Tj ET
+0.94 0.97 0.97 rg 38 298 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 328 Tm (Mutability) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 312 Tm (Compare assignment, shallow copy and deep copy.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 279 Tm (Sorting) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 263 Tm (Sort records using key functions and reverse order.) Tj ET
+0.94 0.97 0.97 rg 38 200 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 230 Tm (Practice) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 214 Tm (Count word frequencies and remove duplicates in order.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 181 Tm (Review) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 165 Tm (Find the most frequent item and merge two dictionaries.) Tj ET
+0.03 0.46 0.40 RG 0.6 w 38 138 m 574 138 l S
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 38 117 Tm (Daily reflection) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 38 99 Tm (What did you find difficult? What will you review tomorrow?) Tj ET
+0.72 0.78 0.80 RG 0.6 w 38 79 m 574 79 l S
+0.72 0.78 0.80 RG 0.6 w 38 57 m 574 57 l S
+BT /B 9 Tf 0.03 0.46 0.40 rg 1 0 0 1 38 26 Tm (PYTHON STUDY TRACKER) Tj ET
+BT /R 9 Tf 0.31 0.39 0.46 rg 1 0 0 1 548 26 Tm (03 / 11) Tj ET
+endstream
+endobj
+33 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 44 0 R /Annots [34 0 R 35 0 R 36 0 R 37 0 R 38 0 R 39 0 R 40 0 R 41 0 R 42 0 R 43 0 R] >>
+endobj
+34 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_3_task_1) /Rect [46 608 64 626] /P 33 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+35 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_3_task_2) /Rect [46 559 64 577] /P 33 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+36 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_3_task_3) /Rect [46 510 64 528] /P 33 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+37 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_3_task_4) /Rect [46 461 64 479] /P 33 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+38 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_3_task_5) /Rect [46 412 64 430] /P 33 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+39 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_3_task_6) /Rect [46 363 64 381] /P 33 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+40 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_3_task_7) /Rect [46 314 64 332] /P 33 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+41 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_3_task_8) /Rect [46 265 64 283] /P 33 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+42 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_3_task_9) /Rect [46 216 64 234] /P 33 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+43 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_3_task_10) /Rect [46 167 64 185] /P 33 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+44 0 obj
+<< /Length 2766  >>
+stream
+0.08 0.15 0.23 rg 0 653 612 139 re f
+BT /B 10 Tf 0.57 0.88 0.79 rg 1 0 0 1 38 759 Tm (PYTHON STUDY TRACKER  /  DAY 03) Tj ET
+BT /B 25 Tf 1 1 1 rg 1 0 0 1 38 721 Tm (Functions) Tj ET
+BT /R 10 Tf 0.88 0.93 0.96 rg 1 0 0 1 38 691 Tm (Break programs into reusable pieces and reason about scope.) Tj ET
+BT /R 9 Tf 0.57 0.88 0.79 rg 1 0 0 1 38 670 Tm (10 tasks  |  Check each box when complete) Tj ET
+0.94 0.97 0.97 rg 38 592 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 622 Tm (Definitions) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 606 Tm (Define functions with parameters and return values.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 573 Tm (Arguments) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 557 Tm (Practice positional, keyword and default arguments.) Tj ET
+0.94 0.97 0.97 rg 38 494 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 524 Tm (Flexible arguments) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 508 Tm (Use *args and **kwargs in small examples.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 475 Tm (Scope) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 459 Tm (Explore local, global and enclosing names.) Tj ET
+0.94 0.97 0.97 rg 38 396 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 426 Tm (Defaults) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 410 Tm (Avoid mutable default values in function parameters.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 377 Tm (Lambda) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 361 Tm (Use a key function to sort a list of records.) Tj ET
+0.94 0.97 0.97 rg 38 298 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 328 Tm (Functional tools) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 312 Tm (Try map, filter and comprehensions on the same data.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 279 Tm (Recursion) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 263 Tm (Trace a base case and recursive call for factorial.) Tj ET
+0.94 0.97 0.97 rg 38 200 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 230 Tm (Practice) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 214 Tm (Write reusable functions for an expense summary.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 181 Tm (Review) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 165 Tm (Test empty inputs and explain return versus print.) Tj ET
+0.03 0.46 0.40 RG 0.6 w 38 138 m 574 138 l S
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 38 117 Tm (Daily reflection) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 38 99 Tm (What did you find difficult? What will you review tomorrow?) Tj ET
+0.72 0.78 0.80 RG 0.6 w 38 79 m 574 79 l S
+0.72 0.78 0.80 RG 0.6 w 38 57 m 574 57 l S
+BT /B 9 Tf 0.03 0.46 0.40 rg 1 0 0 1 38 26 Tm (PYTHON STUDY TRACKER) Tj ET
+BT /R 9 Tf 0.31 0.39 0.46 rg 1 0 0 1 548 26 Tm (04 / 11) Tj ET
+endstream
+endobj
+45 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 56 0 R /Annots [46 0 R 47 0 R 48 0 R 49 0 R 50 0 R 51 0 R 52 0 R 53 0 R 54 0 R 55 0 R] >>
+endobj
+46 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_4_task_1) /Rect [46 608 64 626] /P 45 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+47 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_4_task_2) /Rect [46 559 64 577] /P 45 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+48 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_4_task_3) /Rect [46 510 64 528] /P 45 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+49 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_4_task_4) /Rect [46 461 64 479] /P 45 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+50 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_4_task_5) /Rect [46 412 64 430] /P 45 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+51 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_4_task_6) /Rect [46 363 64 381] /P 45 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+52 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_4_task_7) /Rect [46 314 64 332] /P 45 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+53 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_4_task_8) /Rect [46 265 64 283] /P 45 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+54 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_4_task_9) /Rect [46 216 64 234] /P 45 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+55 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_4_task_10) /Rect [46 167 64 185] /P 45 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+56 0 obj
+<< /Length 2833  >>
+stream
+0.08 0.15 0.23 rg 0 653 612 139 re f
+BT /B 10 Tf 0.57 0.88 0.79 rg 1 0 0 1 38 759 Tm (PYTHON STUDY TRACKER  /  DAY 04) Tj ET
+BT /B 25 Tf 1 1 1 rg 1 0 0 1 38 721 Tm (Object-oriented Python) Tj ET
+BT /R 10 Tf 0.88 0.93 0.96 rg 1 0 0 1 38 691 Tm (Model a small application with classes and composition.) Tj ET
+BT /R 9 Tf 0.57 0.88 0.79 rg 1 0 0 1 38 670 Tm (10 tasks  |  Check each box when complete) Tj ET
+0.94 0.97 0.97 rg 38 592 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 622 Tm (Classes and objects) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 606 Tm (Create a class with __init__ and instance attributes.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 573 Tm (Instance methods) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 557 Tm (Add methods that read and update object state.) Tj ET
+0.94 0.97 0.97 rg 38 494 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 524 Tm (Class and static methods) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 508 Tm (Use @classmethod and @staticmethod in examples.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 475 Tm (Encapsulation) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 459 Tm (Use properties to validate an account balance.) Tj ET
+0.94 0.97 0.97 rg 38 396 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 426 Tm (Inheritance) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 410 Tm (Create a subclass and call super\(\) where useful.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 377 Tm (Polymorphism) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 361 Tm (Override a method and call it through a shared interface.) Tj ET
+0.94 0.97 0.97 rg 38 298 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 328 Tm (Composition) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 312 Tm (Build an object that contains other objects.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 279 Tm (Special methods) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 263 Tm (Implement __str__ and inspect __repr__ output.) Tj ET
+0.94 0.97 0.97 rg 38 200 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 230 Tm (Practice) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 214 Tm (Build a bank account class with deposits and withdrawals.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 181 Tm (Review) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 165 Tm (Handle invalid amounts and test several account objects.) Tj ET
+0.03 0.46 0.40 RG 0.6 w 38 138 m 574 138 l S
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 38 117 Tm (Daily reflection) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 38 99 Tm (What did you find difficult? What will you review tomorrow?) Tj ET
+0.72 0.78 0.80 RG 0.6 w 38 79 m 574 79 l S
+0.72 0.78 0.80 RG 0.6 w 38 57 m 574 57 l S
+BT /B 9 Tf 0.03 0.46 0.40 rg 1 0 0 1 38 26 Tm (PYTHON STUDY TRACKER) Tj ET
+BT /R 9 Tf 0.31 0.39 0.46 rg 1 0 0 1 548 26 Tm (05 / 11) Tj ET
+endstream
+endobj
+57 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 68 0 R /Annots [58 0 R 59 0 R 60 0 R 61 0 R 62 0 R 63 0 R 64 0 R 65 0 R 66 0 R 67 0 R] >>
+endobj
+58 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_5_task_1) /Rect [46 608 64 626] /P 57 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+59 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_5_task_2) /Rect [46 559 64 577] /P 57 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+60 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_5_task_3) /Rect [46 510 64 528] /P 57 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+61 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_5_task_4) /Rect [46 461 64 479] /P 57 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+62 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_5_task_5) /Rect [46 412 64 430] /P 57 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+63 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_5_task_6) /Rect [46 363 64 381] /P 57 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+64 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_5_task_7) /Rect [46 314 64 332] /P 57 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+65 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_5_task_8) /Rect [46 265 64 283] /P 57 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+66 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_5_task_9) /Rect [46 216 64 234] /P 57 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+67 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_5_task_10) /Rect [46 167 64 185] /P 57 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+68 0 obj
+<< /Length 2705  >>
+stream
+0.08 0.15 0.23 rg 0 653 612 139 re f
+BT /B 10 Tf 0.57 0.88 0.79 rg 1 0 0 1 38 759 Tm (PYTHON STUDY TRACKER  /  DAY 05) Tj ET
+BT /B 25 Tf 1 1 1 rg 1 0 0 1 38 721 Tm (Files and exceptions) Tj ET
+BT /R 10 Tf 0.88 0.93 0.96 rg 1 0 0 1 38 691 Tm (Persist data and handle common failures clearly.) Tj ET
+BT /R 9 Tf 0.57 0.88 0.79 rg 1 0 0 1 38 670 Tm (10 tasks  |  Check each box when complete) Tj ET
+0.94 0.97 0.97 rg 38 592 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 622 Tm (Text files) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 606 Tm (Read, write and append using with open\(...\).) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 573 Tm (Paths) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 557 Tm (Use pathlib.Path to create and inspect file paths.) Tj ET
+0.94 0.97 0.97 rg 38 494 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 524 Tm (CSV) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 508 Tm (Read and write rows with the csv module.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 475 Tm (JSON) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 459 Tm (Use json.load and json.dump with Python data.) Tj ET
+0.94 0.97 0.97 rg 38 396 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 426 Tm (Exceptions) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 410 Tm (Handle ValueError and FileNotFoundError.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 377 Tm (Control flow) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 361 Tm (Practice try, except, else and finally.) Tj ET
+0.94 0.97 0.97 rg 38 298 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 328 Tm (Raise errors) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 312 Tm (Raise a useful exception for invalid input.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 279 Tm (Custom errors) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 263 Tm (Define a small exception class and use it.) Tj ET
+0.94 0.97 0.97 rg 38 200 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 230 Tm (Practice) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 214 Tm (Build an expense tracker that saves data to JSON.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 181 Tm (Review) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 165 Tm (Test missing files and malformed entries.) Tj ET
+0.03 0.46 0.40 RG 0.6 w 38 138 m 574 138 l S
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 38 117 Tm (Daily reflection) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 38 99 Tm (What did you find difficult? What will you review tomorrow?) Tj ET
+0.72 0.78 0.80 RG 0.6 w 38 79 m 574 79 l S
+0.72 0.78 0.80 RG 0.6 w 38 57 m 574 57 l S
+BT /B 9 Tf 0.03 0.46 0.40 rg 1 0 0 1 38 26 Tm (PYTHON STUDY TRACKER) Tj ET
+BT /R 9 Tf 0.31 0.39 0.46 rg 1 0 0 1 548 26 Tm (06 / 11) Tj ET
+endstream
+endobj
+69 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 80 0 R /Annots [70 0 R 71 0 R 72 0 R 73 0 R 74 0 R 75 0 R 76 0 R 77 0 R 78 0 R 79 0 R] >>
+endobj
+70 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_6_task_1) /Rect [46 608 64 626] /P 69 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+71 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_6_task_2) /Rect [46 559 64 577] /P 69 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+72 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_6_task_3) /Rect [46 510 64 528] /P 69 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+73 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_6_task_4) /Rect [46 461 64 479] /P 69 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+74 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_6_task_5) /Rect [46 412 64 430] /P 69 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+75 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_6_task_6) /Rect [46 363 64 381] /P 69 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+76 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_6_task_7) /Rect [46 314 64 332] /P 69 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+77 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_6_task_8) /Rect [46 265 64 283] /P 69 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+78 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_6_task_9) /Rect [46 216 64 234] /P 69 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+79 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_6_task_10) /Rect [46 167 64 185] /P 69 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+80 0 obj
+<< /Length 2779  >>
+stream
+0.08 0.15 0.23 rg 0 653 612 139 re f
+BT /B 10 Tf 0.57 0.88 0.79 rg 1 0 0 1 38 759 Tm (PYTHON STUDY TRACKER  /  DAY 06) Tj ET
+BT /B 25 Tf 1 1 1 rg 1 0 0 1 38 721 Tm (Advanced Python) Tj ET
+BT /R 10 Tf 0.88 0.93 0.96 rg 1 0 0 1 38 691 Tm (Explore Python features used in real codebases.) Tj ET
+BT /R 9 Tf 0.57 0.88 0.79 rg 1 0 0 1 38 670 Tm (10 tasks  |  Check each box when complete) Tj ET
+0.94 0.97 0.97 rg 38 592 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 622 Tm (Iterables) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 606 Tm (Use iter\(\) and next\(\) and observe StopIteration.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 573 Tm (Generators) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 557 Tm (Write a generator using yield and consume it.) Tj ET
+0.94 0.97 0.97 rg 38 494 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 524 Tm (Generator expressions) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 508 Tm (Compare lazy iteration with list comprehensions.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 475 Tm (Decorators) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 459 Tm (Wrap a function and preserve its metadata with functools.) Tj ET
+0.94 0.97 0.97 rg 38 396 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 426 Tm (Closures) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 410 Tm (Return a function that remembers an enclosing value.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 377 Tm (Dataclasses) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 361 Tm (Use @dataclass for an expense or task record.) Tj ET
+0.94 0.97 0.97 rg 38 298 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 328 Tm (Type hints) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 312 Tm (Annotate parameters, return values and collections.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 279 Tm (Unpacking) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 263 Tm (Practice tuple unpacking and * or ** expansion.) Tj ET
+0.94 0.97 0.97 rg 38 200 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 230 Tm (Practice) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 214 Tm (Stream records from a file with a generator.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 181 Tm (Review) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 165 Tm (Explain when a generator is useful and redo an example.) Tj ET
+0.03 0.46 0.40 RG 0.6 w 38 138 m 574 138 l S
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 38 117 Tm (Daily reflection) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 38 99 Tm (What did you find difficult? What will you review tomorrow?) Tj ET
+0.72 0.78 0.80 RG 0.6 w 38 79 m 574 79 l S
+0.72 0.78 0.80 RG 0.6 w 38 57 m 574 57 l S
+BT /B 9 Tf 0.03 0.46 0.40 rg 1 0 0 1 38 26 Tm (PYTHON STUDY TRACKER) Tj ET
+BT /R 9 Tf 0.31 0.39 0.46 rg 1 0 0 1 548 26 Tm (07 / 11) Tj ET
+endstream
+endobj
+81 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 92 0 R /Annots [82 0 R 83 0 R 84 0 R 85 0 R 86 0 R 87 0 R 88 0 R 89 0 R 90 0 R 91 0 R] >>
+endobj
+82 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_7_task_1) /Rect [46 608 64 626] /P 81 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+83 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_7_task_2) /Rect [46 559 64 577] /P 81 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+84 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_7_task_3) /Rect [46 510 64 528] /P 81 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+85 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_7_task_4) /Rect [46 461 64 479] /P 81 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+86 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_7_task_5) /Rect [46 412 64 430] /P 81 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+87 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_7_task_6) /Rect [46 363 64 381] /P 81 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+88 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_7_task_7) /Rect [46 314 64 332] /P 81 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+89 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_7_task_8) /Rect [46 265 64 283] /P 81 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+90 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_7_task_9) /Rect [46 216 64 234] /P 81 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+91 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_7_task_10) /Rect [46 167 64 185] /P 81 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+92 0 obj
+<< /Length 2786  >>
+stream
+0.08 0.15 0.23 rg 0 653 612 139 re f
+BT /B 10 Tf 0.57 0.88 0.79 rg 1 0 0 1 38 759 Tm (PYTHON STUDY TRACKER  /  DAY 07) Tj ET
+BT /B 25 Tf 1 1 1 rg 1 0 0 1 38 721 Tm (Modules and tools) Tj ET
+BT /R 10 Tf 0.88 0.93 0.96 rg 1 0 0 1 38 691 Tm (Organize code into a repeatable local development workflow.) Tj ET
+BT /R 9 Tf 0.57 0.88 0.79 rg 1 0 0 1 38 670 Tm (10 tasks  |  Check each box when complete) Tj ET
+0.94 0.97 0.97 rg 38 592 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 622 Tm (Imports) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 606 Tm (Import your own module and use explicit names.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 573 Tm (Packages) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 557 Tm (Split a project into a package and modules.) Tj ET
+0.94 0.97 0.97 rg 38 494 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 524 Tm (Entry point) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 508 Tm (Use if __name__ == "__main__" for a CLI entry point.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 475 Tm (Virtual environment) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 459 Tm (Create and activate a .venv for the project.) Tj ET
+0.94 0.97 0.97 rg 38 396 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 426 Tm (Dependencies) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 410 Tm (Install a package with pip and record requirements.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 377 Tm (Standard library) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 361 Tm (Explore datetime, collections, math and random.) Tj ET
+0.94 0.97 0.97 rg 38 298 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 328 Tm (Debugging) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 312 Tm (Read tracebacks and step through code with a debugger.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 279 Tm (Git basics) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 263 Tm (Practice status, add, commit and viewing history.) Tj ET
+0.94 0.97 0.97 rg 38 200 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 230 Tm (Practice) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 214 Tm (Refactor the expense tracker into multiple modules.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 181 Tm (Review) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 165 Tm (Write setup steps in a README and run them once.) Tj ET
+0.03 0.46 0.40 RG 0.6 w 38 138 m 574 138 l S
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 38 117 Tm (Daily reflection) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 38 99 Tm (What did you find difficult? What will you review tomorrow?) Tj ET
+0.72 0.78 0.80 RG 0.6 w 38 79 m 574 79 l S
+0.72 0.78 0.80 RG 0.6 w 38 57 m 574 57 l S
+BT /B 9 Tf 0.03 0.46 0.40 rg 1 0 0 1 38 26 Tm (PYTHON STUDY TRACKER) Tj ET
+BT /R 9 Tf 0.31 0.39 0.46 rg 1 0 0 1 548 26 Tm (08 / 11) Tj ET
+endstream
+endobj
+93 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 104 0 R /Annots [94 0 R 95 0 R 96 0 R 97 0 R 98 0 R 99 0 R 100 0 R 101 0 R 102 0 R 103 0 R] >>
+endobj
+94 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_8_task_1) /Rect [46 608 64 626] /P 93 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+95 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_8_task_2) /Rect [46 559 64 577] /P 93 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+96 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_8_task_3) /Rect [46 510 64 528] /P 93 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+97 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_8_task_4) /Rect [46 461 64 479] /P 93 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+98 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_8_task_5) /Rect [46 412 64 430] /P 93 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+99 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_8_task_6) /Rect [46 363 64 381] /P 93 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+100 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_8_task_7) /Rect [46 314 64 332] /P 93 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+101 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_8_task_8) /Rect [46 265 64 283] /P 93 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+102 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_8_task_9) /Rect [46 216 64 234] /P 93 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+103 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_8_task_10) /Rect [46 167 64 185] /P 93 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+104 0 obj
+<< /Length 2767  >>
+stream
+0.08 0.15 0.23 rg 0 653 612 139 re f
+BT /B 10 Tf 0.57 0.88 0.79 rg 1 0 0 1 38 759 Tm (PYTHON STUDY TRACKER  /  DAY 08) Tj ET
+BT /B 25 Tf 1 1 1 rg 1 0 0 1 38 721 Tm (Databases and testing) Tj ET
+BT /R 10 Tf 0.88 0.93 0.96 rg 1 0 0 1 38 691 Tm (Store records in SQLite and check behavior with tests.) Tj ET
+BT /R 9 Tf 0.57 0.88 0.79 rg 1 0 0 1 38 670 Tm (10 tasks  |  Check each box when complete) Tj ET
+0.94 0.97 0.97 rg 38 592 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 622 Tm (SQL basics) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 606 Tm (Practice SELECT, WHERE, ORDER BY and aggregates.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 573 Tm (Write operations) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 557 Tm (Use INSERT, UPDATE and DELETE on sample records.) Tj ET
+0.94 0.97 0.97 rg 38 494 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 524 Tm (Relationships) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 508 Tm (Understand primary keys, foreign keys and JOIN.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 475 Tm (SQLite) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 459 Tm (Connect using sqlite3 and create a table.) Tj ET
+0.94 0.97 0.97 rg 38 396 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 426 Tm (Query parameters) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 410 Tm (Pass values using placeholders in execute\(\).) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 377 Tm (Transactions) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 361 Tm (Practice commit and rollback with a small example.) Tj ET
+0.94 0.97 0.97 rg 38 298 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 328 Tm (Unit tests) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 312 Tm (Write pytest or unittest tests with assertions.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 279 Tm (Edge cases) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 263 Tm (Test empty lists, invalid values and missing records.) Tj ET
+0.94 0.97 0.97 rg 38 200 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 230 Tm (Practice) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 214 Tm (Move expense storage from JSON to SQLite.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 181 Tm (Review) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 165 Tm (Run at least five tests and fix any failures.) Tj ET
+0.03 0.46 0.40 RG 0.6 w 38 138 m 574 138 l S
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 38 117 Tm (Daily reflection) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 38 99 Tm (What did you find difficult? What will you review tomorrow?) Tj ET
+0.72 0.78 0.80 RG 0.6 w 38 79 m 574 79 l S
+0.72 0.78 0.80 RG 0.6 w 38 57 m 574 57 l S
+BT /B 9 Tf 0.03 0.46 0.40 rg 1 0 0 1 38 26 Tm (PYTHON STUDY TRACKER) Tj ET
+BT /R 9 Tf 0.31 0.39 0.46 rg 1 0 0 1 548 26 Tm (09 / 11) Tj ET
+endstream
+endobj
+105 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 116 0 R /Annots [106 0 R 107 0 R 108 0 R 109 0 R 110 0 R 111 0 R 112 0 R 113 0 R 114 0 R 115 0 R] >>
+endobj
+106 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_9_task_1) /Rect [46 608 64 626] /P 105 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+107 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_9_task_2) /Rect [46 559 64 577] /P 105 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+108 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_9_task_3) /Rect [46 510 64 528] /P 105 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+109 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_9_task_4) /Rect [46 461 64 479] /P 105 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+110 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_9_task_5) /Rect [46 412 64 430] /P 105 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+111 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_9_task_6) /Rect [46 363 64 381] /P 105 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+112 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_9_task_7) /Rect [46 314 64 332] /P 105 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+113 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_9_task_8) /Rect [46 265 64 283] /P 105 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+114 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_9_task_9) /Rect [46 216 64 234] /P 105 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+115 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_9_task_10) /Rect [46 167 64 185] /P 105 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+116 0 obj
+<< /Length 2760  >>
+stream
+0.08 0.15 0.23 rg 0 653 612 139 re f
+BT /B 10 Tf 0.57 0.88 0.79 rg 1 0 0 1 38 759 Tm (PYTHON STUDY TRACKER  /  DAY 09) Tj ET
+BT /B 25 Tf 1 1 1 rg 1 0 0 1 38 721 Tm (APIs and concurrency) Tj ET
+BT /R 10 Tf 0.88 0.93 0.96 rg 1 0 0 1 38 691 Tm (Build a small API and understand asynchronous basics.) Tj ET
+BT /R 9 Tf 0.57 0.88 0.79 rg 1 0 0 1 38 670 Tm (10 tasks  |  Check each box when complete) Tj ET
+0.94 0.97 0.97 rg 38 592 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 622 Tm (HTTP basics) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 606 Tm (Learn GET, POST, PUT, DELETE and common status codes.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 573 Tm (JSON APIs) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 557 Tm (Send and receive JSON using an HTTP client.) Tj ET
+0.94 0.97 0.97 rg 38 494 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 524 Tm (FastAPI setup) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 508 Tm (Create a simple app and run it locally.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 475 Tm (Read endpoints) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 459 Tm (Implement GET for a list of tasks.) Tj ET
+0.94 0.97 0.97 rg 38 396 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 426 Tm (Write endpoints) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 410 Tm (Add POST, PUT and DELETE for tasks.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 377 Tm (Validation) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 361 Tm (Use a request model and handle missing records.) Tj ET
+0.94 0.97 0.97 rg 38 298 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 328 Tm (Async basics) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 312 Tm (Compare async def and await with ordinary functions.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 279 Tm (Concurrency) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 263 Tm (Review threading and multiprocessing use cases.) Tj ET
+0.94 0.97 0.97 rg 38 200 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 230 Tm (Practice) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 214 Tm (Connect the task API to SQLite or a small in-memory store.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 181 Tm (Review) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 165 Tm (Try each endpoint and write a test for one of them.) Tj ET
+0.03 0.46 0.40 RG 0.6 w 38 138 m 574 138 l S
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 38 117 Tm (Daily reflection) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 38 99 Tm (What did you find difficult? What will you review tomorrow?) Tj ET
+0.72 0.78 0.80 RG 0.6 w 38 79 m 574 79 l S
+0.72 0.78 0.80 RG 0.6 w 38 57 m 574 57 l S
+BT /B 9 Tf 0.03 0.46 0.40 rg 1 0 0 1 38 26 Tm (PYTHON STUDY TRACKER) Tj ET
+BT /R 9 Tf 0.31 0.39 0.46 rg 1 0 0 1 548 26 Tm (10 / 11) Tj ET
+endstream
+endobj
+117 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 128 0 R /Annots [118 0 R 119 0 R 120 0 R 121 0 R 122 0 R 123 0 R 124 0 R 125 0 R 126 0 R 127 0 R] >>
+endobj
+118 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_10_task_1) /Rect [46 608 64 626] /P 117 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+119 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_10_task_2) /Rect [46 559 64 577] /P 117 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+120 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_10_task_3) /Rect [46 510 64 528] /P 117 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+121 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_10_task_4) /Rect [46 461 64 479] /P 117 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+122 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_10_task_5) /Rect [46 412 64 430] /P 117 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+123 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_10_task_6) /Rect [46 363 64 381] /P 117 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+124 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_10_task_7) /Rect [46 314 64 332] /P 117 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+125 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_10_task_8) /Rect [46 265 64 283] /P 117 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+126 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_10_task_9) /Rect [46 216 64 234] /P 117 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+127 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (day_10_task_10) /Rect [46 167 64 185] /P 117 0 R /F 4 /V /Off /AS /Off /AP << /N << /Off 5 0 R /Yes 6 0 R >> >> >>
+endobj
+128 0 obj
+<< /Length 2834  >>
+stream
+0.08 0.15 0.23 rg 0 653 612 139 re f
+BT /B 10 Tf 0.57 0.88 0.79 rg 1 0 0 1 38 759 Tm (PYTHON STUDY TRACKER  /  DAY 10) Tj ET
+BT /B 25 Tf 1 1 1 rg 1 0 0 1 38 721 Tm (Revision and project) Tj ET
+BT /R 10 Tf 0.88 0.93 0.96 rg 1 0 0 1 38 691 Tm (Finish a working project and check your placement foundation.) Tj ET
+BT /R 9 Tf 0.57 0.88 0.79 rg 1 0 0 1 38 670 Tm (10 tasks  |  Check each box when complete) Tj ET
+0.94 0.97 0.97 rg 38 592 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 622 Tm (Basics review) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 606 Tm (Solve two syntax and collection problems without notes.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 573 Tm (Functions review) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 557 Tm (Write a function using clear parameters and return values.) Tj ET
+0.94 0.97 0.97 rg 38 494 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 524 Tm (OOP review) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 508 Tm (Explain composition and inheritance with your project.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 475 Tm (Files review) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 459 Tm (Read and write JSON and handle a missing file.) Tj ET
+0.94 0.97 0.97 rg 38 396 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 426 Tm (Database review) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 410 Tm (Run a parameterized query and explain the result.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 377 Tm (API review) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 361 Tm (Demonstrate one working endpoint and its response.) Tj ET
+0.94 0.97 0.97 rg 38 298 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 328 Tm (Tests) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 312 Tm (Run the full test suite and fix failing tests.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 279 Tm (Project finish) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 263 Tm (Complete one CLI tracker or task API end to end.) Tj ET
+0.94 0.97 0.97 rg 38 200 536 49 re f
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 230 Tm (Documentation) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 214 Tm (Write setup, usage and example commands in the README.) Tj ET
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 70 181 Tm (Next steps) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 70 165 Tm (Record weak topics and plan regular Python DSA practice.) Tj ET
+0.03 0.46 0.40 RG 0.6 w 38 138 m 574 138 l S
+BT /B 11 Tf 0.12 0.20 0.27 rg 1 0 0 1 38 117 Tm (Daily reflection) Tj ET
+BT /R 9.5 Tf 0.31 0.39 0.46 rg 1 0 0 1 38 99 Tm (What did you find difficult? What will you review tomorrow?) Tj ET
+0.72 0.78 0.80 RG 0.6 w 38 79 m 574 79 l S
+0.72 0.78 0.80 RG 0.6 w 38 57 m 574 57 l S
+BT /B 9 Tf 0.03 0.46 0.40 rg 1 0 0 1 38 26 Tm (PYTHON STUDY TRACKER) Tj ET
+BT /R 9 Tf 0.31 0.39 0.46 rg 1 0 0 1 548 26 Tm (11 / 11) Tj ET
+endstream
+endobj
+129 0 obj
+<< /Fields [10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R 17 0 R 18 0 R 19 0 R 22 0 R 23 0 R 24 0 R 25 0 R 26 0 R 27 0 R 28 0 R 29 0 R 30 0 R 31 0 R 34 0 R 35 0 R 36 0 R 37 0 R 38 0 R 39 0 R 40 0 R 41 0 R 42 0 R 43 0 R 46 0 R 47 0 R 48 0 R 49 0 R 50 0 R 51 0 R 52 0 R 53 0 R 54 0 R 55 0 R 58 0 R 59 0 R 60 0 R 61 0 R 62 0 R 63 0 R 64 0 R 65 0 R 66 0 R 67 0 R 70 0 R 71 0 R 72 0 R 73 0 R 74 0 R 75 0 R 76 0 R 77 0 R 78 0 R 79 0 R 82 0 R 83 0 R 84 0 R 85 0 R 86 0 R 87 0 R 88 0 R 89 0 R 90 0 R 91 0 R 94 0 R 95 0 R 96 0 R 97 0 R 98 0 R 99 0 R 100 0 R 101 0 R 102 0 R 103 0 R 106 0 R 107 0 R 108 0 R 109 0 R 110 0 R 111 0 R 112 0 R 113 0 R 114 0 R 115 0 R 118 0 R 119 0 R 120 0 R 121 0 R 122 0 R 123 0 R 124 0 R 125 0 R 126 0 R 127 0 R] /NeedAppearances false >>
+endobj
+xref
+0 130
+0000000000 65535 f 
+0000000009 00000 n 
+0000000076 00000 n 
+0000000205 00000 n 
+0000000275 00000 n 
+0000000350 00000 n 
+0000000539 00000 n 
+0000000727 00000 n 
+0000000861 00000 n 
+0000004295 00000 n 
+0000004510 00000 n 
+0000004683 00000 n 
+0000004856 00000 n 
+0000005029 00000 n 
+0000005202 00000 n 
+0000005375 00000 n 
+0000005548 00000 n 
+0000005721 00000 n 
+0000005894 00000 n 
+0000006067 00000 n 
+0000006241 00000 n 
+0000009156 00000 n 
+0000009372 00000 n 
+0000009546 00000 n 
+0000009720 00000 n 
+0000009894 00000 n 
+0000010068 00000 n 
+0000010242 00000 n 
+0000010416 00000 n 
+0000010590 00000 n 
+0000010764 00000 n 
+0000010938 00000 n 
+0000011113 00000 n 
+0000013962 00000 n 
+0000014178 00000 n 
+0000014352 00000 n 
+0000014526 00000 n 
+0000014700 00000 n 
+0000014874 00000 n 
+0000015048 00000 n 
+0000015222 00000 n 
+0000015396 00000 n 
+0000015570 00000 n 
+0000015744 00000 n 
+0000015919 00000 n 
+0000018739 00000 n 
+0000018955 00000 n 
+0000019129 00000 n 
+0000019303 00000 n 
+0000019477 00000 n 
+0000019651 00000 n 
+0000019825 00000 n 
+0000019999 00000 n 
+0000020173 00000 n 
+0000020347 00000 n 
+0000020521 00000 n 
+0000020696 00000 n 
+0000023583 00000 n 
+0000023799 00000 n 
+0000023973 00000 n 
+0000024147 00000 n 
+0000024321 00000 n 
+0000024495 00000 n 
+0000024669 00000 n 
+0000024843 00000 n 
+0000025017 00000 n 
+0000025191 00000 n 
+0000025365 00000 n 
+0000025540 00000 n 
+0000028299 00000 n 
+0000028515 00000 n 
+0000028689 00000 n 
+0000028863 00000 n 
+0000029037 00000 n 
+0000029211 00000 n 
+0000029385 00000 n 
+0000029559 00000 n 
+0000029733 00000 n 
+0000029907 00000 n 
+0000030081 00000 n 
+0000030256 00000 n 
+0000033089 00000 n 
+0000033305 00000 n 
+0000033479 00000 n 
+0000033653 00000 n 
+0000033827 00000 n 
+0000034001 00000 n 
+0000034175 00000 n 
+0000034349 00000 n 
+0000034523 00000 n 
+0000034697 00000 n 
+0000034871 00000 n 
+0000035046 00000 n 
+0000037886 00000 n 
+0000038107 00000 n 
+0000038281 00000 n 
+0000038455 00000 n 
+0000038629 00000 n 
+0000038803 00000 n 
+0000038977 00000 n 
+0000039151 00000 n 
+0000039326 00000 n 
+0000039501 00000 n 
+0000039676 00000 n 
+0000039852 00000 n 
+0000042674 00000 n 
+0000042902 00000 n 
+0000043078 00000 n 
+0000043254 00000 n 
+0000043430 00000 n 
+0000043606 00000 n 
+0000043782 00000 n 
+0000043958 00000 n 
+0000044134 00000 n 
+0000044310 00000 n 
+0000044486 00000 n 
+0000044663 00000 n 
+0000047478 00000 n 
+0000047706 00000 n 
+0000047883 00000 n 
+0000048060 00000 n 
+0000048237 00000 n 
+0000048414 00000 n 
+0000048591 00000 n 
+0000048768 00000 n 
+0000048945 00000 n 
+0000049122 00000 n 
+0000049299 00000 n 
+0000049477 00000 n 
+0000052366 00000 n 
+trailer
+<< /Size 130 /Root 1 0 R >>
+startxref
+53146
+%%EOF

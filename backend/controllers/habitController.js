@@ -38,9 +38,13 @@ function subtaskInput(body) {
     }
     const schedule = subHabitScheduleInput(subtask);
     if (schedule.error) return { error: `subtasks[${index}]: ${schedule.error}` };
+    if(subtask.description!==undefined && (typeof subtask.description!=="string" || subtask.description.length>500)) {
+      return {error:`subtasks[${index}].description must contain at most 500 characters.`};
+    }
     subtasks.push({
       id: subtask.id,
       name: subtask.name.trim(),
+      description: subtask.description || "",
       ...schedule.data,
       sortOrder: index,
     });
@@ -217,8 +221,9 @@ export async function createHabit(req, res, next) {
         reminderTime,
         enabled: body.enabled ?? true,
         subHabits: {
-          create: subtasks.subtasks.map(({ name: subtaskName, customDate, schedule, scheduleDays, sortOrder }) => ({
+          create: subtasks.subtasks.map(({ name: subtaskName, description, customDate, schedule, scheduleDays, sortOrder }) => ({
             name: subtaskName,
+            description,
             customDate,
             schedule,
             scheduleDays,
@@ -388,6 +393,7 @@ export async function updateHabit(req, res, next) {
                 where: { id: subtask.id },
                 data: {
                   name: subtask.name,
+                    description: subtask.description,
                   customDate: subtask.customDate,
                   schedule: subtask.schedule,
                   scheduleDays: subtask.scheduleDays,
@@ -399,6 +405,7 @@ export async function updateHabit(req, res, next) {
                 data: {
                   habitId: existing.id,
                   name: subtask.name,
+                    description: subtask.description,
                   customDate: subtask.customDate,
                   schedule: subtask.schedule,
                   scheduleDays: subtask.scheduleDays,

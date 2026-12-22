@@ -1,18 +1,17 @@
+# Dependencies
+node_modules/
+
+# Environment files (keep examples)
+.env
+.env.*
+!.env.example
 **/.env
 **/.env.*
 !**/.env.example
-node_modules/
-.env
-.env.*
-!.env.example
-dist/
-build/
-.DS_Store
 
-node_modules/
-.env
-.env.*
-!.env.example
+# Build output
 dist/
 build/
+
+# OS files
 .DS_Store

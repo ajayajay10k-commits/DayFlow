@@ -1,9 +1,19 @@
 import { PrismaClient } from "@prisma/client";
 
-const prisma = new PrismaClient();
+// Set the per-instance limit through the connection URL or this environment setting.
+export function databaseUrlWithPoolLimit(url, limit) {
+  if (!url || !limit) return url;
+  if (!/^[1-9]\d*$/.test(String(limit))) throw new Error("PRISMA_CONNECTION_LIMIT must be a positive integer.");
+  const parsed = new URL(url);
+  if (!parsed.searchParams.has("connection_limit")) parsed.searchParams.set("connection_limit", String(limit));
+  return parsed.toString();
+}
+
+const databaseUrl = databaseUrlWithPoolLimit(process.env.DATABASE_URL, process.env.PRISMA_CONNECTION_LIMIT);
+const prisma = new PrismaClient(databaseUrl ? { datasourceUrl: databaseUrl } : undefined);
 
 export function isDatabaseUnavailable(error) {
-  return ["P1001", "P1002", "P1008", "P1017", "P2024"].includes(error?.code) ||
+  return ["P1001", "P1002", "P1008", "P1017", "P2024"].includes(error?.code || error?.errorCode) ||
     /engine is not yet connected/i.test(error?.message || "");
 }
 
