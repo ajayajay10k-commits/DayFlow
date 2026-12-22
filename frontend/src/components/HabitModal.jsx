@@ -294,7 +294,7 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
             Habit name
             <input
               value={form.name}
-              onChange={(event) => { const name=event.target.value; setForm(current => { if(!habit && /\\b(posture|postural)\\b/i.test(name)) return {...current,name,schedule:"Custom",scheduleDays:POSTURE_DAYS,subtasks:createPresetSubtasks(posturePreset,POSTURE_DAYS),icon:suggestIcon(name,current.category)}; return {...current,name,...(!habit?{icon:suggestIcon(name,current.category)}:{})}; }); }}
+              onChange={(event) => { const name=event.target.value; setForm(current => { if(!habit && /\b(posture|postural)\b/i.test(name)) return {...current,name,schedule:"Custom",scheduleDays:POSTURE_DAYS,subtasks:createPresetSubtasks(posturePreset,POSTURE_DAYS),icon:suggestIcon(name,current.category)}; return {...current,name,...(!habit?{icon:suggestIcon(name,current.category)}:{})}; }); }}
               maxLength={100}
               required
               placeholder="e.g. Morning workout"
@@ -330,7 +330,7 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
               Category
               <select
                 value={form.category}
-                onChange={(event) => { const category=event.target.value; setForm(current=>!habit&&category==="Fitness" ? (/\\b(posture|postural)\\b/i.test(current.name) ? {...current,category,schedule:"Custom",scheduleDays:POSTURE_DAYS,subtasks:createPresetSubtasks(posturePreset,POSTURE_DAYS)} : {...current,category,schedule:"Custom",scheduleDays:FITNESS_DAYS,subtasks:createPresetSubtasks(fitnessPreset,FITNESS_DAYS)}) : {...current,category}); }}
+                onChange={(event) => { const category=event.target.value; setForm(current=>!habit&&category==="Fitness" ? (/\b(posture|postural)\b/i.test(current.name) ? {...current,category,schedule:"Custom",scheduleDays:POSTURE_DAYS,subtasks:createPresetSubtasks(posturePreset,POSTURE_DAYS)} : {...current,category,schedule:"Custom",scheduleDays:FITNESS_DAYS,subtasks:createPresetSubtasks(fitnessPreset,FITNESS_DAYS)}) : {...current,category}); }}
               >
                 {categories.map((category) => (
                   <option key={category}>{category}</option>
