@@ -4,6 +4,7 @@ import Header from "../components/Header";
 import { useApp } from "../context/AppContext";
 import { useWorkspace } from "../context/WorkspaceContext";
 import { exercises, workoutDays, bodyParts, filterExercises, prefersGentlePlan, prescription, normalizeEntries, makeWorkoutPlan, expandWorkout, isTimed, restSeconds } from "../services/fitness";
+import { scheduledWorkout } from "../services/weeklyFitnessSchedule";
 
 function ExerciseEditor({ entry, onSave, onCancel }) {
   const [sets,setSets]=useState(entry.sets);
@@ -22,7 +23,9 @@ export default function Fitness() {
   const { data, update }=useWorkspace();
   const { todayKey }=useApp();
   const today=todayKey();
-  const [day,setDay]=useState((new Date(today+"T12:00:00Z").getUTCDay()+6)%7);
+  const todayLocal = new Date(`${today}T12:00:00`);
+  const [day,setDay]=useState((todayLocal.getDay()+6)%7);
+  const todaysWorkout = scheduledWorkout(todayLocal);
   const [profile,setProfile]=useState(data.profile);
   const [photoPart,setPhotoPart]=useState("All");
   const [modelId,setModelId]=useState("studio");
@@ -39,7 +42,7 @@ export default function Fitness() {
   const heroRef=useRef(null), deadline=useRef(0), completedRef=useRef(false);
   const plan=useMemo(()=>data.customDays[day] != null
     ? normalizeEntries(data.customDays[day],data.profile)
-    : makeWorkoutPlan(data.profile,day),[data.customDays,data.profile,day]);
+    : (day === (todayLocal.getDay()+6)%7 && todaysWorkout === null ? [] : makeWorkoutPlan(data.profile,day)),[data.customDays,data.profile,day,todaysWorkout,todayLocal]);
   const session=useMemo(()=>expandWorkout(plan),[plan]);
   const active=selected!==null ? session[index] : null;
   const visible=filterExercises(part);
@@ -132,6 +135,7 @@ export default function Fitness() {
         <p>{prefersGentlePlan(data.profile)?"Gentler exercise selection is on.":"Standard exercise selection is on."} Customized days stay as you set them.</p>
       </section>
       <section className="studio-card"><h2>Weekly workouts</h2>
+        <p className="studio-message" role="status">{day === (todayLocal.getDay()+6)%7 ? (todaysWorkout === null ? "Today is a scheduled rest day." : `Today’s scheduled workout is Day ${todaysWorkout}.`) : `Viewing ${workoutDays[day]} workout.`}</p>
         <div className="studio-tabs">{workoutDays.map((d,i)=><button key={d} className={day===i?"chosen":""} onClick={()=>changeDay(i)}>{d.slice(0,3)}</button>)}</div>
         <p>Estimated session · {Math.ceil(session.reduce((n,e)=>n+e.seconds+restSeconds,0)/60)} min</p>
         <div className="badge-row"><button onClick={()=>{setEditing(!editing);setEditId(null);}}>{editing?"Done editing":"Customize day"}</button>
