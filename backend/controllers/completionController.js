@@ -66,7 +66,11 @@ export async function setHabitCompletion(req, res, next) {
     if (!habit.enabled) return res.status(400).json({ message: "Disabled habits cannot be completed." });
     const today = dateKeyInTimezone(settings?.timezone || "Asia/Kolkata");
     const dateKey = dateValue.toISOString().slice(0, 10);
+    const yesterdayDate = new Date(`${today}T00:00:00.000Z`);
+    yesterdayDate.setUTCDate(yesterdayDate.getUTCDate() - 1);
+    const yesterday = yesterdayDate.toISOString().slice(0, 10);
     if (dateKey > today) return res.status(400).json({ message: "Future dates cannot be completed." });
+    if (dateKey < yesterday) return res.status(400).json({ message: "Previous-day completion updates are available for yesterday only." });
     if (!isHabitScheduledOn(habit, dateValue)) {
       return res.status(400).json({ message: "This habit is not scheduled for the selected date." });
     }
