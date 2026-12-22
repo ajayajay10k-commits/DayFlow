@@ -29,11 +29,13 @@ const site = (
     <BrowserRouter>
       <Site />
     </BrowserRouter>
-  </React.StrictMode>,
+  </React.StrictMode>
 );
 
-if (window.location.pathname === "/" && root.querySelector(".public-home")) {
+if (window.location.pathname === "/" && root?.querySelector(".public-home")) {
   ReactDOM.hydrateRoot(root, site);
-} else {
+} else if (root) {
   ReactDOM.createRoot(root).render(site);
+} else {
+  console.error("DayFlow startup failed: root element #root was not found.");
 }
