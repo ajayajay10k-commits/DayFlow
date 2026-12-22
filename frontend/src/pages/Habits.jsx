@@ -46,9 +46,16 @@ export default function Habits() {
     setSaving(true);
     setError("");
     try {
-      if (editingHabit) await updateHabit(editingHabit.id, habit);
-      else await createHabit(habit);
-      setModalOpen(false);
+      if (editingHabit) {
+        // updateHabit applies the change optimistically before awaiting the API.
+        // Close the editor immediately; report any server failure on the page.
+        const saveRequest = updateHabit(editingHabit.id, habit);
+        setModalOpen(false);
+        await saveRequest;
+      } else {
+        await createHabit(habit);
+        setModalOpen(false);
+      }
     } catch (requestError) {
       setError(requestError.message);
     } finally {
