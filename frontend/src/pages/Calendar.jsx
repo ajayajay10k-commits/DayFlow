@@ -11,7 +11,9 @@ export default function Calendar() {
   const { habits, toggleHabit, todayKey, settings, pendingCompletions } = useApp();
   const today = todayKey();
   const weekStartsOn = settings.weekStartsOn ?? 1;
-  const yesterdayDate = dateFromKey(today);\n  yesterdayDate.setDate(yesterdayDate.getDate() - 1);\n  const yesterdayKey = dateKey(yesterdayDate);
+  const yesterdayDate = dateFromKey(today);
+  yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+  const yesterdayKey = dateKey(yesterdayDate);
   const [currentDate, setCurrentDate] = useState(() => dateFromKey(today));
   const [selectedDate, setSelectedDate] = useState(() => dateFromKey(today));
   const [error, setError] = useState("");
