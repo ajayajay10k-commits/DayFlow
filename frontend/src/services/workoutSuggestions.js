@@ -29,8 +29,10 @@ export const posturePreset=[
 ];
 
 export function createPresetSubtasks(preset,days) {
-  return preset.map(([name,sets,target,mode])=>({
-    name,schedule:"Weekly",scheduleDays:[...days],customDate:"",done:false,
+  // Split exercises into separate numbered workout sessions instead of showing
+  // every exercise on every workout day. Distribute sessions evenly by order.
+  return preset.map(([name,sets,target,mode],index)=>({
+    name,schedule:"Weekly",scheduleDays:[days[Math.min(days.length-1,Math.floor(index*days.length/preset.length))]],customDate:"",done:false,
     exercise:normalizeExercise({mode,sets,reps:target,seconds:target,rest:30}),
   }));
 }
