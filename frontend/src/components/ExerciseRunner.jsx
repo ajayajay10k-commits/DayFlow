@@ -24,6 +24,7 @@ export default function ExerciseRunner({habit,subtask,date,onClose,onComplete}) 
   });
   const [running,setRunning]=useState(false),[saving,setSaving]=useState(false),[error,setError]=useState("");
   const [soundEnabled,setSoundEnabled]=useState(false);
+  const audioContext=useRef(null);
   const current=useRef(step);
   current.current=step;
   const lastSpoken=useRef("");
@@ -52,6 +53,19 @@ export default function ExerciseRunner({habit,subtask,date,onClose,onComplete}) 
     const spokenKey=`${step.phase}:${step.remaining}`;
     if(step.remaining>0&&lastSpoken.current!==spokenKey){
       lastSpoken.current=spokenKey;
+      // Android browsers can fail to speak timer updates; play a short Web Audio tone too.
+      try {
+        const context=audioContext.current;
+        if(context && context.state!=="closed") {
+          const oscillator=context.createOscillator(),gain=context.createGain();
+          oscillator.type="sine";oscillator.frequency.value=step.phase==="rest"?520:760;
+          gain.gain.setValueAtTime(0.0001,context.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.08,context.currentTime+0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001,context.currentTime+0.13);
+          oscillator.connect(gain);gain.connect(context.destination);
+          oscillator.start();oscillator.stop(context.currentTime+0.14);
+        }
+      } catch {}
       if("speechSynthesis" in window){
         window.speechSynthesis.cancel();
         const cue=new SpeechSynthesisUtterance(String(step.remaining));
@@ -92,7 +106,13 @@ export default function ExerciseRunner({habit,subtask,date,onClose,onComplete}) 
         <div className="exercise-actions">
           <button className="primary-button" onClick={()=>setRunning(v=>!v)}>{running?"Pause":
             step.phase==="work"&&step.reps===0&&(config.mode==="reps"||step.remaining===config.seconds)?"Start":"Resume"}</button>
-          <button className="secondary-button" aria-pressed={soundEnabled} onClick={()=>setSoundEnabled(v=>!v)}>{soundEnabled?"🔊 Sound counting on":"🔇 Enable sound count"}</button>
+          <button className="secondary-button" aria-pressed={soundEnabled} onClick={()=>{
+            if(!soundEnabled){
+              try {const AudioContextClass=window.AudioContext||window.webkitAudioContext;if(AudioContextClass&&!audioContext.current)audioContext.current=new AudioContextClass();audioContext.current?.resume();}
+              catch {}
+            } else if("speechSynthesis" in window)window.speechSynthesis.cancel();
+            setSoundEnabled(v=>!v);
+          }}>{soundEnabled?"🔊 Sound counting on":"🔇 Enable sound count"}</button>
           {step.phase==="work"&&config.mode==="reps"&&<button className="secondary-button" disabled={!running} onClick={()=>{
             const p=current.current,n=p.reps+1;
             if(n>=config.reps)advance();else change({...p,reps:n});
