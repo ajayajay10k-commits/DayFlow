@@ -495,35 +495,45 @@ export function AppProvider({ children }) {
   }, [token, saveUser]);
 
   const createHabit = useCallback(async (habit) => {
-    if (apiAvailable() && token) {
-      const data = await apiRequest("/habits", {
-        method: "POST",
-        body: JSON.stringify(habit),
-      });
-      setCurrentHabits((current) =>
-        [...current, normalizeHabit(data.habit, todayKey())],
-      );
-      return;
-    }
-    setCurrentHabits((current) => [
-      ...current,
-      {
-        ...habit,
+    const optimisticHabit = {
+      ...habit,
+      id: crypto.randomUUID(),
+      enabled: habit.enabled !== false,
+      subtasks: (habit.subtasks || []).map((subtask) => ({
+        ...subtask,
         id: crypto.randomUUID(),
-        enabled: habit.enabled !== false,
-        subtasks: (habit.subtasks || []).map((subtask) => ({
-            ...subtask,
-          id: crypto.randomUUID(),
-          name: subtask.name,
-            exercise:readExercise(subtask.description),
-          customDate: subtask.customDate || "",
-          schedule: subtask.schedule || (subtask.customDate ? "Custom" : "Daily"),
-          scheduleDays: subtask.scheduleDays || [],
-          done: false,
-        })),
+        name: subtask.name,
+        exercise: readExercise(subtask.description) || subtask.exercise,
+        customDate: subtask.customDate || "",
+        schedule: subtask.schedule || (subtask.customDate ? "Custom" : "Daily"),
+        scheduleDays: subtask.scheduleDays || [],
+        done: false,
         completions: {},
-      },
-    ]);
+      })),
+      completions: {},
+    };
+    const optimistic = [...habitsRef.current, optimisticHabit];
+    habitsRef.current = optimistic;
+    setCurrentHabits(optimistic);
+    if (apiAvailable() && token) {
+      try {
+        const data = await apiRequest("/habits", {
+          method: "POST",
+          body: JSON.stringify(habit),
+          timeout: 15000,
+          retries: 1,
+        });
+        setCurrentHabits((current) => current.map((item) =>
+          item.id === optimisticHabit.id ? normalizeHabit(data.habit, todayKey()) : item,
+        ));
+        return;
+      } catch (error) {
+        const remaining = habitsRef.current.filter((item) => item.id !== optimisticHabit.id);
+        habitsRef.current = remaining;
+        setCurrentHabits(remaining);
+        throw error;
+      }
+    }
   }, [token, todayKey, setCurrentHabits]);
 
   const updateHabit = useCallback(async (id, updates) => {
@@ -632,16 +642,20 @@ export function AppProvider({ children }) {
   }, [token, setCurrentHabits]);
 
   const queueCompletionRequest = useCallback((habitId, payload) => {
-    const previous = completionQueueRef.current.get(habitId) || Promise.resolve();
+    // Serialize only repeated updates to the same checkbox/date. Independent
+    // exercise rows save concurrently instead of waiting in one habit-wide queue.
+    const queueKey = `${habitId}:${payload.subHabitId || "habit"}:${payload.date}`;
+    const previous = completionQueueRef.current.get(queueKey) || Promise.resolve();
     const request = previous.catch(() => {}).then(() => apiRequest("/completions", {
       method: "POST",
       body: JSON.stringify(payload),
       timeout: 10000,
+      retries: 1,
     }));
-    completionQueueRef.current.set(habitId, request);
+    completionQueueRef.current.set(queueKey, request);
     return request.finally(() => {
-      if (completionQueueRef.current.get(habitId) === request) {
-        completionQueueRef.current.delete(habitId);
+      if (completionQueueRef.current.get(queueKey) === request) {
+        completionQueueRef.current.delete(queueKey);
       }
     });
   }, []);
