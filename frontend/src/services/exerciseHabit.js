@@ -8,6 +8,12 @@ export function readExercise(description) {
   try {return normalizeExercise(JSON.parse(description.slice(marker.length)));} catch {return null;}
 }
 export function normalizeExercise(value={}) {
+  // Accept the encoded exercise settings as well as the parsed object. This
+  // keeps custom rest durations intact when older/local habit data is passed
+  // directly to the exercise runner.
+  if(typeof value==="string"&&value.startsWith(marker)) {
+    try { value=JSON.parse(value.slice(marker.length)); } catch { value={}; }
+  }
   value=value&&typeof value==="object"?value:{};
   const integer=(v,f,min,max)=>v!==null&&v!==""&&Number.isFinite(Number(v))?Math.min(max,Math.max(min,Math.round(Number(v)))):f;
   return {mode:value.mode==="time"?"time":"reps",sets:integer(value.sets,3,1,20),
