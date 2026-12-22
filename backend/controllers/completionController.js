@@ -66,11 +66,7 @@ export async function setHabitCompletion(req, res, next) {
     if (!habit.enabled) return res.status(400).json({ message: "Disabled habits cannot be completed." });
     const today = dateKeyInTimezone(settings?.timezone || "Asia/Kolkata");
     const dateKey = dateValue.toISOString().slice(0, 10);
-    const yesterdayDate = new Date(`${today}T00:00:00.000Z`);
-    yesterdayDate.setUTCDate(yesterdayDate.getUTCDate() - 1);
-    const yesterday = yesterdayDate.toISOString().slice(0, 10);
     if (dateKey > today) return res.status(400).json({ message: "Future dates cannot be completed." });
-    if (dateKey < yesterday) return res.status(400).json({ message: "Previous-day completion updates are available for yesterday only." });
     if (!isHabitScheduledOn(habit, dateValue)) {
       return res.status(400).json({ message: "This habit is not scheduled for the selected date." });
     }
@@ -164,10 +160,20 @@ export async function updateCompletion(req, res, next) {
     if (typeof completed !== "boolean") {
       return res.status(400).json({ message: "completed must be a boolean." });
     }
+    const settings = await prisma.userSettings.findUnique({ where: { userId: req.user.id }, select: { timezone: true } });
+    const today = dateKeyInTimezone(settings?.timezone || "Asia/Kolkata");
+    const yesterdayDate = new Date(today + "T00:00:00.000Z");
+    yesterdayDate.setUTCDate(yesterdayDate.getUTCDate() - 1);
+    const yesterday = yesterdayDate.toISOString().slice(0, 10);
+    const withinEditWindow = (recordDate) => {
+      const key = recordDate.toISOString().slice(0, 10);
+      return key === today || key === yesterday;
+    };
     let record = await prisma.habitCompletion.findFirst({
       where: { id: req.params.id, userId: req.user.id, habit: { userId: req.user.id } },
     });
     if (record) {
+      if (!withinEditWindow(record.date)) return res.status(400).json({ message: "Completion edits are available for today and yesterday only." });
       const updated = await prisma.habitCompletion.update({
         where: { id: record.id },
         data: { completed, completedAt: completed ? new Date() : null },
@@ -184,6 +190,7 @@ export async function updateCompletion(req, res, next) {
     if (!record) {
       return res.status(404).json({ message: "Completion record was not found." });
     }
+    if (!withinEditWindow(record.date)) return res.status(400).json({ message: "Completion edits are available for today and yesterday only." });
     const updated = await prisma.subHabitCompletion.update({
       where: { id: record.id },
       data: { completed, completedAt: completed ? new Date() : null },
