@@ -51,7 +51,6 @@ export default function Dashboard() {
     deleteHabit,
     toggleHabit,
     toggleSubtask,
-    pendingCompletions,
   } = useApp();
   const [modalOpen, setModalOpen] = useState(false);
   const [editingHabit, setEditingHabit] = useState(null);
@@ -192,7 +191,7 @@ export default function Dashboard() {
                       <input
                         type="checkbox"
                         checked={isComplete}
-                        disabled={dueSubtasks.length > 0 || pendingCompletions.has(habit.id)}
+                        disabled={dueSubtasks.length > 0}
                         onChange={() => void toggleHabit(habit.id, today).catch((requestError) => setError(requestError.message))}
                       />
                       <span>
@@ -218,7 +217,7 @@ export default function Dashboard() {
                               <strong className={subtask.done?"task-done":""}>{subtask.name}</strong>
                               <small>{exerciseLabel(subtask.exercise||initialExercise(subtask.name))}</small>
                             </div>
-                            <button type="button" className="secondary-button" disabled={pendingCompletions.has(habit.id)}
+                            <button type="button" className="secondary-button"
                               onClick={()=>subtask.done
                                 ?void toggleSubtask(habit.id,subtask.id).catch(e=>setError(e.message))
                                 :setActiveExercise({habit,subtask})}>{subtask.done?"Undo":"Start / resume"}</button>
@@ -226,7 +225,7 @@ export default function Dashboard() {
                             <input
                               type="checkbox"
                               checked={subtask.done}
-                              disabled={pendingCompletions.has(habit.id)}
+
                               onChange={() => void toggleSubtask(habit.id, subtask.id).catch((requestError) => setError(requestError.message))}
                             />
                             <span className={subtask.done ? "task-done" : ""}>
@@ -277,7 +276,7 @@ export default function Dashboard() {
       />
       {activeExercise&&<ExerciseRunner key={activeExercise.subtask.id} {...activeExercise} date={today}
         onClose={()=>setActiveExercise(null)}
-        onComplete={()=>toggleSubtask(activeExercise.habit.id,activeExercise.subtask.id,today)}/>}
+        onComplete={()=>{void toggleSubtask(activeExercise.habit.id,activeExercise.subtask.id,today).catch(e=>setError(e.message));}}/>}
       <ConfirmDialog
         open={Boolean(deleteTarget)}
         title="Delete this habit?"

@@ -1,4 +1,4 @@
-import { acquireCompletion } from "../services/completionGate";
+import { createCompletionWriter } from "../services/completionWriter";
 import {
   createContext,
   useCallback,
@@ -206,8 +206,8 @@ export function AppProvider({ children }) {
   const [authError, setAuthError] = useState("");
   const validationRef = useRef(null);
   const habitsRef = useRef(authenticatedHabits);
-  const completionInFlightRef = useRef(new Set());
-  const [pendingCompletions, setPendingCompletions] = useState(new Set());
+  const completionWriter = useRef(null);
+  if (!completionWriter.current) completionWriter.current = createCompletionWriter();
   const deleteInFlightRef = useRef(new Map());
   const deletedHabitIdsRef = useRef(new Set());
   const googleLoginInFlightRef = useRef(null);
@@ -370,8 +370,8 @@ export function AppProvider({ children }) {
     const data = await apiRequest("/auth/login", {
       method: "POST",
       body: JSON.stringify({ email, password }),
-      timeout: 30000,
-      retries: 2,
+      timeout: 15000,
+      retries: 0,
     });
     localStorage.setItem(authTokenKey, data.token);
     setToken(data.token);
@@ -392,8 +392,8 @@ export function AppProvider({ children }) {
       const data = await apiRequest("/auth/google", {
         method: "POST",
         body: JSON.stringify({ credential }),
-        timeout: 30000,
-        retries: 2,
+        timeout: 15000,
+        retries: 0,
       });
       localStorage.setItem(authTokenKey, data.token);
       setToken(data.token);
@@ -422,7 +422,7 @@ export function AppProvider({ children }) {
     const data = await apiRequest("/auth/register", {
       method: "POST",
       body: JSON.stringify({ name, email, password }),
-      timeout: 30000,
+      timeout: 20000,
     });
     localStorage.setItem(authTokenKey, data.token);
     setToken(data.token);
@@ -430,6 +430,12 @@ export function AppProvider({ children }) {
     setIsGuest(false);
     setAuthStatus("authenticated");
   }, [saveUser]);
+
+  useEffect(() => {
+    if (apiAvailable() && !token) {
+      void apiRequest("/health", { timeout: 12000, retries: 0 }).catch(() => {});
+    }
+  }, [token]);
 
   useEffect(() => {
     if (!apiAvailable()) {
@@ -650,159 +656,48 @@ export function AppProvider({ children }) {
     }
   }, [token, setCurrentHabits]);
 
-  const performToggleHabit = useCallback(async (id, date = todayKey()) => {
-    const current = habitsRef.current;
-    const target = current.find((habit) => habit.id === id);
-    if (!target) return;
-    if (target.subtasks?.some((subtask) => subHabitScheduledOn(subtask, date))) return;
-    const previous = Boolean((target.completions || {})[date]);
-    const completed = !previous;
-    const optimistic = current.map((habit) =>
-      habit.id === id
-        ? {
-            ...habit,
-            completions: { ...(habit.completions || {}), [date]: completed },
-          }
-        : habit,
-    );
-    habitsRef.current = optimistic;
-    setCurrentHabits(optimistic);
-    if (apiAvailable() && token) {
-      try {
-        await apiRequest("/completions", {
-          method: "POST",
-          body: JSON.stringify({ habitId: id, date, completed }),
-          timeout: 10000,
-        });
-      } catch (error) {
-        setCurrentHabits((latest) => {
-          const rolledBack = latest.map((habit) =>
-            habit.id === id && Boolean(habit.completions?.[date]) === completed
-              ? {
-                  ...habit,
-                  completions: { ...(habit.completions || {}), [date]: previous },
-                }
-              : habit,
-          );
-          habitsRef.current = rolledBack;
-          return rolledBack;
-        });
-        throw error;
-      }
-    }
-  }, [token, todayKey, setCurrentHabits]);
-
-  const performToggleSubtask = useCallback(async (habitId, subtaskId, date = todayKey()) => {
-    const current = habitsRef.current;
-    const targetHabit = current.find((item) => item.id === habitId);
-    const targetSubtask = targetHabit?.subtasks.find((item) => item.id === subtaskId);
-    if (!targetHabit || !targetSubtask) return;
-    const previous = Boolean(
-      targetSubtask.completions?.[date] ?? targetSubtask.done,
-    );
-    const completed = !previous;
-    const optimistic = current.map((habit) => {
+  const setLocalCompletion = useCallback((habitId, subId, date, completed) => {
+    const today = todayKey();
+    const next = habitsRef.current.map(habit => {
       if (habit.id !== habitId) return habit;
-      const updatedHabit = {
-        ...habit,
-        subtasks: habit.subtasks.map((subtask) =>
-          subtask.id === subtaskId
-            ? {
-                ...subtask,
-                done: date === todayKey() ? completed : subtask.done,
-                completions: { ...subtask.completions, [date]: completed },
-              }
-            : subtask,
-        ),
-      };
-      return {
-        ...updatedHabit,
-        completions: deriveParentCompletions(
-          updatedHabit,
-          date,
-          todayKey(),
-        ),
-      };
+      if (!subId) return { ...habit, completions: { ...habit.completions, [date]: completed } };
+      const updated = { ...habit, subtasks: habit.subtasks.map(sub => sub.id !== subId ? sub : {
+        ...sub, done: date === today ? completed : sub.done,
+        completions: { ...sub.completions, [date]: completed },
+      }) };
+      return { ...updated, completions: deriveParentCompletions(updated, date, today) };
     });
-    habitsRef.current = optimistic;
-    setCurrentHabits(optimistic);
-    if (apiAvailable() && token) {
-      try {
-        await apiRequest("/completions", {
-          method: "POST",
-          body: JSON.stringify({
-            habitId,
-            subHabitId: subtaskId,
-            date,
-            completed,
-          }),
-          timeout: 10000,
-        });
-      } catch (error) {
-        setCurrentHabits((latest) => {
-          const rolledBack = latest.map((habit) => {
-            if (habit.id !== habitId) return habit;
-            const restoredHabit = {
-              ...habit,
-              subtasks: habit.subtasks.map((subtask) =>
-                subtask.id === subtaskId &&
-                Boolean(subtask.completions?.[date]) === completed
-                  ? {
-                      ...subtask,
-                      done: date === todayKey() ? previous : subtask.done,
-                      completions: {
-                        ...subtask.completions,
-                        [date]: previous,
-                      },
-                    }
-                  : subtask,
-              ),
-            };
-            return {
-              ...restoredHabit,
-              completions: deriveParentCompletions(
-                restoredHabit,
-                date,
-                todayKey(),
-              ),
-            };
-          });
-          habitsRef.current = rolledBack;
-          return rolledBack;
-        });
-        throw error;
-      }
-    }
-  }, [token, todayKey, setCurrentHabits]);
+    habitsRef.current = next;
+    setCurrentHabits(next);
+  }, [todayKey, setCurrentHabits]);
 
-  const runCompletion = useCallback(async (habitId, action) => {
-    if (!acquireCompletion(completionInFlightRef.current, habitId)) return;
-    setPendingCompletions(new Set(completionInFlightRef.current));
-    try {
-      await action();
-    } catch (error) {
-      if (apiAvailable() && token && !isGuest) {
-        try {
-          const { habit } = await apiRequest(`/habits/${habitId}`);
-          const normalized = normalizeHabit(habit, todayKey());
-          setCurrentHabits((latest) => latest.map((item) => item.id === habitId ? normalized : item));
-        } catch {
-          throw new Error("Completion could not be confirmed. Refresh your habits to check the saved state.");
-        }
-      }
-      throw error;
-    } finally {
-      completionInFlightRef.current.delete(habitId);
-      setPendingCompletions(new Set(completionInFlightRef.current));
-    }
-  }, [token, isGuest, todayKey, setCurrentHabits]);
-
-  const toggleHabit = useCallback((id, date) =>
-    runCompletion(id, () => performToggleHabit(id, date)),
-  [runCompletion, performToggleHabit]);
-  const toggleSubtask = useCallback((habitId, subtaskId, date) =>
-    runCompletion(habitId, () => performToggleSubtask(habitId, subtaskId, date)),
-  [runCompletion, performToggleSubtask]);
+  const toggleCompletion = useCallback((habitId, subId, date = todayKey()) => {
+    const habit = habitsRef.current.find(item => item.id === habitId);
+    if (!habit) return Promise.resolve();
+    const sub = subId && habit.subtasks.find(item => item.id === subId);
+    if (subId && !sub) return Promise.resolve();
+    if (!subId && habit.subtasks?.some(item => subHabitScheduledOn(item, date))) return Promise.resolve();
+    const previous = subId
+      ? Boolean(sub.completions?.[date] ?? (date === todayKey() && sub.done))
+      : Boolean(habit.completions?.[date]);
+    const desired = !previous;
+    setLocalCompletion(habitId, subId, date, desired);
+    if (!apiAvailable() || !token || isGuest) return Promise.resolve();
+    const key = JSON.stringify([token, habitId, subId || null, date]);
+    return completionWriter.current(key, previous, desired, {
+      save: completed => apiRequest("/completions", { method: "POST", timeout: 8000,
+        body: JSON.stringify({ habitId, ...(subId ? { subHabitId: subId } : {}), date, completed }) }),
+      read: async () => {
+        const { habit: raw } = await apiRequest("/habits/" + habitId, { timeout: 5000, retries: 0 });
+        const saved = normalizeHabit(raw, todayKey());
+        return subId ? Boolean(saved.subtasks.find(item => item.id === subId)?.completions?.[date])
+          : Boolean(saved.completions?.[date]);
+      },
+      restore: value => setLocalCompletion(habitId, subId, date, value),
+    });
+  }, [todayKey, token, isGuest, setLocalCompletion]);
+  const toggleHabit = useCallback((id, date) => toggleCompletion(id, null, date), [toggleCompletion]);
+  const toggleSubtask = useCallback((id, sub, date) => toggleCompletion(id, sub, date), [toggleCompletion]);
 
   const authPending = authStatus === "loading";
   const authReady = authStatus !== "loading";
@@ -833,7 +728,6 @@ export function AppProvider({ children }) {
       deleteHabit,
       toggleHabit,
       toggleSubtask,
-      pendingCompletions,
       todayKey,
     }),
     [
@@ -861,7 +755,6 @@ export function AppProvider({ children }) {
       deleteHabit,
       toggleHabit,
       toggleSubtask,
-      pendingCompletions,
       todayKey,
     ],
   );
