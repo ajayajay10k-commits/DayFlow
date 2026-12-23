@@ -218,11 +218,7 @@ export default function Dashboard() {
                               <strong className={subtask.done?"task-done":""}>{subtask.name}</strong>
                               <small>{exerciseLabel(subtask.exercise||initialExercise(subtask.name))}</small>
                             </div>
-<<<<<<< HEAD
-                            <button type="button" className="secondary-button" disabled={pendingCompletions.has(habit.id + ":" + subtask.id)}
-=======
                             <button type="button" className="secondary-button"
->>>>>>> 5a0bbe9ff8e776d157a1c8fca5c8558316772835
                               onClick={()=>subtask.done
                                 ?void toggleSubtask(habit.id,subtask.id).catch(e=>setError(e.message))
                                 :setActiveExercise({habit,subtask})}>{subtask.done?"Undo":"Start / resume"}</button>
@@ -230,11 +226,7 @@ export default function Dashboard() {
                             <input
                               type="checkbox"
                               checked={subtask.done}
-<<<<<<< HEAD
-                              disabled={pendingCompletions.has(habit.id + ":" + subtask.id)}
-=======
 
->>>>>>> 5a0bbe9ff8e776d157a1c8fca5c8558316772835
                               onChange={() => void toggleSubtask(habit.id, subtask.id).catch((requestError) => setError(requestError.message))}
                             />
                             <span className={subtask.done ? "task-done" : ""}>
@@ -285,11 +277,7 @@ export default function Dashboard() {
       /></Suspense>}
       {activeExercise&&<Suspense fallback={<p role="status">Loading exercise…</p>}><ExerciseRunner key={activeExercise.subtask.id} {...activeExercise} date={today}
         onClose={()=>setActiveExercise(null)}
-<<<<<<< HEAD
-        onComplete={()=>toggleSubtask(activeExercise.habit.id,activeExercise.subtask.id,today)}/></Suspense>}
-=======
-        onComplete={()=>{void toggleSubtask(activeExercise.habit.id,activeExercise.subtask.id,today).catch(e=>setError(e.message));}}/>}
->>>>>>> 5a0bbe9ff8e776d157a1c8fca5c8558316772835
+        onComplete={()=>{void toggleSubtask(activeExercise.habit.id,activeExercise.subtask.id,today).catch(e=>setError(e.message));}}/></Suspense>}
       <ConfirmDialog
         open={Boolean(deleteTarget)}
         title="Delete this habit?"

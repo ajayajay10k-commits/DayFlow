@@ -10,12 +10,8 @@ const dateKey = (date) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
 export default function Calendar() {
-<<<<<<< HEAD
-  const { habits, toggleHabit, toggleSubtask, todayKey, settings, pendingCompletions } = useApp();
+  const { habits, toggleHabit, toggleSubtask, todayKey, settings } = useApp();
   const [params] = useSearchParams();
-=======
-  const { habits, toggleHabit, todayKey, settings } = useApp();
->>>>>>> 5a0bbe9ff8e776d157a1c8fca5c8558316772835
   const today = todayKey();
   const requested = params.get("date");
   const selectedRequest = requested && /^\d{4}-\d{2}-\d{2}$/.test(requested) &&
@@ -139,7 +135,6 @@ export default function Calendar() {
                     const done = Boolean(sub.completions?.[selectedKey] ?? (selectedKey === today && sub.done));
                     return <label className="subtask" key={sub.id}>
                       <input type="checkbox" checked={done}
-                        disabled={pendingCompletions.has(habit.id + ":" + sub.id)}
                         onChange={() => { setError(""); void toggleSubtask(habit.id, sub.id, selectedKey).catch(e => setError(e.message)); }} />
                       <span className={done ? "task-done" : ""}>{sub.name}</span>
                     </label>;

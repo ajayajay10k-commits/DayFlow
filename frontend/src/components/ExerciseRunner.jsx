@@ -97,12 +97,8 @@ export default function ExerciseRunner({habit,subtask,date,onClose,onComplete}) 
           :`${step.reps} / ${config.reps*(config.perSide?2:1)} reps`}</div>
         {step.phase==="work"&&config.perSide&&<p>{(config.mode==="time"?step.remaining>config.seconds:step.reps<config.reps)?"First side":"Second side"} · {config.mode==="time"?config.seconds+" seconds":config.reps+" reps"} per side</p>}
         <div className="exercise-actions">
-<<<<<<< HEAD
-          <button className="primary-button" onClick={()=>{unlockTimerSound();setRunning(v=>!v);}}>{running?"Pause":
-=======
           <button className="secondary-button" type="button" onClick={()=>setSoundEnabled(v=>!v)}>{soundEnabled?"Sound on":"Sound off"}</button>
           <button className="primary-button" onClick={()=>{if(!running)playCue();setRunning(v=>!v);}}>{running?"Pause":
->>>>>>> 5a0bbe9ff8e776d157a1c8fca5c8558316772835
             step.phase==="work"&&step.reps===0&&(config.mode==="reps"||step.remaining===config.seconds)?"Start":"Resume"}</button>
           {step.phase==="work"&&config.mode==="reps"&&<button className="secondary-button" disabled={!running} onClick={()=>{
             const p=current.current,n=p.reps+1;

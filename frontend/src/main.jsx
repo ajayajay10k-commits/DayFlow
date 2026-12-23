@@ -3,17 +3,15 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 import Home from "./pages/Home";
-<<<<<<< HEAD
 import { lazy, Suspense } from "react";
-=======
-import AppRuntime from "./AppRuntime";
->>>>>>> 5a0bbe9ff8e776d157a1c8fca5c8558316772835
 import LoadErrorBoundary from "./components/LoadErrorBoundary";
 import "./styles/global.css";
 
+const AppRuntime = lazy(() => import("./AppRuntime"));
+
 function Site() {
   const { pathname } = useLocation();
-  return pathname === "/" ? <Home /> : <AppRuntime />;
+  return pathname === "/" ? <Home /> : <Suspense fallback={<p role="status">Loading DayFlow…</p>}><AppRuntime /></Suspense>;
 }
 
 const root = document.getElementById("root");
