@@ -5,6 +5,11 @@ import { builtInFitnessHabits as legacyHabits } from "./legacyFitnessHabits.js";
 export const workoutSchedule = Object.freeze({ 0: null, 1: 1, 2: 2, 3: null, 4: 3, 5: null, 6: 4 });
 export const postureSchedule = Object.freeze({ 0: 3, 1: null, 2: null, 3: 1, 4: null, 5: 2, 6: null });
 
+export function findRoutineByName(habits, name) {
+  const normalize = value => String(value || "").trim().toLowerCase();
+  return habits.find(habit => normalize(habit.name) === normalize(name));
+}
+
 // Name, sets, reps (or seconds for timed work), target type, each side.
 const workout = [
   ["Push-ups", 3, 8], ["Close-grip push-ups", 2, 6],

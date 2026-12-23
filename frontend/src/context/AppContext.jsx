@@ -11,7 +11,7 @@ import {
 import { apiAvailable, apiRequest } from "../services/api";
 import { subHabitScheduledOn } from "../services/subHabitSchedule";
 import { readExercise } from "../services/exerciseHabit";
-import { builtInFitnessHabits, isUnusedLegacyRoutine } from "../services/builtInFitnessHabits";
+import { builtInFitnessHabits, findRoutineByName, isUnusedLegacyRoutine } from "../services/builtInFitnessHabits";
 
 const AppContext = createContext(null);
 
@@ -605,8 +605,19 @@ export function AppProvider({ children }) {
     fitnessSeededRef.current = key;
     const routines = builtInFitnessHabits();
     const jobs = routines.map(routine => {
-      const existing = habitsRef.current.find(habit => habit.name === routine.name);
-      if (!existing) return createHabit(routine);
+      const existing = findRoutineByName(habitsRef.current, routine.name);
+      if (!existing) return createHabit(routine).catch(async error => {
+        if (error.status !== 409 || !apiAvailable()) throw error;
+        // Another tab or an earlier session may already have created this routine.
+        const { habits: saved } = await apiRequest("/habits");
+        const match = findRoutineByName(saved, routine.name);
+        if (!match) throw error;
+        const normalized = normalizeHabit(match, todayKey());
+        const merge = current => current.some(item => item.id === normalized.id)
+          ? current : [...current, normalized];
+        habitsRef.current = merge(habitsRef.current);
+        setCurrentHabits(merge);
+      });
       if (!isUnusedLegacyRoutine(existing)) return Promise.resolve();
       const used = new Set();
       const subtasks = routine.subtasks.map(sub => {
@@ -623,7 +634,7 @@ export function AppProvider({ children }) {
       fitnessSeededRef.current = false;
       console.error("Could not initialize fitness defaults", error);
     });
-  }, [authStatus, isGuest, user?.id, createHabit, updateHabit]);
+  }, [authStatus, isGuest, user?.id, createHabit, updateHabit, todayKey, setCurrentHabits]);
 
   const deleteHabit = useCallback(async (id) => {
     if (deleteInFlightRef.current.has(id)) {

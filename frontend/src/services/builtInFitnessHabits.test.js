@@ -1,8 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { builtInFitnessHabits, workoutSchedule, postureSchedule, isUnusedLegacyRoutine } from "./builtInFitnessHabits.js";
+import { builtInFitnessHabits, workoutSchedule, postureSchedule, isUnusedLegacyRoutine, findRoutineByName } from "./builtInFitnessHabits.js";
 import { builtInFitnessHabits as legacy } from "./legacyFitnessHabits.js";
 import { readExercise, exerciseLabel } from "./exerciseHabit.js";
+
+test("existing routine names are matched without case or surrounding spaces", () => {
+  const habit = { id: "existing", name: " workout " };
+  assert.equal(findRoutineByName([habit], "Workout"), habit);
+  assert.equal(findRoutineByName([habit], "Posture"), undefined);
+});
 
 test("four strength days and three separate posture days", () => {
   const [workout, posture] = builtInFitnessHabits();
