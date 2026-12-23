@@ -37,6 +37,7 @@ export async function listCompletions(req, res, next) {
 export async function setHabitCompletion(req, res, next) {
   try {
     const { habitId, date, subHabitId, completed = true } = req.body;
+<<<<<<< HEAD
     const completion = await setCompletion({
       userId: req.user.id, habitId, date, subHabitId, completed, requestId: req.id,
     });
@@ -44,6 +45,11 @@ export async function setHabitCompletion(req, res, next) {
   } catch (error) {
     next(error);
   }
+=======
+    const completion = await setCompletion({ userId: req.user.id, habitId, date, subHabitId, completed, requestId: req.id });
+    return res.status(200).json({ completion });
+  } catch (error) { next(error); }
+>>>>>>> 5a0bbe9ff8e776d157a1c8fca5c8558316772835
 }
 export async function updateCompletion(req, res, next) {
   try {

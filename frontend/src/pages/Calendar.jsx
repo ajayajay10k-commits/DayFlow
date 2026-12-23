@@ -10,8 +10,12 @@ const dateKey = (date) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
 export default function Calendar() {
+<<<<<<< HEAD
   const { habits, toggleHabit, toggleSubtask, todayKey, settings, pendingCompletions } = useApp();
   const [params] = useSearchParams();
+=======
+  const { habits, toggleHabit, todayKey, settings } = useApp();
+>>>>>>> 5a0bbe9ff8e776d157a1c8fca5c8558316772835
   const today = todayKey();
   const requested = params.get("date");
   const selectedRequest = requested && /^\d{4}-\d{2}-\d{2}$/.test(requested) &&
@@ -146,7 +150,7 @@ export default function Calendar() {
                   className={`calendar-habit-row ${habit.complete ? "complete" : ""}`}
                   key={habit.id}
                   onClick={() => void toggleHabit(habit.id, selectedKey).catch((requestError) => setError(requestError.message))}
-                  disabled={selectedKey > today || pendingCompletions.has(habit.id)}
+                  disabled={selectedKey > today}
                 >
                   <span>{habit.icon}</span>
                   <strong>{habit.name}</strong>

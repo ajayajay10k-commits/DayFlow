@@ -24,6 +24,26 @@ export default function ExerciseRunner({habit,subtask,date,onClose,onComplete}) 
     } catch {return newExerciseStep(config);}
   });
   const [running,setRunning]=useState(false),[saving,setSaving]=useState(false),[error,setError]=useState("");
+  const [soundEnabled,setSoundEnabled]=useState(true);
+  const audioContextRef=useRef(null);
+  const playCue=()=>{
+    if(!soundEnabled)return;
+    try {
+      const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+      if(!AudioContextClass)return;
+      const context=audioContextRef.current||new AudioContextClass();
+      audioContextRef.current=context;
+      if(context.state==="suspended")void context.resume();
+      const oscillator=context.createOscillator(),gain=context.createGain();
+      oscillator.type="sine";oscillator.frequency.value=880;
+      gain.gain.setValueAtTime(0.0001,context.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.14,context.currentTime+0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001,context.currentTime+0.22);
+      oscillator.connect(gain);gain.connect(context.destination);
+      oscillator.start();oscillator.stop(context.currentTime+0.24);
+    } catch {}
+  };
+  const cueRef=useRef(playCue);cueRef.current=playCue;
   const current=useRef(step);
   current.current=step;
   const motion=findFitnessExercise(subtask.name)?.motion;
@@ -40,6 +60,7 @@ export default function ExerciseRunner({habit,subtask,date,onClose,onComplete}) 
       if(remaining===p.remaining)return;
       timerSound(p.remaining,remaining);
       if(remaining===0) {
+        cueRef.current();
         const next=finishExerciseSet({...p,remaining:0},config);
         change(next);
         if(next.phase==="complete"||(next.phase==="work"&&config.mode==="reps"))setRunning(false);
@@ -73,13 +94,19 @@ export default function ExerciseRunner({habit,subtask,date,onClose,onComplete}) 
         <p role="status">{step.phase==="rest"?"Rest":`Set ${step.set} of ${config.sets}`}</p>
         <div className="exercise-clock">{step.phase==="rest"||config.mode==="time"
           ?`${Math.floor(step.remaining/60)}:${String(step.remaining%60).padStart(2,"0")}`
-          :`${step.reps} / ${config.reps} reps`}</div>
+          :`${step.reps} / ${config.reps*(config.perSide?2:1)} reps`}</div>
+        {step.phase==="work"&&config.perSide&&<p>{(config.mode==="time"?step.remaining>config.seconds:step.reps<config.reps)?"First side":"Second side"} · {config.mode==="time"?config.seconds+" seconds":config.reps+" reps"} per side</p>}
         <div className="exercise-actions">
+<<<<<<< HEAD
           <button className="primary-button" onClick={()=>{unlockTimerSound();setRunning(v=>!v);}}>{running?"Pause":
+=======
+          <button className="secondary-button" type="button" onClick={()=>setSoundEnabled(v=>!v)}>{soundEnabled?"Sound on":"Sound off"}</button>
+          <button className="primary-button" onClick={()=>{if(!running)playCue();setRunning(v=>!v);}}>{running?"Pause":
+>>>>>>> 5a0bbe9ff8e776d157a1c8fca5c8558316772835
             step.phase==="work"&&step.reps===0&&(config.mode==="reps"||step.remaining===config.seconds)?"Start":"Resume"}</button>
           {step.phase==="work"&&config.mode==="reps"&&<button className="secondary-button" disabled={!running} onClick={()=>{
             const p=current.current,n=p.reps+1;
-            if(n>=config.reps)advance();else change({...p,reps:n});
+            if(n>=config.reps*(config.perSide?2:1))advance();else change({...p,reps:n});
           }}>+ Rep</button>}
           <button className="secondary-button" onClick={advance}>{step.phase==="rest"?"Skip rest":"Finish set"}</button>
           <button className="secondary-button" onClick={()=>{setRunning(false);change(newExerciseStep(config));}}>Restart</button>

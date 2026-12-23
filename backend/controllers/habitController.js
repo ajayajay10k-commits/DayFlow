@@ -36,6 +36,7 @@ function subtaskInput(body) {
       }
       ids.add(subtask.id);
     }
+    if (subtask.description !== undefined && typeof subtask.description !== "string") return { error: "Sub-habit description must be a string." };
     const schedule = subHabitScheduleInput(subtask);
     if (schedule.error) return { error: `subtasks[${index}]: ${schedule.error}` };
     if(subtask.description!==undefined && (typeof subtask.description!=="string" || subtask.description.length>500)) {
@@ -44,7 +45,11 @@ function subtaskInput(body) {
     subtasks.push({
       id: subtask.id,
       name: subtask.name.trim(),
+<<<<<<< HEAD
       description: subtask.description || "",
+=======
+      ...(subtask.description === undefined ? {} : { description: subtask.description.slice(0, 240) }),
+>>>>>>> 5a0bbe9ff8e776d157a1c8fca5c8558316772835
       ...schedule.data,
       sortOrder: index,
     });
@@ -221,9 +226,15 @@ export async function createHabit(req, res, next) {
         reminderTime,
         enabled: body.enabled ?? true,
         subHabits: {
+<<<<<<< HEAD
           create: subtasks.subtasks.map(({ name: subtaskName, description, customDate, schedule, scheduleDays, sortOrder }) => ({
             name: subtaskName,
             description,
+=======
+          create: subtasks.subtasks.map(({ name: subtaskName, description: subtaskDescription, customDate, schedule, scheduleDays, sortOrder }) => ({
+            name: subtaskName,
+            description: subtaskDescription || "",
+>>>>>>> 5a0bbe9ff8e776d157a1c8fca5c8558316772835
             customDate,
             schedule,
             scheduleDays,
@@ -393,7 +404,11 @@ export async function updateHabit(req, res, next) {
                 where: { id: subtask.id },
                 data: {
                   name: subtask.name,
+<<<<<<< HEAD
                     description: subtask.description,
+=======
+                  ...(subtask.description === undefined ? {} : { description: subtask.description }),
+>>>>>>> 5a0bbe9ff8e776d157a1c8fca5c8558316772835
                   customDate: subtask.customDate,
                   schedule: subtask.schedule,
                   scheduleDays: subtask.scheduleDays,
@@ -405,7 +420,11 @@ export async function updateHabit(req, res, next) {
                 data: {
                   habitId: existing.id,
                   name: subtask.name,
+<<<<<<< HEAD
                     description: subtask.description,
+=======
+                  ...(subtask.description === undefined ? {} : { description: subtask.description }),
+>>>>>>> 5a0bbe9ff8e776d157a1c8fca5c8558316772835
                   customDate: subtask.customDate,
                   schedule: subtask.schedule,
                   scheduleDays: subtask.scheduleDays,

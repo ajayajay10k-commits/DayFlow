@@ -1,4 +1,4 @@
-import { acquireCompletion } from "../services/completionGate";
+import { createCompletionWriter } from "../services/completionWriter";
 import {
   createContext,
   useCallback,
@@ -11,6 +11,7 @@ import {
 import { apiAvailable, apiRequest } from "../services/api";
 import { subHabitScheduledOn } from "../services/subHabitSchedule";
 import { readExercise } from "../services/exerciseHabit";
+import { builtInFitnessHabits, isUnusedLegacyRoutine } from "../services/builtInFitnessHabits";
 
 const AppContext = createContext(null);
 
@@ -206,8 +207,8 @@ export function AppProvider({ children }) {
   const [authError, setAuthError] = useState("");
   const validationRef = useRef(null);
   const habitsRef = useRef(authenticatedHabits);
-  const completionInFlightRef = useRef(new Set());
-  const [pendingCompletions, setPendingCompletions] = useState(new Set());
+  const completionWriter = useRef(null);
+  if (!completionWriter.current) completionWriter.current = createCompletionWriter();
   const deleteInFlightRef = useRef(new Map());
   const deletedHabitIdsRef = useRef(new Set());
   const googleLoginInFlightRef = useRef(null);
@@ -223,6 +224,8 @@ export function AppProvider({ children }) {
   });
 
   const habits = isGuest ? guestHabits : authenticatedHabits;
+  const fitnessSeededRef = useRef(false);
+
   const setCurrentHabits = useCallback(
     (updater) => {
       if (isGuest) setGuestHabits(updater);
@@ -368,8 +371,8 @@ export function AppProvider({ children }) {
     const data = await apiRequest("/auth/login", {
       method: "POST",
       body: JSON.stringify({ email, password }),
-      timeout: 30000,
-      retries: 2,
+      timeout: 15000,
+      retries: 0,
     });
     localStorage.setItem(authTokenKey, data.token);
     setToken(data.token);
@@ -390,8 +393,8 @@ export function AppProvider({ children }) {
       const data = await apiRequest("/auth/google", {
         method: "POST",
         body: JSON.stringify({ credential }),
-        timeout: 30000,
-        retries: 2,
+        timeout: 15000,
+        retries: 0,
       });
       localStorage.setItem(authTokenKey, data.token);
       setToken(data.token);
@@ -420,7 +423,7 @@ export function AppProvider({ children }) {
     const data = await apiRequest("/auth/register", {
       method: "POST",
       body: JSON.stringify({ name, email, password }),
-      timeout: 30000,
+      timeout: 20000,
     });
     localStorage.setItem(authTokenKey, data.token);
     setToken(data.token);
@@ -428,6 +431,12 @@ export function AppProvider({ children }) {
     setIsGuest(false);
     setAuthStatus("authenticated");
   }, [saveUser]);
+
+  useEffect(() => {
+    if (apiAvailable() && !token) {
+      void apiRequest("/health", { timeout: 12000, retries: 0 }).catch(() => {});
+    }
+  }, [token]);
 
   useEffect(() => {
     if (!apiAvailable()) {
@@ -454,8 +463,8 @@ export function AppProvider({ children }) {
       validationRef.current = {
         token,
         promise: apiRequest("/auth/bootstrap", {
-          timeout: 30000,
-          retries: 2,
+          timeout: 8000,
+          retries: 0,
         }),
       };
     }
@@ -496,76 +505,117 @@ export function AppProvider({ children }) {
   }, [token, saveUser]);
 
   const createHabit = useCallback(async (habit) => {
-    if (apiAvailable() && token) {
-      const data = await apiRequest("/habits", {
-        method: "POST",
-        body: JSON.stringify(habit),
-      });
-      setCurrentHabits((current) =>
-        [...current, normalizeHabit(data.habit, todayKey())],
-      );
-      return;
-    }
-    setCurrentHabits((current) => [
-      ...current,
-      {
-        ...habit,
-        id: crypto.randomUUID(),
-        enabled: habit.enabled !== false,
-        subtasks: (habit.subtasks || []).map((subtask) => ({
-            ...subtask,
-          id: crypto.randomUUID(),
-          name: subtask.name,
-            exercise:readExercise(subtask.description),
-          customDate: subtask.customDate || "",
-          schedule: subtask.schedule || (subtask.customDate ? "Custom" : "Daily"),
-          scheduleDays: subtask.scheduleDays || [],
-          done: false,
-        })),
+    const optimisticId = crypto.randomUUID();
+    const optimisticHabit = {
+      ...habit,
+      id: optimisticId,
+      enabled: habit.enabled !== false,
+      subtasks: (habit.subtasks || []).map((subtask) => ({
+        ...subtask,
+        id: subtask.id || crypto.randomUUID(),
+        name: subtask.name,
+        exercise: readExercise(subtask.description),
+        customDate: subtask.customDate || "",
+        schedule: subtask.schedule || (subtask.customDate ? "Custom" : "Daily"),
+        scheduleDays: subtask.scheduleDays || [],
+        done: false,
         completions: {},
-      },
-    ]);
+      })),
+      completions: {},
+    };
+    habitsRef.current = [...habitsRef.current, optimisticHabit];
+    setCurrentHabits((current) => [...current, optimisticHabit]);
+    if (apiAvailable() && token) {
+      try {
+        const data = await apiRequest("/habits", {
+          method: "POST",
+          body: JSON.stringify(habit),
+        });
+        const saved = normalizeHabit(data.habit, todayKey());
+        habitsRef.current = habitsRef.current.map((item) => item.id === optimisticId ? saved : item);
+        setCurrentHabits((current) => current.map((item) => item.id === optimisticId ? saved : item));
+        return saved;
+      } catch (error) {
+        habitsRef.current = habitsRef.current.filter((item) => item.id !== optimisticId);
+        setCurrentHabits((current) => current.filter((item) => item.id !== optimisticId));
+        throw error;
+      }
+    }
+    return optimisticHabit;
   }, [token, todayKey, setCurrentHabits]);
 
+
   const updateHabit = useCallback(async (id, updates) => {
+    const previous = habitsRef.current.find((habit) => habit.id === id);
+    if (!previous) return;
+    const updatedHabit = {
+      ...previous,
+      ...updates,
+      subtasks: updates.subtasks
+        ? updates.subtasks.map((subtask) => {
+            const old = previous.subtasks.find((item) => item.id === subtask.id);
+            return {
+              ...subtask,
+              exercise: readExercise(subtask.description),
+              id: subtask.id || crypto.randomUUID(),
+              customDate: subtask.customDate || "",
+              done: old?.done || subtask.done || false,
+              completions: old?.completions || {},
+            };
+          })
+        : previous.subtasks,
+    };
+    const today = todayKey();
+    const optimistic = { ...updatedHabit, completions: deriveParentCompletions(updatedHabit, today, today) };
+    habitsRef.current = habitsRef.current.map((habit) => habit.id === id ? optimistic : habit);
+    setCurrentHabits((current) => current.map((habit) => habit.id === id ? optimistic : habit));
     if (apiAvailable() && token) {
-      const data = await apiRequest(`/habits/${id}`, {
-        method: "PUT",
-        body: JSON.stringify(updates),
-      });
-      setCurrentHabits((current) =>
-        current.map((habit) => habit.id === id ? normalizeHabit(data.habit, todayKey()) : habit),
-      );
-      return;
+      try {
+        const data = await apiRequest(`/habits/${id}`, {
+          method: "PUT",
+          body: JSON.stringify(updates),
+        });
+        const saved = normalizeHabit(data.habit, todayKey());
+        habitsRef.current = habitsRef.current.map((habit) => habit.id === id ? saved : habit);
+        setCurrentHabits((current) => current.map((habit) => habit.id === id ? saved : habit));
+        return saved;
+      } catch (error) {
+        habitsRef.current = habitsRef.current.map((habit) => habit.id === id ? previous : habit);
+        setCurrentHabits((current) => current.map((habit) => habit.id === id ? previous : habit));
+        throw error;
+      }
     }
-    setCurrentHabits((current) =>
-      current.map((habit) => {
-        if (habit.id !== id) return habit;
-        const updatedHabit = {
-          ...habit,
-          ...updates,
-          subtasks: updates.subtasks
-            ? updates.subtasks.map((subtask) => {
-                const previous = habit.subtasks.find((item) => item.id === subtask.id);
-                return {
-                  ...subtask,
-                    exercise:readExercise(subtask.description),
-                  id: subtask.id || crypto.randomUUID(),
-                  customDate: subtask.customDate || "",
-                  done: subtask.done || false,
-                  completions: previous?.completions || {},
-                };
-              })
-            : habit.subtasks,
-        };
-        const today = todayKey();
-        return {
-          ...updatedHabit,
-          completions: deriveParentCompletions(updatedHabit, today, today),
-        };
-      }),
-    );
+    return optimistic;
   }, [token, todayKey, setCurrentHabits]);
+
+  // Initialize defaults after the habit actions have been declared.
+  useEffect(() => {
+    if (!isGuest && authStatus !== "authenticated") return;
+    const key = "dayflow-fitness-defaults-v2:" + (isGuest ? "guest" : user?.id || "local");
+    if (fitnessSeededRef.current === key) return;
+    try { if (localStorage.getItem(key)) { fitnessSeededRef.current = key; return; } } catch {}
+    fitnessSeededRef.current = key;
+    const routines = builtInFitnessHabits();
+    const jobs = routines.map(routine => {
+      const existing = habitsRef.current.find(habit => habit.name === routine.name);
+      if (!existing) return createHabit(routine);
+      if (!isUnusedLegacyRoutine(existing)) return Promise.resolve();
+      const used = new Set();
+      const subtasks = routine.subtasks.map(sub => {
+        const match = existing.subtasks.find(old => old.name === sub.name && !used.has(old.id));
+        if (match) used.add(match.id);
+        return match ? { ...sub, id: match.id } : sub;
+      });
+      return updateHabit(existing.id, { description: routine.description,
+        schedule: routine.schedule, scheduleDays: routine.scheduleDays, subtasks });
+    });
+    Promise.all(jobs).then(() => {
+      try { localStorage.setItem(key, "1"); } catch {}
+    }).catch(error => {
+      fitnessSeededRef.current = false;
+      console.error("Could not initialize fitness defaults", error);
+    });
+  }, [authStatus, isGuest, user?.id, createHabit, updateHabit]);
 
   const deleteHabit = useCallback(async (id) => {
     if (deleteInFlightRef.current.has(id)) {
@@ -607,6 +657,7 @@ export function AppProvider({ children }) {
     }
   }, [token, setCurrentHabits]);
 
+<<<<<<< HEAD
   const performToggleHabit = useCallback(async (id, date = todayKey()) => {
     const current = habitsRef.current;
     const target = current.find((habit) => habit.id === id);
@@ -659,79 +710,24 @@ export function AppProvider({ children }) {
     );
     const completed = !previous;
     const optimistic = current.map((habit) => {
+=======
+  const setLocalCompletion = useCallback((habitId, subId, date, completed) => {
+    const today = todayKey();
+    const next = habitsRef.current.map(habit => {
+>>>>>>> 5a0bbe9ff8e776d157a1c8fca5c8558316772835
       if (habit.id !== habitId) return habit;
-      const updatedHabit = {
-        ...habit,
-        subtasks: habit.subtasks.map((subtask) =>
-          subtask.id === subtaskId
-            ? {
-                ...subtask,
-                done: date === todayKey() ? completed : subtask.done,
-                completions: { ...subtask.completions, [date]: completed },
-              }
-            : subtask,
-        ),
-      };
-      return {
-        ...updatedHabit,
-        completions: deriveParentCompletions(
-          updatedHabit,
-          date,
-          todayKey(),
-        ),
-      };
+      if (!subId) return { ...habit, completions: { ...habit.completions, [date]: completed } };
+      const updated = { ...habit, subtasks: habit.subtasks.map(sub => sub.id !== subId ? sub : {
+        ...sub, done: date === today ? completed : sub.done,
+        completions: { ...sub.completions, [date]: completed },
+      }) };
+      return { ...updated, completions: deriveParentCompletions(updated, date, today) };
     });
-    habitsRef.current = optimistic;
-    setCurrentHabits(optimistic);
-    if (apiAvailable() && token) {
-      try {
-        await apiRequest("/completions", {
-          method: "POST",
-          body: JSON.stringify({
-            habitId,
-            subHabitId: subtaskId,
-            date,
-            completed,
-          }),
-          timeout: 10000,
-        });
-      } catch (error) {
-        setCurrentHabits((latest) => {
-          const rolledBack = latest.map((habit) => {
-            if (habit.id !== habitId) return habit;
-            const restoredHabit = {
-              ...habit,
-              subtasks: habit.subtasks.map((subtask) =>
-                subtask.id === subtaskId &&
-                Boolean(subtask.completions?.[date]) === completed
-                  ? {
-                      ...subtask,
-                      done: date === todayKey() ? previous : subtask.done,
-                      completions: {
-                        ...subtask.completions,
-                        [date]: previous,
-                      },
-                    }
-                  : subtask,
-              ),
-            };
-            return {
-              ...restoredHabit,
-              completions: deriveParentCompletions(
-                restoredHabit,
-                date,
-                todayKey(),
-              ),
-            };
-          });
-          habitsRef.current = rolledBack;
-          return rolledBack;
-        });
-        throw error;
-      }
-    }
-  }, [token, todayKey, setCurrentHabits]);
+    habitsRef.current = next;
+    setCurrentHabits(next);
+  }, [todayKey, setCurrentHabits]);
 
+<<<<<<< HEAD
   const runCompletion = useCallback(async (habitId, key, action) => {
     if (!acquireCompletion(completionInFlightRef.current, key)) return;
     setPendingCompletions(new Set(completionInFlightRef.current));
@@ -763,6 +759,35 @@ export function AppProvider({ children }) {
   const toggleSubtask = useCallback((habitId, subtaskId, date) =>
     runCompletion(habitId, habitId + ":" + subtaskId, () => performToggleSubtask(habitId, subtaskId, date)),
   [runCompletion, performToggleSubtask]);
+=======
+  const toggleCompletion = useCallback((habitId, subId, date = todayKey()) => {
+    const habit = habitsRef.current.find(item => item.id === habitId);
+    if (!habit) return Promise.resolve();
+    const sub = subId && habit.subtasks.find(item => item.id === subId);
+    if (subId && !sub) return Promise.resolve();
+    if (!subId && habit.subtasks?.some(item => subHabitScheduledOn(item, date))) return Promise.resolve();
+    const previous = subId
+      ? Boolean(sub.completions?.[date] ?? (date === todayKey() && sub.done))
+      : Boolean(habit.completions?.[date]);
+    const desired = !previous;
+    setLocalCompletion(habitId, subId, date, desired);
+    if (!apiAvailable() || !token || isGuest) return Promise.resolve();
+    const key = JSON.stringify([token, habitId, subId || null, date]);
+    return completionWriter.current(key, previous, desired, {
+      save: completed => apiRequest("/completions", { method: "POST", timeout: 8000,
+        body: JSON.stringify({ habitId, ...(subId ? { subHabitId: subId } : {}), date, completed }) }),
+      read: async () => {
+        const { habit: raw } = await apiRequest("/habits/" + habitId, { timeout: 5000, retries: 0 });
+        const saved = normalizeHabit(raw, todayKey());
+        return subId ? Boolean(saved.subtasks.find(item => item.id === subId)?.completions?.[date])
+          : Boolean(saved.completions?.[date]);
+      },
+      restore: value => setLocalCompletion(habitId, subId, date, value),
+    });
+  }, [todayKey, token, isGuest, setLocalCompletion]);
+  const toggleHabit = useCallback((id, date) => toggleCompletion(id, null, date), [toggleCompletion]);
+  const toggleSubtask = useCallback((id, sub, date) => toggleCompletion(id, sub, date), [toggleCompletion]);
+>>>>>>> 5a0bbe9ff8e776d157a1c8fca5c8558316772835
 
   const authPending = authStatus === "loading";
   const authReady = authStatus !== "loading";
@@ -793,7 +818,6 @@ export function AppProvider({ children }) {
       deleteHabit,
       toggleHabit,
       toggleSubtask,
-      pendingCompletions,
       todayKey,
     }),
     [
@@ -821,7 +845,6 @@ export function AppProvider({ children }) {
       deleteHabit,
       toggleHabit,
       toggleSubtask,
-      pendingCompletions,
       todayKey,
     ],
   );

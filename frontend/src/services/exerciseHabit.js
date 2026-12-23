@@ -11,11 +11,11 @@ export function normalizeExercise(value={}) {
   value=value&&typeof value==="object"?value:{};
   const integer=(v,f,min,max)=>v!==null&&v!==""&&Number.isFinite(Number(v))?Math.min(max,Math.max(min,Math.round(Number(v)))):f;
   return {mode:value.mode==="time"?"time":"reps",sets:integer(value.sets,3,1,20),
-    reps:integer(value.reps,10,1,200),seconds:integer(value.seconds,30,5,3600),rest:integer(value.rest,30,0,600)};
+    reps:integer(value.reps,10,1,200),seconds:integer(value.seconds,30,5,3600),rest:integer(value.rest,30,0,600),...(value.perSide ? {perSide:true} : {})};
 }
 export function exerciseLabel(value) {
   const e=normalizeExercise(value);
-  return `${e.sets} ${e.sets===1?"set":"sets"} · ${e.mode==="time"?e.seconds+" sec":e.reps+" reps"} · ${e.rest}s rest`;
+  return `${e.sets} ${e.sets===1?"set":"sets"} · ${e.mode==="time"?e.seconds+" sec":e.reps+" reps"}${e.perSide ? " each side" : ""} · ${e.rest}s rest`;
 }
 export function exerciseHabitName(name) {
   return /\b(workouts?|work\s*out|fitness|gym|training|calisthenics|posture|postural|exercise|exercises|stretching)\b/i.test(name||"");
@@ -25,11 +25,11 @@ export function initialExercise(name="") {
 }
 export function newExerciseStep(config) {
   const e=normalizeExercise(config);
-  return {set:1,phase:"work",remaining:e.mode==="time"?e.seconds:0,reps:0};
+  return {set:1,phase:"work",remaining:e.mode==="time"?e.seconds*(e.perSide?2:1):0,reps:0};
 }
 export function finishExerciseSet(step,config) {
   const e=normalizeExercise(config);
-  if(step.phase==="rest")return {set:step.set+1,phase:"work",remaining:e.mode==="time"?e.seconds:0,reps:0};
+  if(step.phase==="rest")return {set:step.set+1,phase:"work",remaining:e.mode==="time"?e.seconds*(e.perSide?2:1):0,reps:0};
   if(step.set>=e.sets)return {...step,phase:"complete",remaining:0};
-  return e.rest?{...step,phase:"rest",remaining:e.rest}:{set:step.set+1,phase:"work",remaining:e.mode==="time"?e.seconds:0,reps:0};
+  return e.rest?{...step,phase:"rest",remaining:e.rest}:{set:step.set+1,phase:"work",remaining:e.mode==="time"?e.seconds*(e.perSide?2:1):0,reps:0};
 }

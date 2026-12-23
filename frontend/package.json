@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/render-public.mjs",
-    "preview": "vite preview"
+    "build": "npm test && node scripts/test-app-startup.mjs && vite build && node scripts/render-public.mjs",
+    "preview": "vite preview",
+    "test": "node --test src/services/*.test.js"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",

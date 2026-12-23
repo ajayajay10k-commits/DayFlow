@@ -86,7 +86,7 @@ function App() {
   const location = useLocation();
 
   // Keep the public homepage accessible while authentication loads.
-  if (authStatus === "loading" && location.pathname !== "/") {
+  if (authStatus === "loading" && !["/", "/login", "/register"].includes(location.pathname)) {
     return <AuthPendingPage />;
   }
 
