@@ -1,11 +1,14 @@
 ﻿import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Sidebar from "./components/Sidebar";
+import { RewardsProvider } from "./context/RewardsContext";
 import { WorkspaceProvider } from "./context/WorkspaceContext";
 import Login from "./pages/Login";
 import Home from "./pages/Home";
 import { useApp } from "./context/AppContext";
 
+const Rewards = lazy(() => import("./pages/Rewards"));
+const Invite = lazy(() => import("./pages/Invite"));
 const Studio = lazy(() => import("./pages/Studio"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Habits = lazy(() => import("./pages/Habits"));
@@ -59,7 +62,7 @@ function ProtectedLayout() {
   const { user, isGuest } = useApp();
   return (
     <WorkspaceProvider key={isGuest ? "guest" : user?.id || "local"} account={isGuest ? "guest" : user?.id || "local"}>
-    <div className="app-container">
+    <RewardsProvider><div className="app-container">
       <Sidebar />
       <Suspense fallback={<PageLoading />}>
         <Routes>
@@ -70,13 +73,14 @@ function ProtectedLayout() {
           <Route path="/analytics" element={<Analytics />} />
           <Route path="/assistant" element={<Assistant />} />
           <Route path="/studio" element={<Studio />} />
+          <Route path="/rewards" element={<Rewards />} />
           <Route path="/fitness" element={<Navigate to="/habits" replace />} />
           <Route path="/home-workout/*" element={<Navigate to="/habits" replace />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </Suspense>
-    </div>
+    </div></RewardsProvider>
     </WorkspaceProvider>
   );
 }
@@ -94,6 +98,7 @@ function App() {
     <Suspense fallback={<PageLoading />}>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/invite/:code" element={<Invite />} />
 
         <Route
           path="/login"

@@ -706,7 +706,9 @@ export function AppProvider({ children }) {
     const key = JSON.stringify([token, habitId, subId || null, date]);
     return completionWriter.current(key, previous, desired, {
       save: completed => apiRequest("/completions", { method: "POST", timeout: 25000,
-        body: JSON.stringify({ habitId, ...(subId ? { subHabitId: subId } : {}), date, completed }) }),
+        body: JSON.stringify({ habitId, ...(subId ? { subHabitId: subId } : {}), date, completed }) }).then(result => {
+          window.dispatchEvent(new Event("dayflow-habit-saved")); return result;
+        }),
       read: async () => {
         const { habit: raw } = await apiRequest("/habits/" + habitId, { timeout: 5000, retries: 0 });
         const saved = normalizeHabit(raw, todayKey());

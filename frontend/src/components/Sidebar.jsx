@@ -8,11 +8,13 @@ import {
   LayoutDashboard,
   Sparkles,
   LogOut,
+  Gift,
   Menu,
   Settings,
   X,
 } from "lucide-react";
 import { useApp } from "../context/AppContext";
+import { useRewards } from "../context/RewardsContext";
 
 const links = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -21,6 +23,7 @@ const links = [
   { to: "/analytics", label: "Analytics", icon: BarChart3 },
   { to: "/assistant", label: "AI Assistant", icon: Bot },
   { to: "/studio", label: "Habit Studio", icon: Sparkles },
+  { to: "/rewards", label: "Rewards", icon: Gift },
   { to: "/settings", label: "Settings", icon: Settings },
 ];
 
@@ -28,6 +31,7 @@ export default function Sidebar() {
   const [open, setOpen] = useState(false);
   const { user, isGuest, logout: logoutUser } = useApp();
   const navigate = useNavigate();
+  const { rewards } = useRewards();
 
   const logout = () => {
     logoutUser();
@@ -57,7 +61,7 @@ export default function Sidebar() {
       <aside className={`sidebar ${open ? "open" : ""}`}>
         <div className="sidebar-logo">
           <div className="logo-icon"><img src="/favicon.png" alt="DayFlow" /></div>
-          <h2>dayFlow</h2>
+          <h2>DayFlow</h2>
           <button
             className="sidebar-close"
             type="button"
@@ -98,7 +102,7 @@ export default function Sidebar() {
               {(isGuest ? "Guest" : user?.name || "DayFlow User").charAt(0).toUpperCase()}
             </div>
             <div className="profile-copy">
-              <h4>{isGuest ? "Guest workspace" : user?.name || "DayFlow User"}</h4>
+              <h4>{isGuest ? "Guest workspace" : user?.name || "DayFlow User"} {rewards?.equipped?.badge && <span aria-label={rewards.equipped.badge === "trophy-legend" ? "Legend trophy" : "Spark badge"}>{rewards.equipped.badge === "trophy-legend" ? "🏆" : "✦"}</span>}</h4>
               <p>
                 {isGuest
                   ? "Login / Sign Up to save new progress"

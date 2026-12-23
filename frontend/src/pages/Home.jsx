@@ -1,21 +1,23 @@
 ﻿import { Link } from "react-router-dom";
+import { ArrowUpRight, CalendarDays, CheckCheck, TrendingUp } from "lucide-react";
 import "../styles/home.css";
+import "../styles/home-atlas.css";
 
 const features = [
   {
-    icon: "✓",
+    icon: CheckCheck,
     title: "Build better habits",
     description:
       "Create habits, organize them into manageable steps, and build routines that support your goals.",
   },
   {
-    icon: "▦",
+    icon: CalendarDays,
     title: "Plan your day",
     description:
       "Organize daily activities with flexible schedules, a calendar, and personal planning tools.",
   },
   {
-    icon: "↗",
+    icon: TrendingUp,
     title: "Track your progress",
     description:
       "See your consistency and activity over time with progress tracking and analytics.",
@@ -41,7 +43,7 @@ export default function Home() {
 
       <section className="home-hero">
         <div className="home-hero-content">
-          <span className="home-eyebrow">HABIT TRACKER &amp; DAILY PLANNER</span>
+          <span className="home-eyebrow home-pill"><span /> YOUR PERSONAL HABIT STUDIO</span>
           <h1>
             Small habits.
             <br />
@@ -55,7 +57,7 @@ export default function Home() {
           <div className="home-hero-actions">
             <Link to="/register" className="home-primary-button">
               Start your journey
-              <span aria-hidden="true"> →</span>
+              <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
             <Link to="/login" className="home-secondary-button">
               I already have an account
@@ -108,7 +110,7 @@ export default function Home() {
         <div className="home-feature-grid">
           {features.map((feature) => (
             <article className="home-feature-card" key={feature.title}>
-              <span className="home-feature-icon" aria-hidden="true">{feature.icon}</span>
+              <span className="home-feature-icon" aria-hidden="true"><feature.icon size={24} /></span>
               <h3>{feature.title}</h3>
               <p>{feature.description}</p>
             </article>

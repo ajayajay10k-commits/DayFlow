@@ -7,7 +7,7 @@ export default function Header({ title, breadcrumb = "Workspace" }) {
   const navigate = useNavigate();
   return (
     <header className="topbar">
-      <span className="breadcrumb">{breadcrumb} / {title}</span>
+      <span className="breadcrumb"><span>{breadcrumb}</span><span className="breadcrumb-divider" aria-hidden="true">/</span><strong>{title}</strong></span>
       <div className="topbar-right">
         <button
           className="icon-button"

@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useWorkspace } from "../context/WorkspaceContext";
-import { ChevronDown, ChevronUp, Plus } from "lucide-react";
+import { Activity, CalendarDays, CheckCheck, ChevronDown, ChevronUp, Flame, Plus, Sparkles } from "lucide-react";
 import Header from "../components/Header";
 import ConfirmDialog from "../components/ConfirmDialog";
 import { useApp } from "../context/AppContext";
@@ -111,42 +111,37 @@ export default function Dashboard() {
       <Header title="Dashboard" />
       <div className="dashboard-content">
         {error && <div className="form-error" role="alert">{error}</div>}
-        <section className="welcome-section">
-          <div>
-              <p className="date-label">{ist.date} · {settings.timezone || "Asia/Kolkata"}</p>
-              <h1>{greeting.title}! <span>{greeting.icon}</span></h1>
-              <p className="welcome-description">{greeting.message}</p>
+        <section className="day-hero">
+          <div className="day-hero-copy">
+            <p className="day-hero-date"><Sparkles size={15} /> {ist.date}</p>
+            <h1>{greeting.title}.</h1>
+            <p>{greeting.message}</p>
+            <button type="button" className="hero-action" onClick={openCreate}><Plus size={18} /> Create a habit</button>
           </div>
-          <button type="button" className="primary-button" onClick={openCreate}>
-            <Plus size={17} />
-            Add new habit
-          </button>
-        </section>
-
-        <section className="overview-grid">
-          <div className="overview-card progress-overview">
-            <div className="card-heading"><span>Daily progress</span><span>◉</span></div>
-            <div className="progress-details">
-              <div><h2>{progress}%</h2><p>{completed} of {dueHabits.length} complete</p></div>
-              <div className="progress-ring" style={{ "--progress": `${progress * 3.6}deg` }}>
-                <div>{progress}%</div>
-              </div>
+          <div className="day-hero-art" aria-hidden="true">
+            <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" /><div className="hero-orbit orbit-three" />
+            <div className="hero-progress" style={{ "--progress": `${progress * 3.6}deg` }}>
+              <div><strong>{progress}%</strong><span>Today</span></div>
             </div>
           </div>
-          <div className="overview-card"><div className="card-heading"><span>Total habits</span><span>✓</span></div><h2>{activeHabits.length}</h2><p>Active routines</p></div>
-          <div className="overview-card"><div className="card-heading"><span>Completed</span><span>✓</span></div><h2>{completed}</h2><p>Completed today</p></div>
-          <div className="overview-card"><div className="card-heading"><span>Remaining</span><span>○</span></div><h2>{remaining}</h2><p>Left for today</p></div>
-          <div className="overview-card"><div className="card-heading"><span>Current streak</span><span>🔥</span></div><h2>{streak} days</h2><p>Keep it going</p></div>
-          <div className="overview-card achievement-card">
-            <div className="card-heading"><span>Daily momentum</span><span>✦</span></div>
-            <h2>{dueHabits.length && remaining === 0 ? "Perfect day!" : "Keep moving"}</h2>
-            <p>{dueHabits.length && remaining === 0 ? "Every scheduled habit is complete." : "Small steps compound into lasting change."}</p>
-          </div>
+          <span className="sr-only">Daily progress {progress}%</span>
         </section>
 
-        <Link className="studio-shortcut" to="/studio">✦ Daily goal · {completed}/{studio.goal} wins <span>Open Habit Studio →</span></Link>
+        <section className="day-stats" aria-label="Today at a glance">
+          {[
+            { label: "Completed", value: completed, note: "Habits finished today", icon: CheckCheck, tone: "mint" },
+            { label: "Remaining", value: remaining, note: "Habits left today", icon: Activity, tone: "peach" },
+            { label: "Current streak", value: `${streak} days`, note: `${activeHabits.length} active routines`, icon: Flame, tone: "violet" },
+          ].map(({ label, value, note, icon: Icon, tone }) => <div className={`day-stat stat-${tone}`} key={label}>
+            <div className="stat-icon"><Icon size={21} /></div>
+            <div><span>{label}</span><strong>{value}</strong><small>{note}</small></div>
+          </div>)}
+        </section>
 
-        <Link className="studio-shortcut" to={`/calendar?date=${shiftDateKey(today, -1)}`}>Review or edit yesterday’s habits →</Link>
+        <div className="day-shortcuts">
+          <Link className="day-shortcut" to="/studio"><span className="shortcut-icon"><Sparkles size={20} /></span><span><strong>Habit Studio</strong><small>Daily goal · {completed}/{studio.goal} wins</small></span><span aria-hidden="true">↗</span></Link>
+          <Link className="day-shortcut" to={`/calendar?date=${shiftDateKey(today, -1)}`}><span className="shortcut-icon"><CalendarDays size={20} /></span><span><strong>Review yesterday</strong><small>Open your calendar history</small></span><span aria-hidden="true">↗</span></Link>
+        </div>
         <section className="habits-section">
           <div className="section-heading">
             <div><h2>Today&apos;s habits</h2><p>Build consistency one repeat at a time.</p></div>

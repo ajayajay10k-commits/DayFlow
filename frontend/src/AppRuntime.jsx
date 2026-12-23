@@ -6,6 +6,8 @@ import "./styles/exerciseHabit.css";
 import "./styles/premium.css";
 import "./styles/redesign.css";
 import "./styles/studio.css";
+import "./styles/atlas.css";
+import "./styles/rewards.css";
 
 export default function AppRuntime() {
   return <AppProvider><App /></AppProvider>;
