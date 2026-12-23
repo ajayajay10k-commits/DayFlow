@@ -2,22 +2,53 @@
   "headers": [
     {
       "source": "/app.html",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
     },
     {
-      "source": "/:page(login|register|dashboard|habits|calendar|analytics|assistant|studio|fitness|settings)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+      "source": "/:page(login|register|dashboard|habits|calendar|analytics|assistant|studio|fitness|settings|rewards)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
     },
     {
       "source": "/home-workout/:path*",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/invite/:code",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
     }
   ],
   "rewrites": [
     {
-      "source": "/:page(login|register|dashboard|habits|calendar|analytics|assistant|studio|fitness|settings)",
+      "source": "/:page(login|register|dashboard|habits|calendar|analytics|assistant|studio|fitness|settings|rewards)",
       "destination": "/app.html"
     },
-    { "source": "/home-workout/:path*", "destination": "/app.html" }
+    {
+      "source": "/home-workout/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/invite/:code",
+      "destination": "/app.html"
+    }
   ]
 }

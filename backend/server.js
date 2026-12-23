@@ -14,6 +14,7 @@ import completionRoutes from "./routes/completionRoutes.js";
 import analyticsRoutes from "./routes/analyticsRoutes.js";
 import settingsRoutes from "./routes/settingsRoutes.js";
 import aiRoutes from "./routes/aiRoutes.js";
+import rewardRoutes from "./routes/rewardRoutes.js";
 
 import { errorMiddleware, notFound } from "./middleware/errorMiddleware.js";
 
@@ -121,6 +122,7 @@ app.use("/api/completions", completionRoutes);
 app.use("/api/analytics", analyticsRoutes);
 app.use("/api/settings", settingsRoutes);
 app.use("/api/ai", aiRoutes);
+app.use("/api/rewards", rewardRoutes);
 
 // Error handling
 app.use(notFound);
