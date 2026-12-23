@@ -5,7 +5,7 @@ import { StaticRouter } from "react-router-dom";
 import { createServer } from "vite";
 
 const server = await createServer({
-  server: { middlewareMode: true, hmr: false },
+  server: { middlewareMode: true, hmr: false, open: false },
   appType: "custom",
 });
 

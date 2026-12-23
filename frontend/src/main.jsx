@@ -1,9 +1,10 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import { lazy, Suspense } from "react";
 import { useLocation } from "react-router-dom";
 import Home from "./pages/Home";
+import { lazy, Suspense } from "react";
+import LoadErrorBoundary from "./components/LoadErrorBoundary";
 import "./styles/global.css";
 
 const AppRuntime = lazy(() => import("./AppRuntime"));
@@ -21,7 +22,7 @@ const root = document.getElementById("root");
 const site = (
   <React.StrictMode>
     <BrowserRouter>
-      <Site />
+      <LoadErrorBoundary><Site /></LoadErrorBoundary>
     </BrowserRouter>
   </React.StrictMode>,
 );

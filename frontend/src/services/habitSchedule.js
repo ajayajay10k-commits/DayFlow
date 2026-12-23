@@ -51,7 +51,8 @@ export function currentHabitStreak(habits, today, protectedDates = []) {
   const earliest = startDates.length
     ? startDates.sort()[0]
     : today;
-  const maxDays = Math.floor((dateFromKey(today) - dateFromKey(earliest)) / 86400000) + 1;
+  // Calendar days have a fixed length in UTC, even across local DST changes.
+  const maxDays = Math.floor((Date.parse(today) - Date.parse(earliest)) / 86400000) + 1;
   const cursor = dateFromKey(today);
   let count = 0;
   for (let offset = 0; offset < maxDays; offset += 1) {
