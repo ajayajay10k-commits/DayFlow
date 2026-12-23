@@ -46,7 +46,7 @@ export function errorMiddleware(error, req, res, next) {
   let status = Number.isInteger(error?.status) && error.status >= 400 && error.status < 500
     ? error.status
     : 500;
-  if (isDatabaseUnavailable(error)) status = 503;
+  if (isDatabaseUnavailable(error) || error?.code === "P2028") status = 503;
   else if (error?.code === "P2002") status = 409;
   else if (error?.code === "P2025") status = 404;
   else if (error?.type === "entity.parse.failed") status = 400;
@@ -86,6 +86,9 @@ export function errorMiddleware(error, req, res, next) {
   }
   if (status === 503 && isDatabaseUnavailable(error)) {
     return res.status(503).json({ message: "The database is temporarily unavailable. Please try again shortly." });
+  }
+  if (error?.code === "P2028") {
+    return res.status(503).json({ message: "The save could not be confirmed. Please refresh before trying again." });
   }
   res.status(status).json({
     message: status === 500 ? "An unexpected server error occurred." : error.message,

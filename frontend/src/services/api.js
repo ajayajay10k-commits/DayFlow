@@ -1,5 +1,8 @@
+import { createAvailabilityGate } from "./availabilityGate";
+
 const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 const inFlightRequests = new Map();
+const availability = createAvailabilityGate();
 
 export function apiAvailable() {
   return Boolean(API_URL);
@@ -9,7 +12,7 @@ export async function apiRequest(path, options = {}) {
   if (!API_URL) throw new Error("API URL is not configured.");
   const {
     timeout = 15000,
-    retries = (options.method || "GET").toUpperCase() === "GET" ? 2 : 0,
+    retries = 0,
     retryDelay = 500,
     ...fetchOptions
   } = options;
@@ -23,6 +26,12 @@ export async function apiRequest(path, options = {}) {
     return inFlightRequests.get(requestKey);
   }
 
+  const ticket = availability.acquire();
+  if (!ticket) {
+    const error = new Error("DayFlow is temporarily unavailable. Please try again shortly.");
+    error.status = 503;
+    throw error;
+  }
   const request = (async () => {
     const attempts = retries + 1;
     let lastError;
@@ -75,7 +84,14 @@ export async function apiRequest(path, options = {}) {
     }
 
     throw lastError;
-  })();
+  })().then(data => {
+    availability.success(ticket);
+    return data;
+  }, error => {
+    if (!error.status || [408, 502, 503, 504].includes(error.status)) availability.failure(ticket);
+    else availability.success(ticket);
+    throw error;
+  });
 
   if (requestKey) {
     inFlightRequests.set(requestKey, request);

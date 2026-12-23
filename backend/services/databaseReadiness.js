@@ -42,10 +42,9 @@ export function createDatabaseReadiness({
     start(){if(!stopped)return active||Promise.resolve();stopped=false;return check();},
     stop(){stopped=true;generation+=1;clear();},
     markUnavailable(){
-      generation+=1;
-      if(state!=="unavailable")log({event:"database_unavailable"});
-      state="unavailable";
-      if(!stopped&&!active)later(1000);
+      // A failed request can reflect a busy connection pool. Verify the
+      // database before blocking every request on the instance.
+      if(!stopped&&!active)void check();
     },
     snapshot(){return {state,lastCheckedAt};},
   };

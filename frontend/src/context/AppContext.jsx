@@ -459,11 +459,14 @@ export function AppProvider({ children }) {
       return undefined;
     }
     let active = true;
+    let retryTimer;
+    let failures = 0;
+    const validate = () => {
     if (!validationRef.current || validationRef.current.token !== token) {
       validationRef.current = {
         token,
         promise: apiRequest("/auth/bootstrap", {
-          timeout: 8000,
+          timeout: 20000,
           retries: 0,
         }),
       };
@@ -496,11 +499,16 @@ export function AppProvider({ children }) {
           } else {
             setAuthError("The server is starting up. Please wait and try again.");
             setAuthStatus("unauthenticated");
+            validationRef.current = null;
+            retryTimer = window.setTimeout(validate, Math.min(30000, 2000 * 2 ** Math.min(failures++, 4)));
           }
         }
       });
+    };
+    validate();
     return () => {
       active = false;
+      window.clearTimeout(retryTimer);
     };
   }, [token, saveUser]);
 
@@ -686,7 +694,7 @@ export function AppProvider({ children }) {
     if (!apiAvailable() || !token || isGuest) return Promise.resolve();
     const key = JSON.stringify([token, habitId, subId || null, date]);
     return completionWriter.current(key, previous, desired, {
-      save: completed => apiRequest("/completions", { method: "POST", timeout: 8000,
+      save: completed => apiRequest("/completions", { method: "POST", timeout: 25000,
         body: JSON.stringify({ habitId, ...(subId ? { subHabitId: subId } : {}), date, completed }) }),
       read: async () => {
         const { habit: raw } = await apiRequest("/habits/" + habitId, { timeout: 5000, retries: 0 });
