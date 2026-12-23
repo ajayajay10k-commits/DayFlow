@@ -32,6 +32,39 @@ test("does not replay a write after connection loss", async () => {
   assert.equal(attempts, 1);
 });
 
+test("sub-habit changes derive the parent from the locked snapshot", async () => {
+  const records = [{ subHabitId: "a", completed: true }];
+  let parent;
+  let options;
+  const tx = {
+    $queryRaw: async () => [{ id: "h" }],
+    habit: { findUnique: async () => ({ enabled: true, schedule: "Daily", startDate: new Date("2019-01-01") }) },
+    userSettings: { findUnique: async () => ({ timezone: "Asia/Kolkata" }) },
+    subHabit: { findMany: async () => ["a", "b"].map(id => ({ id, enabled: true, schedule: "Daily" })) },
+    subHabitCompletion: {
+      findMany: async () => records.map(record => ({ ...record })),
+      upsert: async ({ create, update }) => {
+        let record = records.find(item => item.subHabitId === create.subHabitId);
+        if (record) Object.assign(record, update);
+        else { record = { ...create }; records.push(record); }
+        return record;
+      },
+    },
+    habitCompletion: {
+      findUnique: async () => parent,
+      upsert: async ({ create, update }) => { parent = parent ? { ...parent, ...update } : create; },
+    },
+  };
+  const client = { $transaction: async (fn, config) => { options = config; return fn(tx); } };
+  const input = { userId: "u", habitId: "h", subHabitId: "b", date: "2020-01-01" };
+  await setCompletion({ ...input, completed: true }, client);
+  assert.equal(parent.completed, true);
+  await setCompletion({ ...input, completed: false }, client);
+  assert.equal(parent.completed, false);
+  assert.equal(options.timeout, 20000);
+  assert.equal(options.isolationLevel, "ReadCommitted");
+});
+
 test("completion concurrency and rollback on a dedicated MySQL test database", {
   skip: !process.env.DAYFLOW_TEST_DATABASE_URL,
   timeout: 120000,

@@ -54,25 +54,34 @@ export async function setCompletion({ userId, habitId, subHabitId, date, complet
           throw problem(404, "Sub-habit was not found.");
         if (!due.some((item) => item.id === subHabitId))
           throw problem(400, "This sub-habit is not scheduled for the selected date.");
-        const existing = await tx.subHabitCompletion.findUnique({ where: { subHabitId_date: { subHabitId, date: dateValue } } });
+        const [subRecords, existingParent] = await Promise.all([
+          tx.subHabitCompletion.findMany({
+            where: { subHabitId: { in: due.map((item) => item.id) }, date: dateValue },
+          }),
+          tx.habitCompletion.findUnique({ where: { habitId_date: { habitId, date: dateValue } } }),
+        ]);
+        const existing = subRecords.find((item) => item.subHabitId === subHabitId);
         const record = existing?.completed === completed ? existing : await tx.subHabitCompletion.upsert({
           where: { subHabitId_date: { subHabitId, date: dateValue } },
           create: { userId, subHabitId, date: dateValue, ...state(completed) },
           update: state(completed),
         });
-        const done = await tx.subHabitCompletion.findMany({
-          where: { subHabitId: { in: due.map((item) => item.id) }, date: dateValue, completed: true },
-          select: { subHabitId: true },
-        });
-        const parent = state(done.length === due.length);
-        const existingParent = await tx.habitCompletion.findUnique({ where: { habitId_date: { habitId, date: dateValue } } });
+        // The habit lock protects this snapshot and the writes below.
+        const doneCount = subRecords.filter((item) => item.subHabitId !== subHabitId && item.completed).length
+          + Number(completed);
+        const parent = state(doneCount === due.length);
         if (existingParent?.completed !== parent.completed) await tx.habitCompletion.upsert({
           where: { habitId_date: { habitId, date: dateValue } },
           create: { userId, habitId, date: dateValue, ...parent },
           update: parent,
         });
         return record;
-      }, { isolationLevel: "ReadCommitted" });
+      }, {
+        isolationLevel: "ReadCommitted",
+        // Remote MySQL round trips and lock contention can exceed Prisma's 5s default.
+        maxWait: 10000,
+        timeout: 20000,
+      });
       console.info(JSON.stringify({ event: "completion_committed", requestId, endpoint: "/api/completions",
         operation: "setCompletion", transactionMs: Math.round(performance.now() - started), lockMs, retryCount: attempt }));
       return record;
