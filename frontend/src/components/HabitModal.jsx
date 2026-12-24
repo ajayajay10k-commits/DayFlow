@@ -144,8 +144,9 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
   const suggestions = movementHabit && movementChoice === "default" && (!habit || !habit.subtasks?.length) ? workoutSuggestions(form.name) : [];
   const exerciseMode=movementHabit;
   const movementScheduleFor = (name,index) => {
-    const days=/posture|postural/i.test(form.name) ? [2,4,5] : [1,3,6,0];
-    return {schedule:"Weekly",scheduleDays:[days[index % days.length]]};
+    const posture=/posture|postural/i.test(form.name);
+    const days=posture ? [2,4,5] : [1,3,6,0];
+    return {schedule:"Weekly",scheduleDays:[days[posture ? index % days.length : Math.min(3,Math.floor(index/5))]]};
   };
 
   useEffect(() => {
@@ -323,13 +324,19 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
           </fieldset>}
 
           {suggestions.length > 0 && <fieldset className="workout-suggestions">
-            <legend>Suggested exercises</legend>
-            <p>Selected exercises are added when you save. Add them now to edit their settings.</p>
-            {suggestions.map(name=>{
-              const added=form.subtasks.some(s=>s.name?.trim().toLowerCase()===name.toLowerCase());
-              return <label key={name}><input type="checkbox" disabled={added} checked={added||!excludedSuggestions.includes(name)}
-                onChange={event=>setExcludedSuggestions(current=>event.target.checked ? current.filter(n=>n!==name) : [...current,name])}/> {name}</label>;
-            })}
+            <legend>Recommended no-equipment exercises</legend>
+            <p>Five movements for each workout day, grouped by body area. Exercises are saved on that day only.</p>
+            {( /posture|postural/i.test(form.name)
+              ? ["Tuesday · posture and mobility","Thursday · back and core","Friday · hips and shoulders"].map((label,index)=>({label,names:suggestions.filter((_,i)=>i%3===index)}))
+              : ["Monday · chest and arms","Wednesday · legs and glutes","Saturday · back and shoulders","Sunday · core and cardio"].map((label,index)=>({label,names:suggestions.slice(index*5,index*5+5)}))
+            ).filter(group=>group.names.length).map(group=><div className="workout-suggestion-group" key={group.label}>
+              <strong>{group.label}</strong>
+              {group.names.map(name=>{
+                const added=form.subtasks.some(s=>s.name?.trim().toLowerCase()===name.toLowerCase());
+                return <label key={name}><input type="checkbox" disabled={added} checked={added||!excludedSuggestions.includes(name)}
+                  onChange={event=>setExcludedSuggestions(current=>event.target.checked ? current.filter(n=>n!==name) : [...current,name])}/> {name}</label>;
+              })}
+            </div>)}
             <button type="button" className="secondary-button" onClick={()=>setForm(current=>({...current,
               subtasks:addWorkoutSuggestions(current.subtasks,suggestions.filter(n=>!excludedSuggestions.includes(n)),movementScheduleFor)}))}>Add selected exercises to edit</button>
           </fieldset>}

@@ -1,6 +1,13 @@
 import { bodyParts, exercises } from "./fitness.js";
 import { initialExercise } from "./exerciseHabit.js";
 
+const defaultBodyweightSplit = [
+  ["Push-Ups","Incline Push-Ups","Wall Push-Ups","Chest Openers With Rotation","Standing Triceps Extensions"],
+  ["Plié Squats","Bodyweight Squats","Glute Bridges","Reverse Lunges","Calf Raises"],
+  ["Bird Dog","Prone W Raises","Prone Back Raises","Wall Slides","Shoulder Circles"],
+  ["Forearm Plank","Dead Bug","Knee Crunches","Side Plank","Jumping Jacks"],
+];
+
 export function workoutSuggestions(name) {
   const text=String(name||"").toLowerCase();
   if(/\b(posture|postural)\b/i.test(text))return ["Morning reach","Bird dog","Prone W raise","Bodyweight hip hinge"];
@@ -9,7 +16,7 @@ export function workoutSuggestions(name) {
   const part=bodyParts.find(p=>text.includes(p.toLowerCase())) || Object.entries(aliases).find(([word])=>new RegExp("\\b"+word+"\\b").test(text))?.[1];
   if(part) return exercises.filter(e=>e.area.split(" · ").includes(part)).slice(0,6).map(e=>e.name);
   if(/stretch|yoga/.test(text)) return ["Morning reach","Standing hip abduction","Bird dog"];
-  return ["Push-up","Standing triceps extension","Bodyweight squat","Glute bridge","Prone W raise","Arm raises","Plank","March in place"];
+  return defaultBodyweightSplit.flat();
 }
 export function addWorkoutSuggestions(subtasks,names,scheduleFor=null) {
   const existing=new Set(subtasks.map(s=>(typeof s==="string"?s:s.name||"").trim().toLowerCase()));
@@ -18,7 +25,7 @@ export function addWorkoutSuggestions(subtasks,names,scheduleFor=null) {
     const key=name.trim().toLowerCase();
     if(existing.has(key)) continue;
     existing.add(key);
-    const schedule=scheduleFor?.(name,added.length)||{schedule:"Daily",scheduleDays:[]};
+    const schedule=scheduleFor?.(name,names.indexOf(name))||{schedule:"Daily",scheduleDays:[]};
     added.push({name,...schedule,customDate:"",done:false,exercise:initialExercise(name)});
   }
   return [...subtasks,...added];
