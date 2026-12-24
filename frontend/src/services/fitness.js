@@ -64,7 +64,10 @@ export function normalizeEntries(entries,profile={}) {
   const seen=new Set();
   return entries.flatMap(item=>{
     const id=typeof item==="string" ? item : item?.id;
-    const base=prescription(id,profile);
+    const custom=typeof item==="object" && typeof item?.name==="string" && id?.startsWith("custom-")
+      ? { id, name:item.name, area:item.area || "Full body", seconds:30, motion:"custom", tip:"Use a comfortable pace.", mode:item.mode==="time"?"time":"reps" }
+      : null;
+    const base=prescription(id,profile) || custom;
     if(!base || seen.has(id)) return [];
     seen.add(id);
     const clamp=(v,f,min,max)=>Number.isFinite(Number(v)) && v!=null ? Math.min(max,Math.max(min,Math.round(Number(v)))) : f;
@@ -95,7 +98,17 @@ export function makeWorkoutPlan(profile,day) {
   }
   return entries;
 }
-export function setDuration(e) { return isTimed(e.id) ? e.seconds : Math.max(15,e.reps*3); }
+export function makePosturePlan(profile,day) {
+  const rotation = [
+    ["stretch","back","bird","bridge","hip"],
+    ["stretch","bird","hip","back","bridge"],
+    ["stretch","bridge","back","bird","hip"],
+  ];
+  const entries = normalizeEntries(rotation[day % rotation.length], profile);
+  for (const entry of entries) entry.sets = 2;
+  return entries;
+}
+export function setDuration(e) { return isTimed(e.id) || e.mode==="time" ? e.seconds : Math.max(15,e.reps*3); }
 export function expandWorkout(entries) {
   return entries.flatMap(e=>Array.from({length:e.sets},(_,i)=>({...e,seconds:setDuration(e),setNumber:i+1,totalSets:e.sets})));
 }

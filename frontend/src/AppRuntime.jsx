@@ -8,6 +8,7 @@ import "./styles/redesign.css";
 import "./styles/studio.css";
 import "./styles/atlas.css";
 import "./styles/rewards.css";
+import "./styles/workout-plans.css";
 
 export default function AppRuntime() {
   return <AppProvider><App /></AppProvider>;
