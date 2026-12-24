@@ -11,9 +11,9 @@ const defaultBodyweightSplit = [
 export function workoutSuggestions(name) {
   const text=String(name||"").toLowerCase();
   if(/\b(posture|postural)\b/i.test(text))return [
-    "Morning Reach","Chest Openers With Rotation","Shoulder Circles","Wall Slides","Wrist Rotation Warm-Up",
-    "Bird Dog","Prone W Raises","Prone Back Raises","Dead Bug","Alternating Side Bends",
-    "Standing Hip Rotation","Hip Hinges","Glute Bridges","Side-to-Side Cossack","Calf Raises",
+    "Morning reach","Chest Openers With Rotation","Shoulder Circles","Wall Slides","Wrist Rotation Warm-Up",
+    "Bird dog","Prone W raise","Prone Back Raises","Dead Bug","Alternating Side Bends",
+    "Standing Hip Rotation","Bodyweight hip hinge","Glute Bridges","Side-to-Side Cossack","Calf Raises",
   ];
   if(!/\b(workouts?|work\s*out|exercises?|fitness|gym|training|cardio|strength|lifting|bodybuilding|calisthenics|pilates|aerobics|yoga|stretch(?:ing)?|push\s*ups?|squats?|lunges?|planks?|sit\s*ups?|running|jogging|leg day|chest day|arm day|back day)\b/i.test(text)) return [];
   const aliases={leg:"Legs",arm:"Arms",hip:"Hips",glute:"Glutes",shoulder:"Shoulders",abs:"Core",abdominal:"Core"};
