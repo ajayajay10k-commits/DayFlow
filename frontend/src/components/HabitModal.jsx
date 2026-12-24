@@ -143,6 +143,10 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
   const pickerMode = movementHabit && movementChoice === "custom";
   const suggestions = movementHabit && movementChoice === "default" && (!habit || !habit.subtasks?.length) ? workoutSuggestions(form.name) : [];
   const exerciseMode=movementHabit;
+  const movementScheduleFor = (name,index) => {
+    const days=/posture|postural/i.test(form.name) ? [2,4,5] : [1,3,6,0];
+    return {schedule:"Weekly",scheduleDays:[days[index % days.length]]};
+  };
 
   useEffect(() => {
     if (habit) {
@@ -213,7 +217,7 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
       return;
     }
     setValidationError("");
-    const subtasks = addWorkoutSuggestions(form.subtasks, suggestions.filter(name => !excludedSuggestions.includes(name)));
+    const subtasks = addWorkoutSuggestions(form.subtasks, suggestions.filter(name => !excludedSuggestions.includes(name)), movementScheduleFor);
     onSave({
       name: form.name.trim(),
       description: form.description.trim() || suggestDescription(form.name, form.category),
@@ -307,12 +311,14 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
 
           {movementHabit && <fieldset className="workout-suggestions">
             <legend>Set up your {/posture|postural/i.test(form.name) ? "posture" : "workout"} plan</legend>
-            <p>Choose a recommended starter routine or select the exercises yourself.</p>
-            <div className="badge-row">
-              <button type="button" className={movementChoice === "default" ? "primary-button" : "secondary-button"}
-                onClick={() => { setMovementChoice("default"); setExcludedSuggestions([]); }}>Recommended default</button>
-              <button type="button" className={movementChoice === "custom" ? "primary-button" : "secondary-button"}
-                onClick={() => setMovementChoice("custom")}>Choose exercises</button>
+            <p>{/posture|postural/i.test(form.name) ? "Posture days: Tuesday, Thursday and Friday." : "Workout split: Monday chest and arms · Wednesday legs and glutes · Saturday back and shoulders · Sunday core and cardio."}</p>
+            <div className="badge-row workout-plan-choice-row">
+              <button type="button" aria-pressed={movementChoice === "default"}
+                className={movementChoice === "default" ? "workout-plan-choice selected" : "workout-plan-choice"}
+                onClick={() => { setMovementChoice("default"); setExcludedSuggestions([]); }}>{movementChoice === "default" ? "✓ Recommended default · selected" : "Recommended default"}</button>
+              <button type="button" aria-pressed={movementChoice === "custom"}
+                className={movementChoice === "custom" ? "workout-plan-choice selected" : "workout-plan-choice"}
+                onClick={() => setMovementChoice("custom")}>{movementChoice === "custom" ? "✓ Choose exercises · selected" : "Choose exercises"}</button>
             </div>
           </fieldset>}
 
@@ -325,7 +331,7 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
                 onChange={event=>setExcludedSuggestions(current=>event.target.checked ? current.filter(n=>n!==name) : [...current,name])}/> {name}</label>;
             })}
             <button type="button" className="secondary-button" onClick={()=>setForm(current=>({...current,
-              subtasks:addWorkoutSuggestions(current.subtasks,suggestions.filter(n=>!excludedSuggestions.includes(n)))}))}>Add selected exercises to edit</button>
+              subtasks:addWorkoutSuggestions(current.subtasks,suggestions.filter(n=>!excludedSuggestions.includes(n)),movementScheduleFor)}))}>Add selected exercises to edit</button>
           </fieldset>}
 
           <label>
@@ -478,6 +484,7 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
                     <span>
                       <strong>{subtask.name}</strong>
                       <small>{subtask.schedule || (subtask.customDate ? "Custom" : "Daily")}
+                        {subtask.schedule === "Weekly" && parseScheduleDays(subtask.scheduleDays).length ? ` · ${parseScheduleDays(subtask.scheduleDays).map(day => weekdayOptions.find(option => option.day === day)?.label).filter(Boolean).join(", ")}` : ""}
                         {subtask.customDate ? ` · ${subtask.customDate}` : ""}
                         {(exerciseMode||subtask.exercise)?` · ${normalizeExercise(subtask.exercise||initialExercise(subtask.name)).sets} sets`:""}
                       </small>

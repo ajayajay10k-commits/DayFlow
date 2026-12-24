@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "DayFlow - Habit Tracker & Daily Planner",
+  "short_name": "DayFlow",
+  "description": "Plan your day, build routines, and track your progress.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f7f6fb",
+  "theme_color": "#2563eb",
+  "icons": [
+    { "src": "/icons/dayflow-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/dayflow-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

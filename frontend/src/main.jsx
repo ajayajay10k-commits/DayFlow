@@ -7,6 +7,14 @@ import { lazy, Suspense } from "react";
 import LoadErrorBoundary from "./components/LoadErrorBoundary";
 import "./styles/global.css";
 
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch((error) => {
+      console.warn("DayFlow offline support could not start", error);
+    });
+  });
+}
+
 const AppRuntime = lazy(() => import("./AppRuntime"));
 
 function Site() {

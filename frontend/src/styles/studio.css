@@ -114,6 +114,8 @@
 .habit-form .workout-suggestions { display:grid; gap:8px; border:1px solid var(--border); padding:12px; }
 .habit-form .workout-suggestions label { display:flex; flex-direction:row; align-items:center; justify-content:flex-start; gap:8px; }
 .habit-form .workout-suggestions input[type="checkbox"] { width:18px; height:18px; min-height:0; padding:0; margin:0; accent-color:var(--primary); }
+.workout-plan-choice-row .workout-plan-choice { border:1px solid var(--border); background:var(--surface); color:var(--text); }
+.workout-plan-choice-row .workout-plan-choice.selected { background:var(--primary); border-color:var(--primary); color:#fff; box-shadow:0 6px 16px color-mix(in srgb,var(--primary) 25%,transparent); }
 
 .fitness-photo-window { display:block; }
 .fitness-photo-layer { position:absolute; overflow:hidden; }

@@ -9,16 +9,17 @@ export function workoutSuggestions(name) {
   const part=bodyParts.find(p=>text.includes(p.toLowerCase())) || Object.entries(aliases).find(([word])=>new RegExp("\\b"+word+"\\b").test(text))?.[1];
   if(part) return exercises.filter(e=>e.area.split(" · ").includes(part)).slice(0,6).map(e=>e.name);
   if(/stretch|yoga/.test(text)) return ["Morning reach","Standing hip abduction","Bird dog"];
-  return ["Morning reach","Bodyweight squat","Push-up","Glute bridge","Plank","March in place"];
+  return ["Push-up","Standing triceps extension","Bodyweight squat","Glute bridge","Prone W raise","Arm raises","Plank","March in place"];
 }
-export function addWorkoutSuggestions(subtasks,names) {
+export function addWorkoutSuggestions(subtasks,names,scheduleFor=null) {
   const existing=new Set(subtasks.map(s=>(typeof s==="string"?s:s.name||"").trim().toLowerCase()));
   const added=[];
   for(const name of names) {
     const key=name.trim().toLowerCase();
     if(existing.has(key)) continue;
     existing.add(key);
-    added.push({name,schedule:"Daily",scheduleDays:[],customDate:"",done:false,exercise:initialExercise(name)});
+    const schedule=scheduleFor?.(name,added.length)||{schedule:"Daily",scheduleDays:[]};
+    added.push({name,...schedule,customDate:"",done:false,exercise:initialExercise(name)});
   }
   return [...subtasks,...added];
 }

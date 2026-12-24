@@ -104,6 +104,14 @@ p {
   gap: 12px;
 }
 
+.install-app-wrap { position: relative; }
+.install-app-button { display: flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 12px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); color: var(--primary); font: inherit; font-weight: 750; cursor: pointer; }
+.install-app-button:hover { background: var(--primary-light); }
+.install-app-help { position: absolute; z-index: 30; top: calc(100% + 10px); right: 0; width: min(320px, calc(100vw - 28px)); padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); box-shadow: 0 18px 45px #19162b2e; }
+.install-app-help strong { display: block; padding-right: 22px; }
+.install-app-help p { margin: 9px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.install-help-close { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 8px; background: var(--surface-muted, var(--background)); color: var(--text); cursor: pointer; }
+
 .topbar-avatar,
 .profile-avatar {
   display: grid;
