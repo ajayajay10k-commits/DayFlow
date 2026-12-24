@@ -138,9 +138,11 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
   const [editingSubtaskIndex, setEditingSubtaskIndex] = useState(null);
   const [validationError, setValidationError] = useState("");
   const [excludedSuggestions, setExcludedSuggestions] = useState([]);
-  const pickerMode=isFitnessExerciseHabit(form.name,form.category);
-  const suggestions = !pickerMode&&(!habit || !habit.subtasks?.length) ? workoutSuggestions(form.name) : [];
-  const exerciseMode=pickerMode||exerciseHabitName(form.name);
+  const [movementChoice, setMovementChoice] = useState("default");
+  const movementHabit = exerciseHabitName(form.name) || isFitnessExerciseHabit(form.name,form.category);
+  const pickerMode = movementHabit && movementChoice === "custom";
+  const suggestions = movementHabit && movementChoice === "default" && (!habit || !habit.subtasks?.length) ? workoutSuggestions(form.name) : [];
+  const exerciseMode=movementHabit;
 
   useEffect(() => {
     if (habit) {
@@ -182,6 +184,7 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
     setExcludedSuggestions([]);
     setEditingSubtaskIndex(null);
     setNewSubtaskSchedule({ schedule: "Daily", scheduleDays: [], customDate: "" });
+    setMovementChoice(habit ? "custom" : "default");
   }, [habit, open, today]);
 
   if (!open) return null;
@@ -301,6 +304,17 @@ export default function HabitModal({ open, habit, onClose, onSave, error = "", s
               placeholder="e.g. Morning workout"
             />
           </label>
+
+          {movementHabit && <fieldset className="workout-suggestions">
+            <legend>Set up your {/posture|postural/i.test(form.name) ? "posture" : "workout"} plan</legend>
+            <p>Choose a recommended starter routine or select the exercises yourself.</p>
+            <div className="badge-row">
+              <button type="button" className={movementChoice === "default" ? "primary-button" : "secondary-button"}
+                onClick={() => { setMovementChoice("default"); setExcludedSuggestions([]); }}>Recommended default</button>
+              <button type="button" className={movementChoice === "custom" ? "primary-button" : "secondary-button"}
+                onClick={() => setMovementChoice("custom")}>Choose exercises</button>
+            </div>
+          </fieldset>}
 
           {suggestions.length > 0 && <fieldset className="workout-suggestions">
             <legend>Suggested exercises</legend>
