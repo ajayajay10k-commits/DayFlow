@@ -15,6 +15,7 @@ import analyticsRoutes from "./routes/analyticsRoutes.js";
 import settingsRoutes from "./routes/settingsRoutes.js";
 import aiRoutes from "./routes/aiRoutes.js";
 import rewardRoutes from "./routes/rewardRoutes.js";
+import homeWorkoutRoutes from "./homeWorkout/routes.js";
 
 import { errorMiddleware, notFound } from "./middleware/errorMiddleware.js";
 
@@ -74,6 +75,7 @@ app.use(
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
+    exposedHeaders: ["Retry-After"],
     optionsSuccessStatus: 204,
   }),
 );
@@ -123,6 +125,7 @@ app.use("/api/analytics", analyticsRoutes);
 app.use("/api/settings", settingsRoutes);
 app.use("/api/ai", aiRoutes);
 app.use("/api/rewards", rewardRoutes);
+app.use("/api/home-workout", homeWorkoutRoutes);
 
 // Error handling
 app.use(notFound);

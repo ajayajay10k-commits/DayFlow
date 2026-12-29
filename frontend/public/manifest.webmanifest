@@ -3,7 +3,7 @@
   "name": "DayFlow - Habit Tracker & Daily Planner",
   "short_name": "DayFlow",
   "description": "Plan your day, build routines, and track your progress.",
-  "start_url": "/",
+  "start_url": "/dashboard",
   "scope": "/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],

@@ -8,7 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { apiAvailable, apiRequest } from "../services/api";
+import { API_REQUEST_TIMEOUT, apiAvailable, apiRequest } from "../services/api";
 import { subHabitScheduledOn } from "../services/subHabitSchedule";
 import { readExercise } from "../services/exerciseHabit";
 import { builtInFitnessHabits, findRoutineByName, isUnusedLegacyRoutine } from "../services/builtInFitnessHabits";
@@ -325,7 +325,7 @@ export function AppProvider({ children }) {
         const data = await apiRequest("/settings", {
           method: "PUT",
           body: JSON.stringify(updates),
-          timeout: 10000,
+          timeout: API_REQUEST_TIMEOUT,
         });
         const serverSettings = { ...defaultSettings, ...data.settings };
         applySettings(serverSettings);
@@ -347,7 +347,7 @@ export function AppProvider({ children }) {
         const data = await apiRequest("/auth/me", {
           method: "PUT",
           body: JSON.stringify(profile),
-          timeout: 10000,
+          timeout: API_REQUEST_TIMEOUT,
         });
         saveUser(data.user);
         return data.user;
@@ -371,7 +371,7 @@ export function AppProvider({ children }) {
     const data = await apiRequest("/auth/login", {
       method: "POST",
       body: JSON.stringify({ email, password }),
-      timeout: 15000,
+      timeout: API_REQUEST_TIMEOUT,
       retries: 0,
     });
     localStorage.setItem(authTokenKey, data.token);
@@ -393,7 +393,7 @@ export function AppProvider({ children }) {
       const data = await apiRequest("/auth/google", {
         method: "POST",
         body: JSON.stringify({ credential }),
-        timeout: 15000,
+        timeout: API_REQUEST_TIMEOUT,
         retries: 0,
       });
       localStorage.setItem(authTokenKey, data.token);
@@ -423,7 +423,7 @@ export function AppProvider({ children }) {
     const data = await apiRequest("/auth/register", {
       method: "POST",
       body: JSON.stringify({ name, email, password }),
-      timeout: 20000,
+      timeout: API_REQUEST_TIMEOUT,
     });
     localStorage.setItem(authTokenKey, data.token);
     setToken(data.token);
@@ -434,7 +434,7 @@ export function AppProvider({ children }) {
 
   useEffect(() => {
     if (apiAvailable() && !token) {
-      void apiRequest("/health", { timeout: 12000, retries: 0 }).catch(() => {});
+      void apiRequest("/health/live", { timeout: API_REQUEST_TIMEOUT, retries: 0 }).catch(() => {});
     }
   }, [token]);
 
@@ -466,7 +466,7 @@ export function AppProvider({ children }) {
       validationRef.current = {
         token,
         promise: apiRequest("/auth/bootstrap", {
-          timeout: 20000,
+          timeout: API_REQUEST_TIMEOUT,
           retries: 0,
         }),
       };
@@ -604,31 +604,38 @@ export function AppProvider({ children }) {
     try { if (localStorage.getItem(key)) { fitnessSeededRef.current = key; return; } } catch {}
     fitnessSeededRef.current = key;
     const routines = builtInFitnessHabits();
-    const jobs = routines.map(routine => {
-      const existing = findRoutineByName(habitsRef.current, routine.name);
-      if (!existing) return createHabit(routine).catch(async error => {
-        if (error.status !== 409 || !apiAvailable()) throw error;
-        // Another tab or an earlier session may already have created this routine.
-        const { habits: saved } = await apiRequest("/habits");
-        const match = findRoutineByName(saved, routine.name);
-        if (!match) throw error;
-        const normalized = normalizeHabit(match, todayKey());
-        const merge = current => current.some(item => item.id === normalized.id)
-          ? current : [...current, normalized];
-        habitsRef.current = merge(habitsRef.current);
-        setCurrentHabits(merge);
-      });
-      if (!isUnusedLegacyRoutine(existing)) return Promise.resolve();
-      const used = new Set();
-      const subtasks = routine.subtasks.map(sub => {
-        const match = existing.subtasks.find(old => old.name === sub.name && !used.has(old.id));
-        if (match) used.add(match.id);
-        return match ? { ...sub, id: match.id } : sub;
-      });
-      return updateHabit(existing.id, { description: routine.description,
-        schedule: routine.schedule, scheduleDays: routine.scheduleDays, subtasks });
-    });
-    Promise.all(jobs).then(() => {
+    const initializeDefaults = async () => {
+      for (const routine of routines) {
+        const existing = findRoutineByName(habitsRef.current, routine.name);
+        if (!existing) {
+          try {
+            await createHabit(routine);
+          } catch (error) {
+            if (error.status !== 409 || !apiAvailable()) throw error;
+            // Another tab or an earlier session may already have created this routine.
+            const { habits: saved } = await apiRequest("/habits");
+            const match = findRoutineByName(saved, routine.name);
+            if (!match) throw error;
+            const normalized = normalizeHabit(match, todayKey());
+            const merge = current => current.some(item => item.id === normalized.id)
+              ? current : [...current, normalized];
+            habitsRef.current = merge(habitsRef.current);
+            setCurrentHabits(merge);
+          }
+          continue;
+        }
+        if (!isUnusedLegacyRoutine(existing)) continue;
+        const used = new Set();
+        const subtasks = routine.subtasks.map(sub => {
+          const match = existing.subtasks.find(old => old.name === sub.name && !used.has(old.id));
+          if (match) used.add(match.id);
+          return match ? { ...sub, id: match.id } : sub;
+        });
+        await updateHabit(existing.id, { description: routine.description,
+          schedule: routine.schedule, scheduleDays: routine.scheduleDays, subtasks });
+      }
+    };
+    initializeDefaults().then(() => {
       try { localStorage.setItem(key, "1"); } catch {}
     }).catch(error => {
       fitnessSeededRef.current = false;
@@ -705,12 +712,12 @@ export function AppProvider({ children }) {
     if (!apiAvailable() || !token || isGuest) return Promise.resolve();
     const key = JSON.stringify([token, habitId, subId || null, date]);
     return completionWriter.current(key, previous, desired, {
-      save: completed => apiRequest("/completions", { method: "POST", timeout: 25000,
+      save: completed => apiRequest("/completions", { method: "POST", timeout: API_REQUEST_TIMEOUT,
         body: JSON.stringify({ habitId, ...(subId ? { subHabitId: subId } : {}), date, completed }) }).then(result => {
           window.dispatchEvent(new Event("dayflow-habit-saved")); return result;
         }),
       read: async () => {
-        const { habit: raw } = await apiRequest("/habits/" + habitId, { timeout: 5000, retries: 0 });
+        const { habit: raw } = await apiRequest("/habits/" + habitId, { timeout: API_REQUEST_TIMEOUT, retries: 0 });
         const saved = normalizeHabit(raw, todayKey());
         return subId ? Boolean(saved.subtasks.find(item => item.id === subId)?.completions?.[date])
           : Boolean(saved.completions?.[date]);

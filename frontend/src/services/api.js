@@ -3,6 +3,7 @@ import { createAvailabilityGate } from "./availabilityGate";
 const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 const inFlightRequests = new Map();
 const availability = createAvailabilityGate();
+export const API_REQUEST_TIMEOUT = 75000;
 
 export function apiAvailable() {
   return Boolean(API_URL);
@@ -11,12 +12,14 @@ export function apiAvailable() {
 export async function apiRequest(path, options = {}) {
   if (!API_URL) throw new Error("API URL is not configured.");
   const {
-    timeout = 15000,
-    retries = 0,
+    timeout = API_REQUEST_TIMEOUT,
+    retries,
+    startupRetries = 20,
     retryDelay = 500,
     ...fetchOptions
   } = options;
   const method = (fetchOptions.method || "GET").toUpperCase();
+  const requestRetries = Number.isInteger(retries) ? retries : method === "GET" ? 2 : 0;
   const token = localStorage.getItem("dayflow_token");
   const requestKey = method === "GET"
     ? `${method}:${path}:${token || ""}`
@@ -33,7 +36,7 @@ export async function apiRequest(path, options = {}) {
     throw error;
   }
   const request = (async () => {
-    const attempts = retries + 1;
+    const attempts = requestRetries + startupRetries + 1;
     let lastError;
 
     for (let attempt = 0; attempt < attempts; attempt += 1) {
@@ -44,7 +47,7 @@ export async function apiRequest(path, options = {}) {
           ...fetchOptions,
           signal: controller.signal,
           headers: {
-            "Content-Type": "application/json",
+            ...(fetchOptions.body !== undefined ? { "Content-Type": "application/json" } : {}),
             ...(token ? { Authorization: `Bearer ${token}` } : {}),
             ...(fetchOptions.headers || {}),
           },
@@ -60,6 +63,7 @@ export async function apiRequest(path, options = {}) {
         if (!response.ok) {
           const error = new Error(data.message || "The request could not be completed.");
           error.status = response.status;
+          error.retryAfter = response.headers.get("Retry-After");
           throw error;
         }
         return data;
@@ -70,13 +74,16 @@ export async function apiRequest(path, options = {}) {
           timeoutError.status = 408;
           lastError = timeoutError;
         }
-        const retryable = !lastError.status ||
-          lastError.status === 408 ||
-          lastError.status === 429 ||
-          lastError.status >= 500;
-        if (!retryable || attempt === attempts - 1) throw lastError;
+        const readinessRetry = lastError.status === 503 && Boolean(lastError.retryAfter);
+        const ordinaryRetry = attempt < requestRetries && (!lastError.status ||
+          lastError.status === 408 || lastError.status === 429 || lastError.status >= 500);
+        if ((!readinessRetry && !ordinaryRetry) || attempt === attempts - 1) throw lastError;
+        const retryAfterSeconds = Number(lastError.retryAfter);
+        const delay = readinessRetry && Number.isFinite(retryAfterSeconds) && retryAfterSeconds > 0
+          ? Math.min(10000, retryAfterSeconds * 1000)
+          : retryDelay * (attempt + 1);
         await new Promise((resolve) => {
-          window.setTimeout(resolve, retryDelay * (attempt + 1));
+          window.setTimeout(resolve, delay);
         });
       } finally {
         window.clearTimeout(timeoutId);

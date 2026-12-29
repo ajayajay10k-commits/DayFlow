@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Header from "../components/Header";
 import { useApp } from "../context/AppContext";
-import { apiRequest } from "../services/api";
+import { API_REQUEST_TIMEOUT, apiRequest } from "../services/api";
 import { currentHabitStreak, dateFromKey, habitActiveOn, habitScheduledOn } from "../services/habitSchedule";
 
 export default function Analytics() {
@@ -20,7 +20,7 @@ export default function Analytics() {
     let active = true;
     setLoading(true);
     setError("");
-    apiRequest("/analytics", { timeout: 12000 })
+    apiRequest("/analytics", { timeout: API_REQUEST_TIMEOUT })
       .then((data) => {
         if (active) setApiAnalytics(data);
       })

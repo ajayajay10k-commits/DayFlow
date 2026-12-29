@@ -89,6 +89,10 @@ Google sign-in sends an ID token to the backend for verification. Set `GOOGLE_CL
 
 For the AI Habit Coach, set `GEMINI_API_KEY` on the backend. `GEMINI_MODEL` may be set to an eligible free-tier model and defaults to `gemini-2.5-flash`. `GEMINI_RATE_LIMIT` controls the per-user hourly request limit and defaults to 10. `GEMINI_TIMEOUT_MS` controls the upstream request timeout and defaults to 15000. Keep the API key server-side.
 
+### Free backend startup
+
+The backend is configured to use a free Render web service. Free services sleep after 15 minutes without traffic and may take about a minute to wake. DayFlow probes the lightweight live endpoint, waits on the API's database readiness response, and keeps normal requests open long enough for this free cold start. No paid keep-alive service is used. Set `PRISMA_CONNECTION_LIMIT` to the database provider's per-service connection budget; the Render blueprint uses 3 by default.
+
 Do not use the example placeholder values as real credentials. Local `.env` files are ignored by Git.
 
 ### Database Migrations

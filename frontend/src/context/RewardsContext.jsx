@@ -1,11 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useApp } from "./AppContext";
-import { apiAvailable, apiRequest } from "../services/api";
+import { API_REQUEST_TIMEOUT, apiAvailable, apiRequest } from "../services/api";
 
 const RewardsContext = createContext(null);
 export const pendingInviteKey = "dayflow-pending-invite";
 const post = (path, body = {}) => apiRequest("/rewards/" + path, {
-  method: "POST", body: JSON.stringify(body), timeout: 30000,
+  method: "POST", body: JSON.stringify(body), timeout: API_REQUEST_TIMEOUT,
 });
 
 export function RewardsProvider({ children }) {

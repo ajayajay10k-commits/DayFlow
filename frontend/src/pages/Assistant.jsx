@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Bot, Send, Sparkles } from "lucide-react";
 import Header from "../components/Header";
 import MarkdownResponse from "../components/MarkdownResponse";
-import { apiRequest } from "../services/api";
+import { API_REQUEST_TIMEOUT, apiRequest } from "../services/api";
 import { useApp } from "../context/AppContext";
 
 const suggestions = [
@@ -37,7 +37,7 @@ export default function Assistant() {
       }
       const data = await apiRequest("/ai/chat", {
         method: "POST",
-        timeout: 60000,
+        timeout: API_REQUEST_TIMEOUT + 15000,
         body: JSON.stringify({
           prompt,
           habits: habits.map(({ name, category, schedule, completions }) => ({

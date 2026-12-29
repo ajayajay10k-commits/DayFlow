@@ -32,7 +32,7 @@ export function HomeWorkoutProvider({guest,account,children}) {
           setCatalog(localCatalog);setCanManage(false);
         } else {
           if(!apiAvailable()) throw Error("The workout service is unavailable. Please try again.");
-          const [workspace,list]=await Promise.all([apiRequest("/api/home-workout/workspace"),apiRequest("/api/home-workout/catalog")]);
+          const [workspace,list]=await Promise.all([apiRequest("/home-workout/workspace"),apiRequest("/home-workout/catalog")]);
           if(!live)return;
           const merged=mergeWorkspace(workspace.data);
           latest.current=merged;setData(merged);setSessions(workspace.sessions);setWeights(workspace.weights);
@@ -55,7 +55,7 @@ export function HomeWorkoutProvider({guest,account,children}) {
     pending.current=pending.current.catch(()=>{}).then(async()=>{
       try {
         const body=JSON.stringify({data:snapshot});
-        await apiRequest("/api/home-workout/workspace",{method:"PUT",body,keepalive:new Blob([body]).size<60000});
+        await apiRequest("/home-workout/workspace",{method:"PUT",body,keepalive:new Blob([body]).size<60000});
         if(latest.current===snapshot){dirty.current=false;setSaveState("saved");setError("");}
       } catch(e){setError(e.message);setSaveState("error");}
     });
@@ -82,7 +82,7 @@ export function HomeWorkoutProvider({guest,account,children}) {
       const next=duplicate?list:[result,...list];
       sessionStorage.setItem(key,JSON.stringify({...old,sessions:next}));setSessions(next);return result;
     }
-    const {session:result}=await apiRequest("/api/home-workout/sessions",{method:"POST",body:JSON.stringify(session)});
+    const {session:result}=await apiRequest("/home-workout/sessions",{method:"POST",body:JSON.stringify(session)});
     setSessions(old=>[result,...old.filter(s=>s.id!==result.id)]);return result;
   };
   const saveWeight=async(dayKey,kg)=>{
@@ -93,17 +93,17 @@ export function HomeWorkoutProvider({guest,account,children}) {
       const next=[...(old.weights||[]).filter(w=>w.dayKey!==dayKey),record].sort((a,b)=>a.dayKey.localeCompare(b.dayKey));
       sessionStorage.setItem(key,JSON.stringify({...old,weights:next}));setWeights(next);
     } else {
-      ({record}=await apiRequest(`/api/home-workout/weights/${dayKey}`,{method:"PUT",body:JSON.stringify({kg})}));
+      ({record}=await apiRequest(`/home-workout/weights/${dayKey}`,{method:"PUT",body:JSON.stringify({kg})}));
       setWeights(old=>[...old.filter(w=>w.dayKey!==dayKey),record].sort((a,b)=>a.dayKey.localeCompare(b.dayKey)));
     }
     return record;
   };
   const saveCatalog=async item=>{
-    const result=await apiRequest(`/api/home-workout/catalog/${item.id}`,{method:"PUT",body:JSON.stringify({item})});
+    const result=await apiRequest(`/home-workout/catalog/${item.id}`,{method:"PUT",body:JSON.stringify({item})});
     setCatalog(old=>[...old.filter(x=>x.id!==item.id),result.item]);return result.item;
   };
   const archiveCatalog=async id=>{
-    await apiRequest(`/api/home-workout/catalog/${id}`,{method:"DELETE"});
+    await apiRequest(`/home-workout/catalog/${id}`,{method:"DELETE"});
     setCatalog(old=>old.filter(x=>x.id!==id));
   };
   const value={data,update,catalog,sessions,weights,canManage,status,error,setError,saveState,retry,
